@@ -6,7 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bài giảng lớp 1 – Bài 76: oan oăn oat oăt</title>
 <meta name="claude:search" content="Ứng dụng bài giảng tương tác lớp 1 để trình chiếu trên tivi, mở đầu với Tiếng Việt Bài 76: oan, oăn, oat, oăt. Có trò chơi khởi động Khám phá vũ trụ, tranh và đoạn đọc SGK, âm thanh đọc mẫu, video viết mẫu từng vần, ghép tiếng, xếp tiếng vào giỏ và điền vần. Có vòng quay gọi tên, đồng hồ, bảng điểm tổ, bút vẽ và ghi âm giọng cô. Chữ lớn, tranh to, nền xanh nhạt sọc như bài giảng PowerPoint.">
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Andika;font-weight:400;font-display:block;src:url(assets/fonts/andika-vietnamese-400-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0306,U+0308-0309,U+031B,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Andika;font-weight:400;font-display:block;src:url(assets/fonts/andika-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0304,U+0308-030A,U+0323,U+0327,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:Andika;font-weight:700;font-display:block;src:url(assets/fonts/andika-vietnamese-700-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0306,U+0308-0309,U+031B,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Andika;font-weight:700;font-display:block;src:url(assets/fonts/andika-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0304,U+0308-030A,U+0323,U+0327,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+FEFF,U+FFFD}
+</style>
 <style>
 :root{color-scheme:light;--blue:#1565c0;--deep:#0b3d7a;--red:#e53935;--sun:#ffc531;--leaf:#2e9d4f;--ink:#14324f;--soft:#dcefff;--line:#bfe1f5}
 *{box-sizing:border-box;min-width:0}
@@ -20,6 +25,7 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.05}
 #wrap{position:fixed;inset:0;display:grid;place-items:center}
 #stage{width:1600px;height:900px;flex:none;position:relative;transform-origin:center;background:repeating-linear-gradient(90deg,#d9effb 0 16px,#e8f6fe 16px 32px);border-radius:16px;overflow:clip;display:flex;flex-direction:column;box-shadow:0 20px 60px #0008}
 </style>
+<style>#stage,#stage *:not(code){font-family:Andika,"Segoe UI Emoji","Noto Color Emoji",sans-serif!important}</style>
 </head>
 <body>
 <div id="wrap"><div id="stage">
@@ -41,8 +47,12 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.05}
 .slide{position:absolute;inset:0;padding:18px 30px;display:flex;flex-direction:column;gap:14px;animation:in .35s ease}
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 #bar{display:flex;align-items:center;gap:9px;padding:8px 16px;background:#fff;border-top:3px solid var(--line);flex:none}
-#bar button{background:var(--soft);border-radius:14px;padding:7px 14px;font-size:20px;display:flex;align-items:center;gap:7px}
+#bar button{background:var(--soft);border-radius:14px;padding:7px 11px;font-size:20px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+#bar{gap:7px!important}#pg{white-space:nowrap}
 #bar button.on{background:var(--red);color:#fff}
+#bar #bZoom{min-width:78px;justify-content:center}
+#main.zoomed{overflow:auto}
+#main.zoomed .slide{animation:none}
 #bar .nav{background:var(--blue);color:#fff;font-size:24px;padding:7px 26px}
 #bar .sp{flex:1}
 #pg{font-size:20px;color:#5b6b80}
@@ -53,12 +63,14 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.05}
 <footer id="bar">
   <button class="nav" id="bPrev" title="Trang trước (←)">◀</button><span id="pg"></span><button class="nav" id="bNext" title="Trang sau (→)">▶</button>
   <span class="sp"></span>
+  <button id="bZoomOut" title="Thu nhỏ (−)">🔍−</button><button id="bZoom" title="Về 100%">100%</button><button id="bZoomIn" title="Phóng to (+)">🔍+</button>
+  <button id="bOli" title="Bảng ô li để viết">📝 Ô li</button>
   <button id="bPen" title="Bút vẽ (B)">✏️ Bút</button>
   <button id="bRec" title="Ghi âm giọng cô">🎙 Ghi âm</button>
-  <button id="bVoice" title="Chọn giọng đọc">🔊 Giọng đọc</button>
+  <button id="bVoice" title="Chọn giọng đọc">🔊 Giọng</button>
   <button id="bWheel" title="Vòng quay (Q)">🎯 Gọi tên</button>
-  <button id="bTimer" title="Đồng hồ (T)">⏱ Đồng hồ</button>
-  <button id="bNote" title="Gợi ý GV (G)">📋 Gợi ý GV</button>
+  <button id="bTimer" title="Đồng hồ (T)">⏱ Giờ</button>
+  <button id="bNote" title="Gợi ý GV (G)">📋 Gợi ý</button>
   <button id="bFull" title="Toàn màn hình (F)">⛶ Toàn màn hình</button>
 </footer>
 
@@ -103,6 +115,14 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.05}
 #noteX{position:sticky;top:0;float:right;margin:-6px -8px 0 0;background:var(--red);color:#fff;border-radius:14px;padding:6px 14px;font-size:22px;z-index:2;box-shadow:0 3px 0 #a3201d}
 #note li{margin-bottom:8px}
 #note .hskt{color:#d00;background:#fff36b;padding:6px 8px;border-radius:8px}
+#oli{position:absolute;z-index:25;left:0;right:0;top:160px;bottom:74px;background:#fff;display:none;flex-direction:column}
+#oli.on{display:flex}
+#oliTop{display:none;align-items:center;gap:10px;padding:6px 14px;background:#f3e9ff;font-size:22px;position:absolute;left:0;right:0;top:104px;height:56px;z-index:33}
+#oliTop.on{display:flex}
+#oliTop button{background:#fff;border-radius:12px;padding:5px 14px;box-shadow:0 3px 0 #c9b6e6}
+#oliTop #oliX{background:var(--red);color:#fff;margin-left:auto;box-shadow:0 3px 0 #a3201d}
+#oliTxt{font:700 26px Andika,sans-serif;width:360px;padding:4px 10px;border-radius:10px;border:3px solid #c9b6e6}
+#oliC{flex:1;width:100%;min-height:0}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 #toast{position:absolute;z-index:60;left:50%;top:44%;transform:translate(-50%,-50%) scale(.6);opacity:0;font-family:"Baloo 2";font-weight:800;font-size:96px;color:#fff;text-shadow:0 6px 0 #0b3d7a,0 0 30px #0b3d7a;transition:.3s;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
@@ -114,9 +134,17 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.05}
 <div id="penbar"><button data-c="#e53935" class="on" style="background:#e53935" title="Bút đỏ"></button><button data-c="#1565c0" style="background:#1565c0" title="Bút xanh"></button><button data-c="#2e9d4f" style="background:#2e9d4f" title="Bút xanh lá"></button><button data-c="#111" style="background:#111" title="Bút đen"></button><span class="sep"></span><button class="t" id="penSz" title="Nét to / nhỏ">● Nét</button><button class="t" id="penEr" title="Tẩy">🧽 Tẩy</button><button class="t" id="penUndo" title="Trở lại (Ctrl+Z)">↶ Trở lại</button><button class="t" id="penRedo" title="Làm lại">↷</button><button class="t" id="penClr" title="Xoá hết">🗑 Xoá hết</button><span class="sep"></span><button id="penOff" style="background:var(--red);color:#fff" title="Tắt bút">✕ Tắt bút</button></div>
 <div id="recbar"><span id="recMsg">Chế độ ghi âm: bấm vào chữ cần ghi âm</span><button id="recStop" style="display:none">⏹ Dừng và lưu</button><button id="recDel">🗑 Xoá bản ghi</button><button id="recOff">Thoát</button></div>
 
-<div class="modal" id="mWheel"><div class="mbox" style="text-align:center"><button class="x" data-close>✕</button><h3>Vòng quay gọi tên</h3>
-<canvas id="wheel" width="520" height="520" style="width:520px;height:520px"></canvas>
-<div class="row" style="justify-content:center;margin-top:12px"><span>Sĩ số</span><button class="btn w" id="wMinus">−</button><b id="wN" style="font-size:40px;font-family:'Baloo 2'">30</b><button class="btn w" id="wPlus">+</button><button class="btn r" id="wSpin">Quay!</button></div></div></div>
+<div class="modal" id="mWheel"><div class="mbox" style="text-align:center;width:1180px"><button class="x" data-close>✕</button><h3>Vòng quay gọi tên – lớp 1A4</h3>
+<div style="display:flex;gap:26px;align-items:center">
+<canvas id="wheel" width="640" height="640" style="width:600px;height:600px;flex:none"></canvas>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;align-items:center">
+<div id="wName" style="font:700 64px/1.15 Andika,sans-serif;color:var(--red);min-height:150px;display:grid;place-items:center;text-align:center">Bấm “Quay!”</div>
+<button class="btn r" id="wSpin" style="font-size:40px;padding:12px 50px">Quay!</button>
+<label style="font-size:22px;display:flex;gap:8px;align-items:center"><input type="checkbox" id="wNoRep" style="width:26px;height:26px"> Không gọi lại bạn đã được gọi</label>
+<div style="font-size:20px;color:#5b6b80" id="wInfo"></div>
+<div class="row" style="justify-content:center"><button class="btn w" id="wReset">↺ Gọi lại từ đầu</button><button class="btn w" id="wEdit">✎ Sửa danh sách</button></div>
+<textarea id="wList" style="display:none;width:100%;height:180px;font:700 22px Andika,sans-serif;border:3px solid var(--line);border-radius:12px;padding:8px" placeholder="Mỗi dòng một tên"></textarea>
+</div></div></div></div></div>
 
 <div class="modal" id="mTimer"><div class="mbox" style="text-align:center"><button class="x" data-close>✕</button><h3>Đồng hồ</h3>
 <div id="tShow" style="font:800 190px/1 'Baloo 2';color:var(--deep)">1:00</div>
@@ -130,8 +158,10 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.05}
 <li><b>Giọng đọc tiếng Việt</b> khi chưa có hai loại trên: tự chọn giọng Việt chuẩn nhất trên máy (Edge: HoaiMy/NamMinh), nếu không có thì dùng giọng Google Tiếng Việt qua mạng. Không bao giờ đọc bằng giọng nước ngoài.</li></ol>
 <div class="row"><span>Giọng đọc:</span><select id="vSel" style="font:700 22px Nunito;padding:8px;border-radius:12px;border:3px solid var(--line);max-width:560px"></select></div>
 <div class="row" style="margin-top:12px"><span>Tốc độ:</span><input id="vRate" type="range" min="0.5" max="1.1" step="0.05" style="width:300px"><b id="vRateV"></b><button class="btn" id="vTest">Nghe thử</button></div>
+<label style="font-size:22px;display:flex;gap:10px;align-items:center;margin-top:12px"><input type="checkbox" id="vPraise" style="width:28px;height:28px"> Đọc lời khen khi HS làm đúng (luôn có tiếng vỗ tay)</label>
 <p id="vInfo" style="font-size:19px;color:#5b6b80;margin:10px 0 0"></p></div></div>
 
+<div id="oliTop"><b>📝 Bảng ô li</b><span>Chữ mẫu:</span><input id="oliTxt" placeholder="gõ chữ, ví dụ: oan, tóc xoăn, tên bạn…" maxlength="24"><button id="oliShow">Hiện mẫu</button><button id="oliSz">Ô li to</button><button id="oliClr">🗑 Xoá chữ viết</button><button id="oliX">✕ Đóng</button></div><div id="oli"><canvas id="oliC" width="1600" height="720"></canvas></div>
 <aside id="note"></aside>
 <canvas id="fx"></canvas>
 <div id="toast"></div>
@@ -205,9 +235,19 @@ const fx=$('#fx'),fc=fx.getContext('2d');let parts=[];
 function confetti(n=140){fx.width=1600;fx.height=900;const st=!parts.length;for(let i=0;i<n;i++)parts.push({x:800+(Math.random()-.5)*300,y:420,vx:(Math.random()-.5)*26,vy:-Math.random()*22-6,c:['#ffc531','#e53935','#2e9d4f','#1565c0','#8e44ad'][i%5],r:Math.random()*8+5,l:120});if(st)requestAnimationFrame(fxLoop)}
 function fxLoop(){fc.clearRect(0,0,1600,900);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.8;p.vx*=.99;p.l--;fc.fillStyle=p.c;fc.fillRect(p.x,p.y,p.r,p.r*.6)});parts=parts.filter(p=>p.l>0&&p.y<950);if(parts.length)requestAnimationFrame(fxLoop);else fc.clearRect(0,0,1600,900)}
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1400)}
-function good(t='Giỏi quá!'){sfx.ok();confetti();toast(t)}
+function clap(sec=2.2){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const sr=ac.sampleRate,len=Math.floor(sr*sec),buf=ac.createBuffer(2,len,sr);
+ for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);for(let k=0;k<len/sr*26;k++){const st=Math.floor(Math.random()*len*.92),dl=Math.floor(sr*(.012+Math.random()*.02)),amp=(.35+Math.random()*.65)*(1-st/len*.55);
+  for(let j=0;j<dl&&st+j<len;j++)d[st+j]+=(Math.random()*2-1)*amp*Math.exp(-j/(dl*.28))}}
+ const src=ac.createBufferSource();src.buffer=buf;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=700;const bp=ac.createBiquadFilter();bp.type='peaking';bp.frequency.value=1800;bp.gain.value=6;const g=ac.createGain();g.gain.value=.55;
+ src.connect(hp);hp.connect(bp);bp.connect(g);g.connect(ac.destination);src.start()}catch(e){}}
+const KHEN=['Giỏi quá!','Hoan hô! Con làm đúng rồi!','Tuyệt vời!','Đúng rồi! Cả lớp vỗ tay khen bạn nào!','Con giỏi lắm!'];
+let praiseOn=store.get('b76_praise',true);
+function praise(t){clap();if(!praiseOn)return;const k=t&&!/!$/.test(t)?t:KHEN[Math.floor(Math.random()*KHEN.length)];setTimeout(()=>{stopAll();tts(k,.9,sayId)},250)}
+function tryAgain(){sfx.no();if(praiseOn){stopAll();tts('Chưa đúng rồi, con thử lại nhé!',.9,sayId)}}
+function good(t='Giỏi quá!'){sfx.ok();confetti();toast(t);praise()}
 
 /* ============ CÁC TRANG CỦA BÀI ============ */
+const TONES=[['','ngang','<path d="M6 20h28" stroke="#9aa7b8" stroke-dasharray="4 6"/>'],['\u0300','huyền','<path d="M13 8l14 24"/>'],['\u0301','sắc','<path d="M27 8L13 32"/>'],['\u0309','hỏi','<path d="M12 12c2-6 16-6 16 2c0 6-8 6-8 12v4"/>'],['\u0303','ngã','<path d="M5 24c5-10 10-10 15-4s10 6 15-4"/>'],['\u0323','nặng','<circle cx="20" cy="22" r="6" fill="#e53935" stroke="none"/>']];
 const L76={id:'tv-bai-76',title:'Tiếng Việt · Bài 76: oan, oăn, oat, oăt',steps:[]};
 function S(group,name,note,render){L76.steps.push({group,name,note,render})}
 
@@ -256,7 +296,7 @@ S('Tiết 1','Ghép tiếng',['Trò chơi “Nhà ghép chữ”: chọn âm đ�
 <div class="h"><span class="tag">Trò chơi: Nhà ghép chữ</span></div>
 <div class="row"><span class="gl">Âm đầu</span><div class="gp" id="gC">${['','kh','x','t','h','ch','th','ng','l','đ','s','nh'].map(c=>`<button data-c="${c}">${c||'∅'}</button>`).join('')}</div></div>
 <div class="row"><span class="gl">Vần</span><div class="gp" id="gV">${VAN.map(v=>`<button data-v="${v}" style="color:var(--red)">${v}</button>`).join('')}</div></div>
-<div class="row"><span class="gl">Dấu</span><div class="gp" id="gT">${[['','ngang'],['\u0300','huyền'],['\u0301','sắc'],['\u0309','hỏi'],['\u0303','ngã'],['\u0323','nặng']].map(([m,n])=>`<button data-t="${m}" title="${n}">${m?'a'+m:'—'}</button>`).join('')}</div></div>
+<div class="row"><span class="gl">Dấu</span><div class="gp" id="gT">${TONES.map(([m,n,svg])=>`<button data-t="${m}" title="dấu ${n}" style="display:flex;flex-direction:column;align-items:center;padding:4px 16px;line-height:1"><svg viewBox="0 0 40 40" width="46" height="46" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round">${svg}</svg><span style="font-size:24px;color:var(--ink)">${n}</span></button>`).join('')}</div></div>
 <div class="card" style="flex:1;display:flex;align-items:center;justify-content:center;gap:40px"><div id="gOut" class="rd" style="font-size:190px">?</div><button class="btn r" id="gSay" style="font-size:32px">🔊 Đọc</button></div></div>`);
 
 S('Tiết 1','Từ ngữ',['HS quan sát tranh, nói tên sự vật rồi đọc trơn: hoa xoan, tóc xoăn, hoạt hình, nhọn hoắt.','Bấm tranh để hiện từ, bấm từ để nghe đọc.','Giải nghĩa: hoa xoan màu tím nhạt, nở vào mùa xuân; nhọn hoắt là rất nhọn.'],()=>`
@@ -354,7 +394,7 @@ $$('#steps button').forEach(b=>b.classList.toggle('on',+b.dataset.go===APP.i));
 const on=$('#steps button.on'),sb=$('#steps');if(on)sb.scrollLeft=on.offsetLeft-sb.clientWidth/2+on.offsetWidth/2;
 $('#pg').textContent=`${APP.i+1} / ${L.steps.length}`;
 $('#note').innerHTML=`<button id="noteX" title="Đóng (G)">✕ Đóng</button><h3>Gợi ý GV · ${s.name}</h3><ul>${s.note.map(n=>`<li class="${n.startsWith('*HSKT')?'hskt':''}">${esc(n)}</li>`).join('')}</ul><p class="hskt">${esc(HSKT)}</p><p style="font-size:18px;color:#5b6b80">Theo KHBD Tiếng Việt tuần 17 – Bài 76 (CV 2345), SGK trang 164–165 và PowerPoint bài 76.</p>`;
-afterRender(s.name);markRec()}
+afterRender(s.name);markRec();applyZoom()}
 
 /* ---- sự kiện chung ---- */
 let recMode=false,recSel=null;
@@ -383,13 +423,55 @@ function openModal(id){$('#'+id).classList.add('on')}
 function renderScore(){const sc=store.get('b76_score',[0,0,0]);$('#score').innerHTML=sc.map((s,i)=>`<div class="team">Tổ ${i+1} <button data-sc="${i}" data-d="-1">−</button><b>${s}</b><button data-sc="${i}" data-d="1">+</button></div>`).join('')}
 $('#score').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;const sc=store.get('b76_score',[0,0,0]);sc[+b.dataset.sc]=Math.max(0,sc[+b.dataset.sc]+ +b.dataset.d);store.set('b76_score',sc);renderScore();if(+b.dataset.d>0){sfx.ok();toast('+1 ★')}});
 
+/* ---- phóng to / thu nhỏ ---- */
+const ZL=[.75,.9,1,1.25,1.5,1.75,2,2.5];let zoom=1;
+function applyZoom(){const sl=main.querySelector('.slide');if(sl){sl.style.zoom=zoom;sl.style.inset=zoom>1?'0 auto auto 0':'0';sl.style.width=zoom>1?'1600px':'';sl.style.height=zoom>1?(main.clientHeight)+'px':''}
+ main.classList.toggle('zoomed',zoom>1);$('#bZoom').textContent=Math.round(zoom*100)+'%'}
+function setZoom(z,cx,cy){const old=zoom;zoom=z;applyZoom();if(z>1&&cx!=null){main.scrollLeft=(cx+main.scrollLeft)*z/old-cx;main.scrollTop=(cy+main.scrollTop)*z/old-cy}if(z<=1){main.scrollLeft=0;main.scrollTop=0}}
+$('#bZoomIn').onclick=()=>{const i=ZL.indexOf(zoom);setZoom(ZL[Math.min(ZL.length-1,i+1)],800,350)};
+$('#bZoomOut').onclick=()=>{const i=ZL.indexOf(zoom);setZoom(ZL[Math.max(0,i-1)],800,350)};
+$('#bZoom').onclick=()=>setZoom(1);
+addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||!APP.lesson)return;if(e.key==='+'||e.key==='=')$('#bZoomIn').click();else if(e.key==='-')$('#bZoomOut').click();else if(e.key==='0')setZoom(1)});
+// kéo để di chuyển khi đang phóng to
+let pan=null;main.addEventListener('pointerdown',e=>{if(zoom<=1||e.target.closest('button,a,video,input,[data-say],[data-line]'))return;pan=[e.clientX,e.clientY,main.scrollLeft,main.scrollTop]});
+addEventListener('pointermove',e=>{if(!pan)return;const k=$('#stage').getBoundingClientRect().width/1600;main.scrollLeft=pan[2]-(e.clientX-pan[0])/k;main.scrollTop=pan[3]-(e.clientY-pan[1])/k});
+addEventListener('pointerup',()=>pan=null);
+
+/* ---- bảng ô li ---- */
+let oliBig=store.get('b76_oli_big',true),oliWord=store.get('b76_oli_word','');
+function drawOli(){const c=$('#oliC'),r=c.getBoundingClientRect(),k=$('#stage').getBoundingClientRect().width/1600;c.width=1600;c.height=Math.max(300,Math.round(r.height/k));const g=c.getContext('2d'),W=c.width,H=c.height;
+ const li=oliBig?22:16,big=li*4,left=70;g.fillStyle='#fff';g.fillRect(0,0,W,H);
+ g.strokeStyle='#e7a3c9';g.lineWidth=2;g.beginPath();g.moveTo(left-14,0);g.lineTo(left-14,H);g.stroke();
+ for(let y=big/2,i=0;y<H;y+=li,i++){g.strokeStyle=i%4===0?'#8a7cc7':'#cfc6ee';g.lineWidth=i%4===0?2:1.2;g.beginPath();g.moveTo(left,y);g.lineTo(W-20,y);g.stroke()}
+ for(let x=left;x<W-20;x+=big){g.strokeStyle='#cfc6ee';g.lineWidth=1.2;g.beginPath();g.moveTo(x,big/2);g.lineTo(x,H);g.stroke()}
+ if(oliWord){const base=big/2+li*2+big; // dòng kẻ đậm thứ 2 = chân chữ
+  g.font=`400 ${li*2*2.05}px Andika, sans-serif`;g.textBaseline='alphabetic';
+  g.fillStyle='#1565c0';g.fillText(oliWord,left+big*.5,base);
+  const wv=g.measureText(oliWord).width+big;g.setLineDash([3,7]);g.lineWidth=2.2;g.strokeStyle='#9e9e9e';
+  for(let x=left+big*.5;x+wv<W;x+=wv+big*.5)g.strokeText(oliWord,x,base+big*2);g.setLineDash([])}
+ $('#oliSz').textContent=oliBig?'Ô li nhỏ':'Ô li to'}
+function openOli(on=!$('#oli').classList.contains('on')){$('#oli').classList.toggle('on',on);$('#oliTop').classList.toggle('on',on);$('#penbar').style.cssText=on?'top:auto;bottom:84px':'';$('#bOli').classList.toggle('on',on);if(on){$('#oliTxt').value=oliWord;requestAnimationFrame(drawOli);if(!pen.classList.contains('on'))togglePen();penClear();undoSt=[];penUI()}else if(pen.classList.contains('on')){penClear();togglePen()}}
+$('#bOli').onclick=()=>openOli();$('#oliX').onclick=()=>openOli(false);
+$('#oliShow').onclick=()=>{oliWord=$('#oliTxt').value.trim();store.set('b76_oli_word',oliWord);drawOli()};
+$('#oliTxt').addEventListener('keydown',e=>{if(e.key==='Enter')$('#oliShow').click()});
+$('#oliSz').onclick=()=>{oliBig=!oliBig;store.set('b76_oli_big',oliBig);drawOli()};
+$('#oliClr').onclick=()=>penClear();
+addEventListener('resize',()=>{if($('#oli').classList.contains('on'))drawOli()});
+
 /* ---- vòng quay ---- */
-let wN=store.get('b76_wn',30),wAng=0,spinning=false;
-function drawWheel(){$('#wN').textContent=wN;const c=$('#wheel').getContext('2d'),R=250;c.clearRect(0,0,520,520);c.save();c.translate(260,260);c.rotate(wAng);
- for(let i=0;i<wN;i++){const a0=i*2*Math.PI/wN,a1=(i+1)*2*Math.PI/wN;c.beginPath();c.moveTo(0,0);c.arc(0,0,R,a0,a1);c.fillStyle=['#ffc531','#e53935','#2e9d4f','#1565c0','#8e44ad','#16a085'][i%6];c.fill();c.save();c.rotate((a0+a1)/2);c.fillStyle='#fff';c.font=`800 ${wN>30?20:26}px "Baloo 2", sans-serif`;c.textAlign='right';c.fillText(i+1,R-14,9);c.restore()}
- c.restore();c.beginPath();c.arc(260,260,34,0,7);c.fillStyle='#fff';c.fill();c.beginPath();c.moveTo(500,260);c.lineTo(540,240);c.lineTo(540,280);c.fillStyle='#0b3d7a';c.fill()}
-$('#wMinus').onclick=()=>{wN=Math.max(5,wN-1);store.set('b76_wn',wN);drawWheel()};$('#wPlus').onclick=()=>{wN=Math.min(45,wN+1);store.set('b76_wn',wN);drawWheel()};
-$('#wSpin').onclick=()=>{if(spinning)return;spinning=true;let v=.45+Math.random()*.25,last=-1;(function f(){wAng+=v;v*=.985;const idx=Math.floor((((-wAng)%(2*Math.PI))+4*Math.PI)%(2*Math.PI)/(2*Math.PI/wN));if(idx!==last){sfx.tick();last=idx}drawWheel();if(v>.002)requestAnimationFrame(f);else{spinning=false;good('Số '+(idx+1)+'!');tts('Mời bạn số '+(idx+1))}})()};
+const LOP_1A4=['Gia Hưng','Minh','Nghi','Khả Vy','Khánh An','Thiên An','Huỳnh Anh','Quỳnh Anh','Duy','Quốc Huy','Quốc Hưng','Khoa','Long','Phượng','Bảo Trân','Trung','Vinh','Trúc Vy','Xuyến','Thiên Ân','Gia Huy','Bảo Khang','Ngân','Tấn Phúc','Tiền'];
+let NAMES=store.get('b76_names',LOP_1A4),called=new Set(store.get('b76_called',[])),wAng=0,spinning=false;
+const pool=()=>$('#wNoRep').checked?NAMES.filter(n=>!called.has(n)):NAMES;
+function drawWheel(){const list=pool(),n=Math.max(list.length,1),c=$('#wheel').getContext('2d'),R=300;c.clearRect(0,0,640,640);c.save();c.translate(320,320);c.rotate(wAng);
+ list.forEach((nm,i)=>{const a0=i*2*Math.PI/n,a1=(i+1)*2*Math.PI/n;c.beginPath();c.moveTo(0,0);c.arc(0,0,R,a0,a1);c.fillStyle=['#ffc531','#e53935','#2e9d4f','#1565c0','#8e44ad','#16a085'][i%6];c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke();c.save();c.rotate((a0+a1)/2);c.fillStyle=i%6?'#fff':'#3a2a00';c.font=`700 ${n>30?18:n>20?22:28}px Andika, sans-serif`;c.textAlign='right';c.fillText(nm,R-14,8);c.restore()});
+ c.restore();c.beginPath();c.arc(320,320,40,0,7);c.fillStyle='#fff';c.fill();c.beginPath();c.moveTo(600,320);c.lineTo(640,298);c.lineTo(640,342);c.fillStyle='#0b3d7a';c.fill();
+ $('#wInfo').textContent=`Lớp có ${NAMES.length} bạn · đã gọi ${[...called].filter(x=>NAMES.includes(x)).length} bạn`}
+$('#wNoRep').checked=store.get('b76_norep',true);$('#wNoRep').onchange=e=>{store.set('b76_norep',e.target.checked);drawWheel()};
+$('#wReset').onclick=()=>{called.clear();store.set('b76_called',[]);$('#wName').textContent='Bấm “Quay!”';drawWheel()};
+$('#wEdit').onclick=()=>{const t=$('#wList');if(t.style.display==='none'){t.value=NAMES.join('\n');t.style.display='block';$('#wEdit').textContent='✔ Lưu danh sách'}else{NAMES=t.value.split('\n').map(x=>x.trim()).filter(Boolean);if(!NAMES.length)NAMES=LOP_1A4.slice();store.set('b76_names',NAMES);t.style.display='none';$('#wEdit').textContent='✎ Sửa danh sách';drawWheel()}};
+$('#wSpin').onclick=()=>{if(spinning)return;let list=pool();if(!list.length){toast('Đã gọi hết lớp!');return}spinning=true;$('#wName').textContent='…';let v=.45+Math.random()*.25,last=-1,n=list.length;
+ (function f(){wAng+=v;v*=.985;const idx=Math.floor((((-wAng)%(2*Math.PI))+4*Math.PI)%(2*Math.PI)/(2*Math.PI/n));if(idx!==last){sfx.tick();last=idx}drawWheel();
+  if(v>.002)requestAnimationFrame(f);else{spinning=false;const nm=list[idx];called.add(nm);store.set('b76_called',[...called]);$('#wName').textContent=nm;sfx.ok();confetti();stopAll();tts('Mời bạn '+nm,.85,sayId);setTimeout(drawWheel,1800)}})()};
 
 /* ---- đồng hồ ---- */
 let tLeft=60,tInt=null;
@@ -405,6 +487,7 @@ $('#bVoice').onclick=()=>{loadVoices();const opts=[[AUTO,'Tự động – giọ
  const e=pickEngine();$('#vInfo').textContent=`Đang dùng: ${e===GG?'Google Tiếng Việt (qua mạng)':e?e.name:'chưa có giọng Việt'} · Đã ghi âm ${recKeys.size} chữ/câu trên máy này.`;openModal('mVoice')};
 $('#vSel').onchange=e=>{vName=e.target.value;store.set('b76_voice',vName);$('#bVoice').click()};
 $('#vRate').oninput=e=>{vRate=+e.target.value;$('#vRateV').textContent=vRate;store.set('b76_rate',vRate)};
+$('#vPraise').checked=praiseOn;$('#vPraise').onchange=e=>{praiseOn=e.target.checked;store.set('b76_praise',praiseOn)};
 $('#vTest').onclick=()=>{stopAll();tts('Hoa xoan, tóc xoăn, hoạt hình, nhọn hoắt.',vRate,sayId)};
 
 /* ---- ghi âm giọng cô ---- */
@@ -457,9 +540,9 @@ function afterRender(name){
   $('#readAll').onclick=async()=>{for(const v of VAN)await say(v,.6)}}
  if(name==='Ghép tiếng'){const st={c:'kh',v:'oan',t:''};
   const upd=()=>{['C','V','T'].forEach(k=>$$('#g'+k+' button').forEach(b=>b.classList.toggle('on',b.dataset[k.toLowerCase()]===st[k.toLowerCase()])));
-   if(/t$/.test(st.v)&&st.t&&!['\u0301','\u0323'].includes(st.t)){$('#gOut').innerHTML='<span style="font-size:54px;color:var(--red)">Vần có t cuối chỉ đi với dấu sắc, dấu nặng</span>';$('#gOut').dataset.w='';return}
+   if(/t$/.test(st.v)&&!['\u0301','\u0323'].includes(st.t)){$('#gOut').innerHTML='<span style="font-size:54px;color:var(--red)">Vần có t cuối chỉ đi với dấu sắc, dấu nặng</span>';$('#gOut').dataset.w='';return}
    const vv=st.v.replace(/[aă]/,m=>m+st.t).normalize('NFC');$('#gOut').innerHTML=`<span class="w">${esc(st.c)}</span><span class="v">${esc(vv)}</span>`;$('#gOut').dataset.w=st.c+vv};
-  $$('#gC button').forEach(b=>b.onclick=()=>{st.c=b.dataset.c;sfx.pop();upd()});$$('#gV button').forEach(b=>b.onclick=()=>{st.v=b.dataset.v;sfx.pop();upd()});$$('#gT button').forEach(b=>b.onclick=()=>{st.t=b.dataset.t;sfx.pop();upd()});
+  $$('#gC button').forEach(b=>b.onclick=()=>{st.c=b.dataset.c;sfx.pop();upd()});$$('#gV button').forEach(b=>b.onclick=()=>{st.v=b.dataset.v;sfx.pop();upd()});$$('#gT button').forEach(b=>b.onclick=()=>{st.t=b.dataset.t;stopAll();tts(st.t?b.title:'thanh ngang',.8,sayId);upd()});
   $('#gSay').onclick=()=>$('#gOut').dataset.w&&say($('#gOut').dataset.w,.7);upd()}
  if(name==='Từ ngữ'){
   $$('[data-rev]').forEach(b=>b.onclick=()=>{$('#w'+b.dataset.rev).classList.add('on');say(TUNGU[b.dataset.rev].w);sfx.pop()});
@@ -475,10 +558,10 @@ function afterRender(name){
  if(name==='Nói'){$('#noiVid').onclick=()=>{$('#noiBox').innerHTML=`<video src="${A}trongcay.mp4" autoplay loop muted playsinline></video>`};$('#noiPic').onclick=()=>{$('#noiBox').innerHTML=img('noi-tranh.jpg','Trồng cây')}}
  if(name==='Xếp vào giỏ'){let sel=null;const left=()=>{const n=$$('#chips button').length;$('#sortLeft').textContent=n?`Còn ${n} tiếng`:'Hoàn thành!';if(!n)good('Tuyệt vời!')};left();
   $$('#chips button').forEach(b=>b.onclick=()=>{$$('#chips button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;say(b.dataset.w)});
-  $$('[data-bk]').forEach(k=>k.onclick=()=>{if(!sel)return toast('Chọn một tiếng trước');if(sel.dataset.v===k.dataset.bk){k.querySelector('.got').insertAdjacentHTML('beforeend',`<span>${esc(sel.dataset.w)}</span>`);sel.remove();sel=null;sfx.ok();left()}else{sfx.no();sel.animate([{transform:'translateX(-10px)'},{transform:'translateX(10px)'},{transform:'none'}],{duration:300})}})}
+  $$('[data-bk]').forEach(k=>k.onclick=()=>{if(!sel)return toast('Chọn một tiếng trước');if(sel.dataset.v===k.dataset.bk){k.querySelector('.got').insertAdjacentHTML('beforeend',`<span>${esc(sel.dataset.w)}</span>`);sel.remove();sel=null;sfx.ok();clap(1.2);left()}else{tryAgain();sel.animate([{transform:'translateX(-10px)'},{transform:'translateX(10px)'},{transform:'none'}],{duration:300})}})}
  if(name==='Điền vần'){let done=0;
   $$('[data-fq]').forEach(b=>b.onclick=()=>{const f=FILL[b.dataset.fq],box=$('#fq'+b.dataset.fq);if(box.classList.contains('done'))return;
-   if(b.dataset.v===f.a){box.classList.add('done');box.querySelector('.q').innerHTML=cv(f.full);say(f.full);sfx.ok();if(++done===FILL.length)good('Xuất sắc!')}else{sfx.no();b.style.opacity=.3}})}
+   if(b.dataset.v===f.a){box.classList.add('done');box.querySelector('.q').innerHTML=cv(f.full);sfx.ok();clap(1.4);if(++done===FILL.length)setTimeout(()=>good('Xuất sắc!'),900);else say(f.full).then(()=>{if(praiseOn)tts(KHEN[done%KHEN.length],.9,sayId)})}else{tryAgain();b.style.opacity=.3}})}
  if(name==='Vận dụng'){$('#celebrate').onclick=()=>{sfx.win();confetti(220);toast('Cả lớp giỏi lắm!')};$('#resetSc').onclick=()=>{store.set('b76_score',[0,0,0]);renderScore();go(APP.i)}}
 }
 
