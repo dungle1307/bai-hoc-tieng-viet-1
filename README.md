@@ -4,6 +4,7 @@ Phần mềm bài giảng tương tác theo SGK Tiếng Việt 1, mỗi bài m�
 
 ## Các bài đã có
 - `bai-61/`: ong, ông, ung, ưng
+- `bai-76/`: oan, oăn, oat, oăt (giao diện trình chiếu tivi 16:9, có trang chủ theo môn, vòng quay gọi tên, đồng hồ, bảng điểm tổ, bút vẽ, gợi ý GV theo KHBD)
 
 ## Cách mở
 - Mở trực tuyến qua GitHub Pages: `https://<tên-tài-khoản>.github.io/<tên-kho>/`
