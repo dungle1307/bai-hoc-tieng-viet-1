@@ -419,14 +419,184 @@ S('Vận dụng','Vận dụng',['Bước 1 – Tìm: HS chọn các thẻ từ 
 /* ============ ỨNG DỤNG ============ */
 const APP={lesson:null,i:0};
 const LESSONS={[L76.id]:L76};
-const SUBJ=[{n:'Tiếng Việt',c:'#e53935',i:'Aa',les:[{t:'Bài 76: oan, oăn, oat, oăt',id:L76.id},{t:'Bài 61: ong, ông, ung, ưng',href:'https://dungle1307.github.io/bai-hoc-tieng-viet-1/bai-61/'}]},
- {n:'Toán',c:'#1565c0',i:'1+2',les:[]},{n:'Đạo đức',c:'#2e9d4f',i:'♥',les:[]},{n:'Tự nhiên và Xã hội',c:'#8e44ad',i:'🌿',les:[]},{n:'Hoạt động trải nghiệm',c:'#f39c12',i:'★',les:[]},{n:'Ôn tập – Trò chơi',c:'#16a085',i:'?',les:[]}];
-
+/* ============ DANH MỤC BÀI HỌC – theo Kế hoạch dạy học khối 1 năm học 2026–2027 (Tổ 1) ============ */
+const HV={2:['A a','B b, dấu huyền','C c, dấu sắc','E e Ê ê'],3:['O o, dấu hỏi','Ô ô, dấu nặng','D d Đ đ','Ơ ơ, dấu ngã'],4:['I i K k','H h L l','U u Ư ư','Ch ch Kh kh'],5:['M m N n','G g Gi gi','Gh gh Nh nh','Ng ng Ngh ngh'],6:['R r S s','T t Tr tr','Th th ia','ua ưa'],7:['Ph ph Qu qu','V v X x','Y y','Luyện tập chính tả'],8:['an ăn ân','on ôn ơn','en ên in un','am ăm âm'],9:['om ôm ơm','em êm im um','ai ay ây','oi ôi ơi'],10:['ui ưi','ao eo','au âu êu','iu ưu'],11:['ac ăc âc','oc ôc uc ưc','at ăt ât','ot ôt ơt'],12:['et êt it','ut ưt','ap ăp âp','op ôp ơp'],13:['ep êp ip up','anh ênh inh','ach êch ich','ang ăng âng'],14:['ong ông ung ưng','iêc iên iêp','iêng iêm yên','iêt iêu yêu'],15:['uôi uôm','uôc uôt','uôn uông','ươi ươu'],16:['ươc ươt','ươm ươp','ươn ương','oa oe'],17:['oan oăn oat oăt','oai uê uy','uân uât','uyên uyêt']};
+const TV2=`19|Chủ đề 1: Tôi và các bạn|Bài 1: Tôi là học sinh lớp 1;Bài 2: Đôi tai xấu xí;Bài 3: Bạn của gió;Luyện tập, thực hành
+20|Chủ đề 1: Tôi và các bạn|Bài 4: Giải thưởng tình bạn;Bài 5: Sinh nhật của voi con;Ôn tập
+21|Chủ đề 2: Mái ấm gia đình|Bài 1: Nụ hôn trên bàn tay;Bài 2: Làm anh;Bài 3: Cả nhà đi chơi núi
+22|Chủ đề 2: Mái ấm gia đình|Bài 4: Quạt cho bà ngủ;Bài 5: Bữa cơm gia đình;Bài 6: Ngôi nhà;Ôn tập
+23|Chủ đề 3: Mái trường mến yêu|Bài 1: Tôi đi học;Bài 2: Đi học;Bài 3: Hoa yêu thương
+24|Chủ đề 3: Mái trường mến yêu|Bài 4: Cây bàng và lớp học;Bài 5: Bác trống trường;Bài 6: Giờ ra chơi;Ôn tập
+25|Chủ đề 4: Điều em cần biết|Bài 1: Rửa tay trước khi ăn;Bài 2: Lời chào;Bài 3: Khi mẹ vắng nhà
+26|Chủ đề 4: Điều em cần biết|Bài 4: Nếu không may bị lạc;Bài 5: Đèn giao thông;Ôn tập
+27|Chủ đề 5: Bài học từ cuộc sống|Bài 1: Kiến và chim bồ câu;Bài 2: Câu chuyện của rễ;Bài 3: Câu hỏi của sói
+28|Chủ đề 5: Bài học từ cuộc sống|Bài 4: Chú bé chăn cừu;Bài 5: Tiếng vọng của núi;Ôn tập
+29|Chủ đề 6: Thiên nhiên kì thú|Bài 1: Loài chim của biển cả;Bài 2: Bảy sắc cầu vồng;Bài 3: Chúa tể rừng xanh
+30|Chủ đề 6: Thiên nhiên kì thú|Bài 4: Cuộc thi tài năng rừng xanh;Bài 5: Cây liễu dẻo dai;Ôn tập
+31|Chủ đề 7: Thế giới trong mắt em|Bài 1: Tia nắng đi đâu?;Bài 2: Trong giấc mơ buổi sáng;Bài 3: Ngày mới bắt đầu;Bài 4: Hỏi mẹ
+32|Chủ đề 7: Thế giới trong mắt em|Bài 5: Những cánh cò;Bài 6: Buổi trưa hè;Bài 7: Hoa phượng;Ôn tập
+33|Chủ đề 8: Đất nước và con người|Bài 1: Cậu bé thông minh;Bài 2: Lính cứu hỏa;Bài 3: Lớn lên bạn làm gì?
+34|Chủ đề 8: Đất nước và con người|Bài 4: Ruộng bậc thang ở Sa Pa;Bài 5: Nhớ con;Bài 6: Du lịch biển Việt Nam;Ôn tập
+35|Ôn tập cuối năm|Ôn tập Bài 1;Ôn tập Bài 2;Ôn tập Bài 3;Ôn tập, luyện tập thực hành;Kiểm tra, đánh giá`;
+const TOAN=`1|Các số từ 0 đến 10|Tiết học đầu tiên;Bài 1: Các số 0, 1, 2, 3, 4, 5
+2|Các số từ 0 đến 10|Bài 2: Các số 6, 7, 8, 9, 10
+3|Các số từ 0 đến 10|Bài 3: Nhiều hơn, ít hơn, bằng nhau
+4|Các số từ 0 đến 10|Bài 4: So sánh số
+5|Các số từ 0 đến 10|Bài 5: Mấy và mấy
+6|Các số từ 0 đến 10|Bài 6: Luyện tập chung
+7|Làm quen với một số hình phẳng|Bài 7: Hình vuông, hình tròn, hình tam giác, hình chữ nhật
+8|Làm quen với một số hình phẳng|Bài 8: Thực hành lắp ghép, xếp hình
+9|Phép cộng, phép trừ trong phạm vi 10|Bài 9: Luyện tập chung;Bài 10: Phép cộng trong phạm vi 10
+11|Phép cộng, phép trừ trong phạm vi 10|Bài 11: Phép trừ trong phạm vi 10
+13|Phép cộng, phép trừ trong phạm vi 10|Bài 12: Bảng cộng, bảng trừ trong phạm vi 10
+14|Phép cộng, phép trừ trong phạm vi 10|Bài 13: Luyện tập chung
+15|Làm quen với một số hình khối|Bài 14: Khối lập phương, khối hộp chữ nhật
+16|Làm quen với một số hình khối|Bài 15: Vị trí, định hướng trong không gian;Bài 16: Luyện tập chung
+17|Ôn tập học kì I|Bài 17: Ôn tập các số trong phạm vi 10;Bài 18: Ôn tập phép cộng, phép trừ trong phạm vi 10
+18|Ôn tập học kì I|Bài 19: Ôn tập hình học;Bài 20: Ôn tập chung
+19|Các số đến 100|Bài 21: Số có hai chữ số
+21|Các số đến 100|Bài 22: So sánh số có hai chữ số
+22|Các số đến 100|Bài 23: Bảng các số từ 1 đến 100;Bài 24: Luyện tập chung
+23|Độ dài và đo độ dài|Bài 25: Dài hơn, ngắn hơn;Bài 26: Đơn vị đo độ dài
+24|Độ dài và đo độ dài|Bài 27: Thực hành ước lượng và đo độ dài
+25|Độ dài và đo độ dài|Bài 28: Luyện tập chung;Bài 29: Phép cộng số có hai chữ số với số có một chữ số
+26|Phép cộng, phép trừ trong phạm vi 100|Bài 30: Phép cộng số có hai chữ số với số có hai chữ số
+27|Phép cộng, phép trừ trong phạm vi 100|Bài 31: Phép trừ số có hai chữ số cho số có một chữ số
+28|Phép cộng, phép trừ trong phạm vi 100|Bài 32: Phép trừ số có hai chữ số cho số có hai chữ số
+29|Phép cộng, phép trừ trong phạm vi 100|Bài 33: Luyện tập chung
+30|Thời gian, giờ và lịch|Bài 34: Xem giờ đúng trên đồng hồ
+31|Thời gian, giờ và lịch|Bài 35: Các ngày trong tuần;Bài 36: Thực hành xem lịch và giờ
+32|Thời gian, giờ và lịch|Bài 37: Luyện tập chung
+33|Ôn tập cuối năm|Bài 38: Ôn tập các số và phép tính trong phạm vi 10
+34|Ôn tập cuối năm|Bài 39: Ôn tập các số và phép tính trong phạm vi 100
+35|Ôn tập cuối năm|Bài 40: Ôn tập hình học và đo lường;Bài 41: Ôn tập chung`;
+const DD=['Bài 1: Em giữ sạch đôi tay','Bài 2: Em giữ sạch răng miệng','Bài 3: Em tắm, gội sạch sẽ','Bài 4: Em giữ trang phục gọn gàng, sạch sẽ','Bài 5: Gia đình của em (Tiết 1)','Bài 5: Gia đình của em (Tiết 2)','Bài 6: Lễ phép, vâng lời ông bà, cha mẹ, anh chị','Bài 7: Quan tâm, chăm sóc ông bà','Thực hành kĩ năng giữa học kì 1','Bài 8: Quan tâm, chăm sóc cha mẹ','Bài 9: Chăm sóc, giúp đỡ em nhỏ','Bài 10: Đi học đúng giờ','Bài 11: Học bài và làm bài đầy đủ','Bài 12: Giữ trật tự trong trường, lớp','Bài 13: Giữ gìn tài sản của trường, lớp','Bài 14: Giữ vệ sinh trường, lớp','Bài 15: Gọn gàng, ngăn nắp','Ôn tập – Đánh giá cuối học kì 1','Bài 16: Học tập, sinh hoạt đúng giờ','Bài 17: Tự giác học tập','Bài 18: Tự giác tham gia các hoạt động ở trường','Bài 19: Tự giác làm việc nhà','Bài 20: Không nói dối','Bài 21: Không tự ý lấy và sử dụng đồ của người khác','Bài 22: Nhặt được của rơi trả lại người đánh mất','Bài 23: Biết nhận lỗi','Thực hành kĩ năng giữa học kì 2','Bài 24: Phòng, tránh tai nạn giao thông','Bài 25: Phòng, tránh đuối nước','Bài 26: Phòng, tránh bỏng','Bài 27: Phòng, tránh thương tích do ngã','Bài 28: Phòng, tránh điện giật','Bài 29: Phòng, tránh ngộ độc thực phẩm','Bài 30: Phòng, tránh xâm hại','Ôn tập – Đánh giá cuối học kì 2'];
+const TNXH=`1|Gia đình|Bài 1: Kể về gia đình
+2|Gia đình|Bài 2: Ngôi nhà của em
+3|Gia đình|Bài 3: Đồ dùng trong nhà
+4|Gia đình|Bài 4: An toàn khi sử dụng đồ dùng trong nhà
+5|Gia đình|Bài 5: Ôn tập chủ đề Gia đình
+6|Trường học|Bài 6: Lớp học của em
+8|Trường học|Bài 7: Cùng khám phá trường học
+9|Trường học|Bài 8: Cùng vui ở trường
+10|Trường học|Bài 9: Ôn tập chủ đề Trường học
+12|Cộng đồng địa phương|Bài 10: Cùng khám phá quang cảnh xung quanh
+13|Cộng đồng địa phương|Bài 11: Con người nơi em sống
+14|Cộng đồng địa phương|Bài 12: Vui đón Tết
+15|Cộng đồng địa phương|Bài 13: An toàn trên đường
+16|Cộng đồng địa phương|Bài 14: Ôn tập chủ đề Cộng đồng địa phương
+17|Thực vật và động vật|Ôn tập cuối kì 1;Bài 15: Cây xung quanh em
+19|Thực vật và động vật|Bài 16: Chăm sóc và bảo vệ cây trồng
+20|Thực vật và động vật|Bài 17: Con vật quanh em
+21|Thực vật và động vật|Bài 18: Chăm sóc và bảo vệ vật nuôi
+22|Thực vật và động vật|Bài 19: Ôn tập chủ đề Thực vật và động vật
+24|Con người và sức khỏe|Bài 20: Cơ thể em
+25|Con người và sức khỏe|Bài 21: Các giác quan của cơ thể
+27|Con người và sức khỏe|Bài 22: Ăn, uống hằng ngày
+28|Con người và sức khỏe|Bài 23: Vận động và nghỉ ngơi
+29|Con người và sức khỏe|Bài 24: Tự bảo vệ mình
+30|Con người và sức khỏe|Bài 25: Ôn tập chủ đề Con người và sức khỏe
+31|Trái đất và bầu trời|Bài 26: Cùng khám phá bầu trời
+33|Trái đất và bầu trời|Bài 27: Thời tiết luôn thay đổi
+34|Trái đất và bầu trời|Bài 28: Ôn tập chủ đề Trái đất và bầu trời
+35|Trái đất và bầu trời|Ôn tập cuối kì 2`;
+const HDTN=`1|Chào năm học mới|Bài 1: Làm quen với bạn mới
+2|Chào năm học mới|Bài 2: Những việc nên làm trong giờ học, giờ chơi
+5|Em biết yêu thương|Bài 3: Cảm xúc của em
+6|Em biết yêu thương|Bài 4: Yêu thương con người
+9|Truyền thống trường em|Bài 5: Thân thiện với bạn bè
+10|Truyền thống trường em|Bài 6: Thực hiện Năm điều Bác Hồ dạy
+11|Truyền thống trường em|Bài 7: Kính yêu thầy cô
+13|An toàn cho em|Bài 8: An toàn khi vui chơi
+15|An toàn cho em|Bài 9: Phòng tránh bị bắt nạt
+16|An toàn cho em|Bài 10: Sử dụng đồ dùng an toàn trong gia đình
+17|Em quý trọng bản thân|Bài 11: Chân dung của em
+18|Em quý trọng bản thân|Bài 12: Giữ vệ sinh cá nhân
+19|Em quý trọng bản thân|Bài 13: Ăn uống hợp lí
+20|Em quý trọng bản thân|Bài 14: Sử dụng trang phục hằng ngày
+21|Vui đón mùa xuân|Bài 15: Sắp xếp nhà cửa gọn gàng đón Tết
+23|Vui đón mùa xuân|Bài 16: Ứng xử khi được nhận quà ngày Tết
+25|Tham gia hoạt động cộng đồng|Bài 17: Hàng xóm nhà em
+27|Tham gia hoạt động cộng đồng|Bài 18: Em tham gia các hoạt động xã hội
+29|Quê hương tươi đẹp|Bài 19: Thiên nhiên tươi đẹp quê em
+31|Quê hương tươi đẹp|Bài 20: Em bảo vệ cảnh quan thiên nhiên
+33|Em bảo vệ môi trường|Bài 21: Giữ gìn môi trường sạch, đẹp`;
+// Bài đã có bài giảng tương tác
+const READY={'tv|Bài 76: oan oăn oat oăt':{id:'tv-bai-76'},'tv|Bài 61: ong ông ung ưng':{href:'https://dungle1307.github.io/bai-hoc-tieng-viet-1/bai-61/'}};
+function parseCat(txt){const out=[];txt.trim().split('\n').forEach(l=>{const [w,cd,ls]=l.split('|');ls.split(';').forEach(t=>out.push({w:+w,cd,t}))});return out}
+const CAT={tv:[],toan:parseCat(TOAN),dd:DD.map((t,i)=>({w:i+1,cd:i<17?'Học kì I':'Học kì II',t})),tnxh:parseCat(TNXH),hdtn:parseCat(HDTN)};
+(()=>{const T=CAT.tv,hv='Học vần';
+ [['Làm quen với trường lớp, bạn bè, đồ dùng học tập'],['Làm quen với tư thế đọc, viết, nói, nghe'],['Làm quen với các nét viết cơ bản, chữ số, dấu thanh, bảng chữ cái'],['Luyện viết các nét cơ bản và các chữ số']].forEach(([t])=>T.push({w:1,cd:'Làm quen',t}));
+ let n=1;for(let w=2;w<=17;w++){HV[w].forEach(v=>T.push({w,cd:hv,t:`Bài ${n++}: ${v}`}));T.push({w,cd:hv,t:`Bài ${n++}: Ôn tập và kể chuyện`});T.push({w,cd:hv,t:'Tập viết'})}
+ ['Bài 81: Ôn tập','Bài 82: Ôn tập','Bài 83: Ôn tập','Đánh giá cuối kì I'].forEach(t=>T.push({w:18,cd:'Ôn tập học kì I',t}));
+ T.push(...parseCat(TV2))})();
+const MON=[{k:'tv',n:'Tiếng Việt',c:'#e53935',i:'Aa'},{k:'toan',n:'Toán',c:'#1565c0',i:'1+2'},{k:'dd',n:'Đạo đức',c:'#2e9d4f',i:'♥'},{k:'tnxh',n:'Tự nhiên và Xã hội',c:'#8e44ad',i:'🌿'},{k:'hdtn',n:'Hoạt động trải nghiệm',c:'#ef8a00',i:'★'}];
+// Tuần 1 bắt đầu thứ Hai 07/9/2026 (tuần 17 = 28/12/2026, khớp KHDH: Bài 76 ở tuần 17)
+function nowWeek(){const d0=new Date(2026,8,7),d=new Date();const w=Math.floor((d-d0+2*864e5)/(7*864e5))+1; /* thứ Bảy, Chủ nhật: hiện tuần kế tiếp để soạn bài */return Math.max(1,Math.min(35,w))}
+const HOME={mon:store.get('h_mon','all'),week:store.get('h_week',null)||nowWeek(),mode:store.get('h_mode','tuan'),q:''};
+function weekDates(w){const d=new Date(2026,8,7+(w-1)*7),e=new Date(d.getTime()+4*864e5),f=x=>`${x.getDate()}/${x.getMonth()+1}`;return `${f(d)} – ${f(e)}`}
+function lessonBtn(m,o){const r=READY[m.k+'|'+o.t];const tag=r?(r.id?`<button class="go" data-open="${r.id}">▶ Mở bài giảng</button>`:`<a class="go" href="${r.href}" target="_blank" rel="noopener">▶ Mở bài giảng ↗</a>`):'<span class="soon">Chưa có bài giảng</span>';
+ return `<div class="li ${r?'ok':''}"><i style="background:${m.c}">${m.i}</i><div class="lt"><b>${esc(o.t)}</b><small>${esc(m.n)} · ${esc(o.cd)} · Tuần ${o.w}</small></div>${tag}</div>`}
 function renderHome(){APP.lesson=null;stopAll();$('#ttl').textContent='Bài giảng lớp 1A4 · Năm học 2026–2027';$('#steps').style.display='none';$('#bar').classList.add('home');
-main.innerHTML=`<div class="slide"><style>.subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;flex:1}.subj{background:#fff;border-radius:24px;padding:18px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 0 #0b3d7a1a}.subj h2{font-size:38px;display:flex;align-items:center;gap:12px}.subj h2 i{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-style:normal;color:#fff;font-size:26px}.les{display:flex;flex-direction:column;gap:8px}.les a,.les button{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:14px;padding:10px 14px;font-size:23px;text-align:left;text-decoration:none;color:inherit}.les .go{background:var(--sun)}.les small{font-size:17px;color:#5b6b80}.soon{font-size:19px;color:#7a8799}</style>
-<div class="row" style="align-items:flex-end;flex-wrap:nowrap"><div style="flex:1"><h1 style="font-size:62px;color:var(--deep)">Chào các em lớp 1A4!</h1><p style="margin:4px 0 0;font-size:24px;color:#33506f">Chọn môn và bài học. Bấm “Toàn màn hình” khi chiếu lên tivi.</p></div>${[1,2,3,4].map(i=>img(`be-${i}.png`,'','height:150px')).join('')}</div>
-<div class="subjects">${SUBJ.map(s=>`<div class="subj"><h2><i style="background:${s.c}">${s.i}</i>${s.n}</h2><div class="les">${s.les.length?s.les.map(l=>l.id?`<button class="go" data-open="${l.id}">${esc(l.t)}<span>▶</span></button>`:`<a href="${l.href}" target="_blank" rel="noopener">${esc(l.t)}<small>mở trang riêng ↗</small></a>`).join(''):'<div class="soon">Bài học đang được soạn, sẽ cập nhật tiếp.</div>'}</div></div>`).join('')}</div></div>`;
-if(location.hash&&location.hash!=='#home')history.replaceState(null,'','#home')}
+ const mons=HOME.mon==='all'?MON:MON.filter(m=>m.k===HOME.mon),q=HOME.q.trim().toLowerCase();
+ const readyN=Object.keys(READY).length,total=MON.reduce((a,m)=>a+CAT[m.k].length,0);
+ let body='';
+ if(HOME.mode==='tuan'&&!q){body=mons.map(m=>{const ls=CAT[m.k].filter(o=>o.w===HOME.week);return `<section><h3 style="color:${m.c}">${m.i==='Aa'?'':''}${esc(m.n)} <small>${ls.length?ls.length+' bài':'không có bài mới trong tuần'}</small></h3>${ls.map(o=>lessonBtn(m,o)).join('')}</section>`}).join('')}
+ else{body=mons.map(m=>{let ls=CAT[m.k];if(q)ls=ls.filter(o=>(o.t+' '+o.cd).toLowerCase().includes(q));if(!ls.length)return '';let w=0,out=`<section><h3 style="color:${m.c}">${esc(m.n)} <small>${ls.length} bài</small></h3>`;
+  ls.forEach(o=>{if(o.w!==w){w=o.w;out+=`<div class="wk">Tuần ${w} <span>${weekDates(w)}</span></div>`}out+=lessonBtn(m,o)});return out+'</section>'}).join('')||'<p class="empty">Không tìm thấy bài phù hợp.</p>'}
+ const st=store.get('b76_step',null);
+ main.innerHTML=`<div class="slide" id="home"><style>
+#home{flex-direction:row;gap:18px;padding:16px 22px}
+#home .side{width:340px;flex:none;display:flex;flex-direction:column;gap:8px}
+#home .cls{background:var(--blue);color:#fff;border-radius:22px;padding:10px 16px}#home .cls h1{font-size:36px}#home .cls p{margin:2px 0 0;font-size:19px;opacity:.9}
+#home .mon{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:6px 12px;font-size:22px;line-height:1.15;text-align:left;box-shadow:0 4px 0 #0b3d7a14;border:3px solid transparent}
+#home .mon i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-style:normal;color:#fff;font-size:20px;flex:none}
+#home .mon small{margin-left:auto;font-size:16px;color:#5b6b80}
+#home .mon.on{border-color:var(--sun);background:#fffbe6}
+#home .tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}#home .tools button{background:#fff;border-radius:14px;padding:8px;font-size:19px;box-shadow:0 3px 0 #0b3d7a14}
+#home .mainc{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0}
+#home .bar1{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+#home .wnav{display:flex;align-items:center;background:#fff;border-radius:16px;box-shadow:0 4px 0 #0b3d7a14}
+#home .wnav button{width:54px;height:54px;font-size:26px;color:var(--blue)}#home .wnav b{font-size:28px;min-width:150px;text-align:center}#home .wnav span{font-size:16px;color:#5b6b80;display:block;font-weight:700}
+#home .seg{display:flex;background:#fff;border-radius:14px;padding:4px;box-shadow:0 4px 0 #0b3d7a14}#home .seg button{padding:8px 16px;border-radius:10px;font-size:20px}#home .seg button.on{background:var(--blue);color:#fff}
+#home .now{background:#fff;border-radius:14px;padding:12px 14px;font-size:19px;box-shadow:0 4px 0 #0b3d7a14}
+#home input{flex:1;font:700 21px Andika,sans-serif;padding:12px 16px;border-radius:14px;border:3px solid var(--line);min-width:0}
+#home .cont{background:linear-gradient(90deg,#fff3c4,#fffbe6);border:3px solid var(--sun);border-radius:18px;padding:10px 16px;display:flex;align-items:center;gap:14px;font-size:22px}
+#home .cont button{margin-left:auto}
+#home .list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:14px;padding-right:6px;min-height:0}
+#home section{background:#ffffffcc;border-radius:20px;padding:10px 14px}#home section h3{font-size:28px;margin:2px 0 8px}#home section h3 small{font-size:17px;color:#5b6b80;font-weight:700}
+#home .wk{font-size:18px;color:#33506f;margin:10px 0 4px;border-bottom:2px dashed var(--line)}#home .wk span{color:#7a8799;font-size:15px}
+#home .li{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:8px 12px;margin-bottom:6px}
+#home .li i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-style:normal;color:#fff;font-size:15px;flex:none;opacity:.45}
+#home .li.ok{background:#fffbe6;box-shadow:0 0 0 3px var(--sun)}#home .li.ok i{opacity:1}
+#home .lt{flex:1;display:flex;flex-direction:column}#home .lt b{font-size:22px}#home .lt small{font-size:15px;color:#7a8799}
+#home .go{background:var(--sun);color:#3a2a00;border-radius:12px;padding:8px 16px;font-size:19px;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 #b88a00}
+#home .soon{font-size:16px;color:#9aa7b8;white-space:nowrap}#home .empty{font-size:24px;color:#5b6b80;text-align:center}
+</style>
+<div class="side">
+<div class="cls"><h1>Lớp 1A4</h1><p>Năm học 2026–2027 · ${readyN}/${total} bài đã có bài giảng</p></div>
+<button class="mon ${HOME.mon==='all'?'on':''}" data-mon="all"><i style="background:#33506f">☰</i>Tất cả môn</button>
+${MON.map(m=>{const rn=CAT[m.k].filter(o=>READY[m.k+'|'+o.t]).length;return `<button class="mon ${HOME.mon===m.k?'on':''}" data-mon="${m.k}"><i style="background:${m.c}">${m.i}</i>${esc(m.n)}<small>${rn}/${CAT[m.k].length}</small></button>`}).join('')}
+<div style="font-size:17px;color:#5b6b80;margin-top:6px">Công cụ lớp học</div>
+<div class="tools"><button data-tool="bWheel">🎯 Gọi tên</button><button data-tool="bTimer">⏱ Đồng hồ</button><button data-tool="bOli">📝 Ô li</button><button data-tool="bSnd">🎵 Âm thanh</button></div>
+</div>
+<div class="mainc">
+<div class="bar1">
+<div class="seg"><button data-mode="tuan" class="${HOME.mode==='tuan'?'on':''}">📅 Theo tuần</button><button data-mode="nam" class="${HOME.mode==='nam'?'on':''}">📚 Cả năm</button></div>
+${HOME.mode==='tuan'?`<div class="wnav"><button data-wk="-1">◀</button><b>Tuần ${HOME.week}<span>${weekDates(HOME.week)}</span></b><button data-wk="1">▶</button></div>${HOME.week!==nowWeek()?`<button class="now" data-wk="now">↺ Tuần hiện tại (${nowWeek()})</button>`:''}`:''}
+<input id="hq" placeholder="🔍 Tìm bài: vần, tên bài, chủ đề…" value="${esc(HOME.q)}">
+</div>
+${st!=null?`<div class="cont">▶ <span>Tiếp tục: <b>Tiếng Việt · Bài 76: oan, oăn, oat, oăt</b> – trang ${st+1}/${L76.steps.length} (${esc(L76.steps[st]?L76.steps[st].name:'')})</span><button class="go" data-cont="1">Tiếp tục dạy</button></div>`:''}
+<div class="list">${body}</div>
+</div></div>`;
+ $$('#home [data-mon]').forEach(b=>b.onclick=()=>{HOME.mon=b.dataset.mon;store.set('h_mon',HOME.mon);renderHome()});
+ $$('#home [data-mode]').forEach(b=>b.onclick=()=>{HOME.mode=b.dataset.mode;store.set('h_mode',HOME.mode);renderHome()});
+ $$('#home [data-wk]').forEach(b=>b.onclick=()=>{HOME.week=b.dataset.wk==='now'?nowWeek():Math.max(1,Math.min(35,HOME.week+ +b.dataset.wk));store.set('h_week',HOME.week);renderHome()});
+ $$('#home [data-tool]').forEach(b=>b.onclick=()=>$('#'+b.dataset.tool).click());
+ const cb=$('#home [data-cont]');if(cb)cb.onclick=()=>openLesson(L76.id,store.get('b76_step',0));
+ const qi=$('#hq');qi.oninput=()=>{HOME.q=qi.value;const p=qi.selectionStart;renderHome();const n=$('#hq');n.focus();n.setSelectionRange(p,p)};
+ if(location.hash&&location.hash!=='#home')history.replaceState(null,'','#home')}
+
 
 function openLesson(id,i=0){const L=LESSONS[id];if(!L)return renderHome();APP.lesson=L;$('#ttl').textContent=L.title;$('#steps').style.display='flex';$('#bar').classList.remove('home');
 let g='';$('#steps').innerHTML=L.steps.map((s,k)=>{const h=s.group!==g?`<span class="grp">${s.group}</span>`:'';g=s.group;return h+`<button data-go="${k}">${s.name}</button>`}).join('');go(i);if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
