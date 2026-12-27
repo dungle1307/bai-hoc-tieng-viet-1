@@ -130,10 +130,10 @@ html,body{touch-action:manipulation}
 #oliTop .r1,#oliTop .r2{display:flex;align-items:center;gap:8px;white-space:nowrap}#oliTop .sp{flex:1}#oliTop .zm{display:flex;align-items:center;gap:6px;background:#fff;border-radius:12px;padding:2px 8px}#oliZ{width:170px;accent-color:#6f5bc4;height:30px}#oliZv{font-size:18px;color:#6f5bc4;min-width:64px}
 #oliTop button{background:#fff;border-radius:12px;padding:5px 12px;box-shadow:0 3px 0 #c9b6e6}
 #oliTop button.pri{background:var(--blue);color:#fff;box-shadow:0 3px 0 #0b3d7a}
-#oliTop #oliX{background:var(--red);color:#fff;margin-left:auto;box-shadow:0 3px 0 #a3201d}
+#oliTop #oliUp{margin-left:auto}#oliTop #oliX{background:var(--red);color:#fff;box-shadow:0 3px 0 #a3201d}
 #oliChips button{font:700 24px Andika,sans-serif;color:var(--red);padding:2px 14px;margin-right:6px}
 #oliChips button.on{background:var(--sun)}
-#oliTxt{font:700 24px Andika,sans-serif;width:300px;padding:4px 10px;border-radius:10px;border:3px solid #c9b6e6}
+#oliTxt{font:700 24px Andika,sans-serif;width:280px;padding:4px 10px;border-radius:10px;border:3px solid #c9b6e6}
 #oliScroll{position:absolute;inset:0;overflow:scroll;scroll-behavior:smooth}
 #oliScroll::-webkit-scrollbar{width:34px;height:30px}#oliScroll::-webkit-scrollbar-corner{background:#efeaff}#oliScroll::-webkit-scrollbar-track{background:#efeaff}
 #oliScroll::-webkit-scrollbar-thumb{background:#9c8ad8;border-radius:17px;border:6px solid #efeaff}
@@ -188,8 +188,8 @@ html,body{touch-action:manipulation}
 <label style="font-size:22px;display:flex;gap:10px;align-items:center;margin-top:12px"><input type="checkbox" id="vPraise" style="width:28px;height:28px"> Đọc lời khen khi HS làm đúng (luôn có tiếng vỗ tay)</label>
 <p id="vInfo" style="font-size:19px;color:#5b6b80;margin:10px 0 0"></p></div></div>
 
-<div id="oliTop"><div class="r1"><b>📝 Bảng ô li</b><span>Chữ mẫu:</span><input id="oliTxt" placeholder="gõ chữ hoặc chọn mẫu bên dưới" maxlength="24"><button id="oliShow" class="pri">👁 Hiện mẫu</button><button id="oliHide">Ẩn mẫu</button><button id="oliMode">Vở 5 ô li</button><span class="zm"><button id="oliZo" title="Thu nhỏ ô li">🔍−</button><input id="oliZ" type="range" min="0.5" max="3" step="0.05" title="Kéo để phóng to, thu nhỏ ô li"><button id="oliZi" title="Phóng to ô li">🔍+</button><b id="oliZv"></b></span><button id="oliClr">🗑 Xoá chữ viết</button><button id="oliX">✕ Đóng</button></div>
-<div class="r2"><span>Mẫu nhanh:</span><span id="oliChips"></span><span class="sp"></span><button id="oliUp">▲ Dòng trên</button><button id="oliDown">▼ Dòng dưới</button></div></div>
+<div id="oliTop"><div class="r1"><span>Chữ mẫu:</span><input id="oliTxt" placeholder="gõ chữ hoặc chọn mẫu bên dưới" maxlength="24"><button id="oliShow" class="pri">👁 Hiện mẫu</button><button id="oliHide">Ẩn mẫu</button><button id="oliMode">Vở 5 ô li</button><button id="oliVb">Kẻ dọc: ô vuông</button><button id="oliClr">🗑 Xoá chữ viết</button><button id="oliUp">▲ Dòng trên</button><button id="oliDown">▼ Dòng dưới</button><button id="oliX">✕ Đóng</button></div>
+<div class="r2"><span>Mẫu:</span><span id="oliChips"></span><span class="sp"></span><span class="zm"><button id="oliZo" title="Thu nhỏ ô li">🔍−</button><input id="oliZ" type="range" min="0.5" max="3" step="0.05" title="Kéo để phóng to, thu nhỏ ô li"><button id="oliZi" title="Phóng to ô li">🔍+</button><b id="oliZv"></b></span></div></div>
 <div id="oli"><div id="oliScroll"><div id="oliWrap"><canvas id="oliC" width="1560" height="900"></canvas><canvas id="oliInk" width="1560" height="900"></canvas></div></div></div>
 <div id="snd"><div class="sh"><b>🎵 Âm thanh</b><button id="sndX">✕</button></div>
 <div class="sg">Lời nhận xét <small>(có thể ghi âm giọng cô bằng 🎙)</small></div>
@@ -667,7 +667,7 @@ addEventListener('pointermove',e=>{if(!pan)return;const k=$('#stage').getBoundin
 addEventListener('pointerup',()=>pan=null);
 
 /* ---- bảng ô li ---- */
-let oliN=store.get('b76_oli_n',5),oliRows=3,oliZ=store.get('b76_oli_z',1),oliWord=store.get('b76_oli_word','oan');
+let oliV=store.get('b76_oli_v','vuong'),oliN=store.get('b76_oli_n',5),oliRows=3,oliZ=store.get('b76_oli_z',1),oliWord=store.get('b76_oli_word','oan');
 const OLI_ROWS=[3,4,2],OLI_CHIPS=['oan','oăn','oat','oăt','khoan','hoa xoan','tóc xoăn','hoạt hình','nhọn hoắt'];
 function drawOli(keepInk){const sc=$('#oliScroll'),c=$('#oliC'),ink=$('#oliInk');const W=Math.max(800,sc.clientWidth),VH=Math.max(300,sc.clientHeight);
  /* cỡ ô li tính để nhìn thấy đúng số dòng (mặc định 3 dòng); kéo thanh trượt để xem các dòng dưới */
@@ -678,13 +678,17 @@ function drawOli(keepInk){const sc=$('#oliScroll'),c=$('#oliC'),ink=$('#oliInk')
  const right=left+Math.floor((W-left-20)/sq)*sq;
  g.strokeStyle='#ef9a9a';g.lineWidth=3;g.beginPath();g.moveTo(left-22,0);g.lineTo(left-22,H);g.stroke();
  for(let y=top,i=0;i<=TOTAL*oliN;y+=li,i++){const bold=i%oliN===0;g.strokeStyle=bold?'#6f5bc4':'#c9bff0';g.lineWidth=bold?3:1.3;g.beginPath();g.moveTo(left,y);g.lineTo(right,y);g.stroke()}
- g.strokeStyle='#b4a7ea';g.lineWidth=1.6;for(let x=left;x<=right;x+=sq){g.beginPath();g.moveTo(x,top);g.lineTo(x,top+sq*TOTAL);g.stroke()}
+ /* đường kẻ dọc như vở: rõ ở mỗi ô vuông; chọn thêm kẻ dọc mảnh từng ô li */
+ if(oliV==='li'){g.strokeStyle='#ddd5f7';g.lineWidth=1.1;for(let x=left;x<=right;x+=li){g.beginPath();g.moveTo(x,top);g.lineTo(x,top+sq*TOTAL);g.stroke()}}
+ g.strokeStyle='#6f5bc4';g.lineWidth=2.6;for(let x=left;x<=right+1;x+=sq){g.beginPath();g.moveTo(x,top);g.lineTo(x,top+sq*TOTAL);g.stroke()}
+ /* vẽ lại dòng kẻ ngang đậm lên trên cho rõ */
+ for(let r=0;r<=TOTAL;r++){const y=top+sq*r;g.strokeStyle='#6f5bc4';g.lineWidth=3;g.beginPath();g.moveTo(left,y);g.lineTo(right,y);g.stroke()}
  g.fillStyle='#9c8ad8';g.font=`700 ${Math.round(li*.7)}px Andika, sans-serif`;g.textAlign='right';for(let r=1;r<=TOTAL;r++)g.fillText(r,left-30,top+sq*r-4);g.textAlign='left';
  if(oliWord){/* chữ cỡ vừa: thân chữ cao 2 ô li, chân chữ đặt trên dòng kẻ đậm */
   g.font='400 100px Andika, sans-serif';const xh=g.measureText('x').actualBoundingBoxAscent||50,fs=100*2*li/xh;g.font=`400 ${fs}px Andika, sans-serif`;g.textBaseline='alphabetic';
   const x0=left+li,wv=g.measureText(oliWord).width;g.fillStyle='#1565c0';g.fillText(oliWord,x0,top+sq);
   g.setLineDash([3,7]);g.lineWidth=2.4;g.strokeStyle='#8f8f8f';for(let rr=2;rr<=3;rr++)for(let x=x0;x+wv<=right;x+=wv+sq)g.strokeText(oliWord,x,top+sq*rr);g.setLineDash([])}
- $('#oliZ').value=oliZ;$('#oliZv').textContent=Math.round(oliZ*100)+'%';$('#oliWrap').style.width=(oliZ*100)+'%';$('#oliMode').textContent=`Vở ${oliN} ô li`;$('#oliTxt').value=oliWord;
+ $('#oliZ').value=oliZ;$('#oliZv').textContent=Math.round(oliZ*100)+'%';$('#oliWrap').style.width=(oliZ*100)+'%';$('#oliMode').textContent=`Vở ${oliN} ô li`;$('#oliVb').textContent=oliV==='li'?'Kẻ dọc: từng ô li':'Kẻ dọc: ô vuông';$('#oliTxt').value=oliWord;
  $$('#oliChips button').forEach(b=>b.classList.toggle('on',b.dataset.w===oliWord));oliStep=sq}
 let oliStep=200;
 function oliInkOn(){const o=$('#oli').classList.contains('on');$('#oliInk').classList.toggle('on',o&&pen.classList.contains('on'));pen.classList.toggle('oli',o)}
@@ -703,6 +707,7 @@ function oliZoom(z){const sc=$('#oliScroll'),cx=(sc.scrollLeft+sc.clientWidth/2)
  oliZ=Math.max(.5,Math.min(3,Math.round(z*20)/20));store.set('b76_oli_z',oliZ);$('#oliWrap').style.width=(oliZ*100)+'%';$('#oliZ').value=oliZ;$('#oliZv').textContent=Math.round(oliZ*100)+'%';
  sc.style.scrollBehavior='auto';sc.scrollLeft=cx*sc.scrollWidth-sc.clientWidth/2;sc.scrollTop=cy*sc.scrollHeight-sc.clientHeight/2;sc.style.scrollBehavior=''}
 $('#oliZ').oninput=e=>oliZoom(+e.target.value);$('#oliZi').onclick=()=>oliZoom(oliZ+.25);$('#oliZo').onclick=()=>oliZoom(oliZ-.25);$('#oliZv').onclick=()=>oliZoom(1);
+$('#oliVb').onclick=()=>{oliV=oliV==='li'?'vuong':'li';store.set('b76_oli_v',oliV);drawOli(true)};
 $('#oliMode').onclick=()=>{oliN=oliN===5?4:5;store.set('b76_oli_n',oliN);drawOli();undoSt=[];redoSt=[];penUI()};
 $('#oliClr').onclick=()=>penClear();
 
