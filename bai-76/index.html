@@ -108,6 +108,8 @@ html,body{touch-action:manipulation}
 #penbar{position:absolute;z-index:31;left:50%;top:110px;transform:translateX(-50%);display:none;gap:8px;background:#fff;border-radius:16px;padding:8px;box-shadow:0 6px 20px #0003}
 #penbar.on{display:flex}
 #penbar button{white-space:nowrap;min-width:50px;height:50px;border-radius:12px;font-size:20px;padding:0 10px;display:flex;align-items:center;gap:6px;justify-content:center}
+#pbDrag{cursor:grab;touch-action:none;background:#e8eefc!important;font-size:24px}#pbDrag:active{cursor:grabbing}#pbRot{background:#e8eefc!important}
+#penbar.dragging{opacity:.85;box-shadow:0 10px 30px #0006}
 #penbar.side{left:6px;top:112px;transform:none;flex-direction:column;padding:6px;gap:6px}#penbar.side .lb{display:none}#penbar.side .sep{width:auto;height:2px;margin:2px 0}#penbar.side button{min-width:54px;height:46px;padding:0}#penbar i{font-style:normal}
 #penbar [data-c].on{outline:4px solid var(--sun);outline-offset:2px}
 #penbar .t{background:var(--soft)}#penbar .t.on{background:var(--sun)}
@@ -158,7 +160,7 @@ html,body{touch-action:manipulation}
 #recbar button{background:#fff;color:var(--red);border-radius:12px;padding:6px 14px}
 </style>
 <canvas id="pen"></canvas>
-<div id="penbar"><button data-c="#e53935" class="on" style="background:#e53935" title="Bút đỏ"></button><button data-c="#1565c0" style="background:#1565c0" title="Bút xanh"></button><button data-c="#2e9d4f" style="background:#2e9d4f" title="Bút xanh lá"></button><button data-c="#111" style="background:#111" title="Bút đen"></button><span class="sep"></span><button class="t on" id="penNib" title="Nét thanh – nét đậm">✒️<span class="lb"> Thanh đậm</span></button><button class="t" id="penSz" title="Nét to / nhỏ"><i id="penSzI">●</i><span class="lb"> Nét</span></button><button class="t" id="penEr" title="Tẩy">🧽<span class="lb"> Tẩy</span></button><button class="t" id="penUndo" title="Trở lại (Ctrl+Z)">↶<span class="lb"> Trở lại</span></button><button class="t" id="penRedo" title="Làm lại">↷</button><button class="t" id="penClr" title="Xoá hết">🗑<span class="lb"> Xoá hết</span></button><span class="sep"></span><button id="penOff" style="background:var(--red);color:#fff" title="Tắt bút">✕<span class="lb"> Tắt bút</span></button></div>
+<div id="penbar"><button id="pbDrag" title="Giữ và kéo để di chuyển thanh bút (bấm đúp: về chỗ cũ)">✥</button><button id="pbRot" title="Đổi thanh ngang / dọc">⇄</button><button data-c="#e53935" class="on" style="background:#e53935" title="Bút đỏ"></button><button data-c="#1565c0" style="background:#1565c0" title="Bút xanh"></button><button data-c="#2e9d4f" style="background:#2e9d4f" title="Bút xanh lá"></button><button data-c="#111" style="background:#111" title="Bút đen"></button><span class="sep"></span><button class="t on" id="penNib" title="Nét thanh – nét đậm">✒️<span class="lb"> Thanh đậm</span></button><button class="t" id="penSz" title="Nét to / nhỏ"><i id="penSzI">●</i><span class="lb"> Nét</span></button><button class="t" id="penEr" title="Tẩy">🧽<span class="lb"> Tẩy</span></button><button class="t" id="penUndo" title="Trở lại (Ctrl+Z)">↶<span class="lb"> Trở lại</span></button><button class="t" id="penRedo" title="Làm lại">↷</button><button class="t" id="penClr" title="Xoá hết">🗑<span class="lb"> Xoá hết</span></button><span class="sep"></span><button id="penOff" style="background:var(--red);color:#fff" title="Tắt bút">✕<span class="lb"> Tắt bút</span></button></div>
 <div id="recbar"><span id="recMsg">Chế độ ghi âm: bấm vào chữ cần ghi âm</span><button id="recStop" style="display:none">⏹ Dừng và lưu</button><button id="recDel">🗑 Xoá bản ghi</button><button id="recOff">Thoát</button></div>
 
 <div class="modal" id="mWheel"><div class="mbox" style="text-align:center;width:1180px"><button class="x" data-close>✕</button><h3>Vòng quay gọi tên – lớp 1A4</h3>
@@ -189,7 +191,7 @@ html,body{touch-action:manipulation}
 <p id="vInfo" style="font-size:19px;color:#5b6b80;margin:10px 0 0"></p></div></div>
 
 <div id="oliTop"><div class="r1"><span>Chữ mẫu:</span><input id="oliTxt" placeholder="gõ chữ hoặc chọn mẫu bên dưới" maxlength="24"><button id="oliShow" class="pri">👁 Hiện mẫu</button><button id="oliHide">Ẩn mẫu</button><button id="oliMode">Vở 5 ô li</button><button id="oliVb">Kẻ dọc: ô vuông</button><button id="oliClr">🗑 Xoá chữ viết</button><button id="oliUp">▲ Dòng trên</button><button id="oliDown">▼ Dòng dưới</button><button id="oliX">✕ Đóng</button></div>
-<div class="r2"><span>Mẫu:</span><span id="oliChips"></span><span class="sp"></span><span class="zm"><button id="oliZo" title="Thu nhỏ ô li">🔍−</button><input id="oliZ" type="range" min="0.5" max="3" step="0.05" title="Kéo để phóng to, thu nhỏ ô li"><button id="oliZi" title="Phóng to ô li">🔍+</button><b id="oliZv"></b></span></div></div>
+<div class="r2"><span>Mẫu chữ viết trong sách:</span><span id="oliChips"></span><small id="oliNote" style="color:#a3201d;font-size:16px"></small><span class="sp"></span><span class="zm"><button id="oliZo" title="Thu nhỏ ô li">🔍−</button><input id="oliZ" type="range" min="0.5" max="3" step="0.05" title="Kéo để phóng to, thu nhỏ ô li"><button id="oliZi" title="Phóng to ô li">🔍+</button><b id="oliZv"></b></span></div></div>
 <div id="oli"><div id="oliScroll"><div id="oliWrap"><canvas id="oliC" width="1560" height="900"></canvas><canvas id="oliInk" width="1560" height="900"></canvas></div></div></div>
 <div id="snd"><div class="sh"><b>🎵 Âm thanh</b><button id="sndX">✕</button></div>
 <div class="sg">Lời nhận xét <small>(có thể ghi âm giọng cô bằng 🎙)</small></div>
@@ -667,8 +669,11 @@ addEventListener('pointermove',e=>{if(!pan)return;const k=$('#stage').getBoundin
 addEventListener('pointerup',()=>pan=null);
 
 /* ---- bảng ô li ---- */
-let oliV=store.get('b76_oli_v','vuong'),oliN=store.get('b76_oli_n',5),oliRows=3,oliZ=store.get('b76_oli_z',1),oliWord=store.get('b76_oli_word','oan');
-const OLI_ROWS=[3,4,2],OLI_CHIPS=['oan','oăn','oat','oăt','khoan','hoa xoan','tóc xoăn','hoạt hình','nhọn hoắt'];
+let oliV=store.get('b76_oli_v','vuong'),oliN=store.get('b76_oli_n',5),oliRows=3,oliZ=store.get('b76_oli_z',1),oliWord=store.get('b76_oli_word','oan');if(!['oan','oăn','oat','oăt','tóc xoăn','nhọn hoắt'].includes(oliWord)&&!store.get('b76_oli_custom',false))oliWord='oan';
+const OLI_ROWS=[3,4,2],OLI_CHIPS=['oan','oăn','oat','oăt','tóc xoăn','nhọn hoắt'];
+/* chữ viết mẫu lấy đúng từ vở Tập viết / video viết mẫu của bài (li: cỡ 1 ô li trong ảnh, base: chân chữ) */
+const BOOK={"oan": {"f": "mau/oan.png", "li": 58.5, "base": 118}, "oăn": {"f": "mau/oan2.png", "li": 58.5, "base": 151}, "oat": {"f": "mau/oat.png", "li": 58.5, "base": 172}, "oăt": {"f": "mau/oat2.png", "li": 58.5, "base": 172}, "tóc xoăn": {"f": "mau/toc-xoan.png", "li": 57.0, "base": 168}, "nhọn hoắt": {"f": "mau/nhon-hoat.png", "li": 57.0, "base": 282}};
+const BOOKIMG={};Object.entries(BOOK).forEach(([k,m])=>{const im=new Image();im.onload=()=>{if($('#oli').classList.contains('on')&&oliWord===k)drawOli(true)};im.src=A+m.f;BOOKIMG[k]=im});
 function drawOli(keepInk){const sc=$('#oliScroll'),c=$('#oliC'),ink=$('#oliInk');const W=Math.max(800,sc.clientWidth),VH=Math.max(300,sc.clientHeight);
  /* cỡ ô li tính để nhìn thấy đúng số dòng (mặc định 3 dòng); kéo thanh trượt để xem các dòng dưới */
  const li=Math.floor((VH-24)/(oliRows*oliN)),sq=li*oliN,left=150,top=Math.round(li*.6),TOTAL=10,H=top+sq*TOTAL+li;
@@ -684,15 +689,20 @@ function drawOli(keepInk){const sc=$('#oliScroll'),c=$('#oliC'),ink=$('#oliInk')
  /* vẽ lại dòng kẻ ngang đậm lên trên cho rõ */
  for(let r=0;r<=TOTAL;r++){const y=top+sq*r;g.strokeStyle='#6f5bc4';g.lineWidth=3;g.beginPath();g.moveTo(left,y);g.lineTo(right,y);g.stroke()}
  g.fillStyle='#9c8ad8';g.font=`700 ${Math.round(li*.7)}px Andika, sans-serif`;g.textAlign='right';for(let r=1;r<=TOTAL;r++)g.fillText(r,left-30,top+sq*r-4);g.textAlign='left';
- if(oliWord){/* chữ cỡ vừa: thân chữ cao 2 ô li, chân chữ đặt trên dòng kẻ đậm */
+ const bk=BOOK[oliWord],bi=BOOKIMG[oliWord];
+ if(bk&&bi&&bi.complete&&bi.naturalWidth){/* mẫu chữ viết thường trong sách: thân chữ cao 2 ô li, chân chữ trên dòng kẻ đậm */
+  const k=li/bk.li,w=bi.naturalWidth*k,h=bi.naturalHeight*k,x0=left+li;
+  g.drawImage(bi,x0,top+sq-bk.base*k,w,h);
+  g.globalAlpha=.22;for(let rr=2;rr<=3;rr++)for(let x=x0;x+w<=right;x+=w+sq)g.drawImage(bi,x,top+sq*rr-bk.base*k,w,h);g.globalAlpha=1}
+ else if(oliWord){/* chữ cỡ vừa: thân chữ cao 2 ô li, chân chữ đặt trên dòng kẻ đậm */
   g.font='400 100px Andika, sans-serif';const xh=g.measureText('x').actualBoundingBoxAscent||50,fs=100*2*li/xh;g.font=`400 ${fs}px Andika, sans-serif`;g.textBaseline='alphabetic';
   const x0=left+li,wv=g.measureText(oliWord).width;g.fillStyle='#1565c0';g.fillText(oliWord,x0,top+sq);
   g.setLineDash([3,7]);g.lineWidth=2.4;g.strokeStyle='#8f8f8f';for(let rr=2;rr<=3;rr++)for(let x=x0;x+wv<=right;x+=wv+sq)g.strokeText(oliWord,x,top+sq*rr);g.setLineDash([])}
  $('#oliZ').value=oliZ;$('#oliZv').textContent=Math.round(oliZ*100)+'%';$('#oliWrap').style.width=(oliZ*100)+'%';$('#oliMode').textContent=`Vở ${oliN} ô li`;$('#oliVb').textContent=oliV==='li'?'Kẻ dọc: từng ô li':'Kẻ dọc: ô vuông';$('#oliTxt').value=oliWord;
- $$('#oliChips button').forEach(b=>b.classList.toggle('on',b.dataset.w===oliWord));oliStep=sq}
+ $$('#oliChips button').forEach(b=>b.classList.toggle('on',b.dataset.w===oliWord));$('#oliNote').textContent=oliWord&&!BOOK[oliWord]?'(chữ in – sách chưa có mẫu chữ viết này)':'';oliStep=sq}
 let oliStep=200;
 function oliInkOn(){const o=$('#oli').classList.contains('on');$('#oliInk').classList.toggle('on',o&&pen.classList.contains('on'));pen.classList.toggle('oli',o)}
-function openOli(on=!$('#oli').classList.contains('on')){$('#oli').classList.toggle('on',on);$('#oliTop').classList.toggle('on',on);$('#penbar').classList.toggle('side',on);$('#bOli').classList.toggle('on',on);
+function openOli(on=!$('#oli').classList.contains('on')){$('#oli').classList.toggle('on',on);$('#oliTop').classList.toggle('on',on);$('#penbar').classList.toggle('side',on);applyPB();$('#bOli').classList.toggle('on',on);
  if(on){requestAnimationFrame(()=>{drawOli();$('#oliScroll').scrollTop=0});setInk($('#oliInk'));if(!pen.classList.contains('on'))togglePen();undoSt=[];redoSt=[];penUI()}
  else{setInk(pen);undoSt=[];redoSt=[];if(pen.classList.contains('on'))togglePen()}oliInkOn()}
 $('#oliChips').innerHTML=OLI_CHIPS.map(w=>`<button data-w="${w}">${w}</button>`).join('');
@@ -761,7 +771,19 @@ const pen=$('#pen');let ink=pen,pc=pen.getContext('2d');function setInk(c){ink=c
 function stagePt(e,el){const r=el.getBoundingClientRect();return [(e.clientX-r.left)*el.width/r.width,(e.clientY-r.top)*el.height/r.height]}
 function snap(){undoSt.push(pc.getImageData(0,0,ink.width,ink.height));if(undoSt.length>40)undoSt.shift();redoSt=[]}
 function penUI(){$$('#penbar [data-c]').forEach(b=>b.classList.toggle('on',!erasing&&b.dataset.c===penCol));$('#penEr').classList.toggle('on',erasing);$('#penSzI').textContent=penW>7?'⬤':'●';$('#penUndo').style.opacity=undoSt.length?1:.4;$('#penRedo').style.opacity=redoSt.length?1:.4}
-function togglePen(){const on=!pen.classList.contains('on');pen.classList.toggle('on',on);$('#penbar').classList.toggle('on',on);$('#bPen').classList.toggle('on',on);if(typeof oliInkOn==='function')oliInkOn();penUI()}
+/* thanh bút di chuyển được: kéo nút ✥ tới chỗ khác để không che chữ, hình */
+const pb=$('#penbar');function pbKey(){return $('#oli').classList.contains('on')?'b76_pb_oli':'b76_pb_main'}
+function applyPB(){const p=store.get(pbKey(),null),v=store.get(pbKey()+'_v',null);
+ if(v!=null)pb.classList.toggle('side',v);
+ if(p){pb.style.left=p[0]+'px';pb.style.top=p[1]+'px';pb.style.bottom='auto';pb.style.transform='none'}else{pb.style.left='';pb.style.top='';pb.style.bottom='';pb.style.transform=''}}
+function clampPB(){const W=1600,H=900,w=pb.offsetWidth,h=pb.offsetHeight;let x=pb.offsetLeft,y=pb.offsetTop;x=Math.max(0,Math.min(W-w,x));y=Math.max(0,Math.min(H-h,y));pb.style.left=x+'px';pb.style.top=y+'px';return [x,y]}
+(()=>{let d=null;const h=$('#pbDrag');
+ h.addEventListener('pointerdown',e=>{e.preventDefault();h.setPointerCapture(e.pointerId);const sr=$('#stage').getBoundingClientRect(),r=pb.getBoundingClientRect(),k=sr.width/1600;d={x:e.clientX,y:e.clientY,l:(r.left-sr.left)/k,t:(r.top-sr.top)/k,k};pb.style.transform='none';pb.style.bottom='auto';pb.style.left=d.l+'px';pb.style.top=d.t+'px';pb.classList.add('dragging')});
+ h.addEventListener('pointermove',e=>{if(!d)return;pb.style.left=(d.l+(e.clientX-d.x)/d.k)+'px';pb.style.top=(d.t+(e.clientY-d.y)/d.k)+'px'});
+ h.addEventListener('pointerup',()=>{if(!d)return;d=null;pb.classList.remove('dragging');store.set(pbKey(),clampPB())});
+ h.addEventListener('dblclick',()=>{store.set(pbKey(),null);store.set(pbKey()+'_v',null);pb.classList.toggle('side',$('#oli').classList.contains('on'));applyPB()});
+ $('#pbRot').onclick=()=>{pb.classList.toggle('side');store.set(pbKey()+'_v',pb.classList.contains('side'));if(store.get(pbKey(),null))store.set(pbKey(),clampPB())}})();
+function togglePen(){const on=!pen.classList.contains('on');pen.classList.toggle('on',on);$('#penbar').classList.toggle('on',on);if(on)applyPB();$('#bPen').classList.toggle('on',on);if(typeof oliInkOn==='function')oliInkOn();penUI()}
 function penUndo(){if(!undoSt.length)return;redoSt.push(pc.getImageData(0,0,ink.width,ink.height));pc.putImageData(undoSt.pop(),0,0);penUI()}
 function penRedo(){if(!redoSt.length)return;undoSt.push(pc.getImageData(0,0,ink.width,ink.height));pc.putImageData(redoSt.pop(),0,0);penUI()}
 function penClear(){snap();pc.clearRect(0,0,ink.width,ink.height);penUI()}
