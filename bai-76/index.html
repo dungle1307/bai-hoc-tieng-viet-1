@@ -160,7 +160,7 @@ html,body{touch-action:manipulation}
 #recbar button{background:#fff;color:var(--red);border-radius:12px;padding:6px 14px}
 </style>
 <canvas id="pen"></canvas>
-<div id="penbar"><button id="pbDrag" title="Giữ và kéo để di chuyển thanh bút (bấm đúp: về chỗ cũ)">✥</button><button id="pbRot" title="Đổi thanh ngang / dọc">⇄</button><button data-c="#e53935" class="on" style="background:#e53935" title="Bút đỏ"></button><button data-c="#1565c0" style="background:#1565c0" title="Bút xanh"></button><button data-c="#2e9d4f" style="background:#2e9d4f" title="Bút xanh lá"></button><button data-c="#111" style="background:#111" title="Bút đen"></button><span class="sep"></span><button class="t on" id="penNib" title="Nét thanh – nét đậm">✒️<span class="lb"> Thanh đậm</span></button><button class="t" id="penSz" title="Nét to / nhỏ"><i id="penSzI">●</i><span class="lb"> Nét</span></button><button class="t" id="penEr" title="Tẩy">🧽<span class="lb"> Tẩy</span></button><button class="t" id="penUndo" title="Trở lại (Ctrl+Z)">↶<span class="lb"> Trở lại</span></button><button class="t" id="penRedo" title="Làm lại">↷</button><button class="t" id="penClr" title="Xoá hết">🗑<span class="lb"> Xoá hết</span></button><span class="sep"></span><button id="penOff" style="background:var(--red);color:#fff" title="Tắt bút">✕<span class="lb"> Tắt bút</span></button></div>
+<div id="penbar"><button id="pbDrag" title="Giữ và kéo để di chuyển thanh bút (bấm đúp: về chỗ cũ)">✥</button><button id="pbRot" title="Đổi thanh ngang / dọc">⇄</button><button data-c="#e53935" class="on" style="background:#e53935" title="Bút đỏ"></button><button data-c="#1565c0" style="background:#1565c0" title="Bút xanh"></button><button data-c="#2e9d4f" style="background:#2e9d4f" title="Bút xanh lá"></button><button data-c="#111" style="background:#111" title="Bút đen"></button><span class="sep"></span><button class="t on" id="penNeat" title="Làm gọn, thẳng nét chữ">✨<span class="lb"> Gọn nét</span></button><button class="t on" id="penNib" title="Nét thanh – nét đậm">✒️<span class="lb"> Thanh đậm</span></button><button class="t" id="penSz" title="Nét to / nhỏ"><i id="penSzI">●</i><span class="lb"> Nét</span></button><button class="t" id="penEr" title="Tẩy">🧽<span class="lb"> Tẩy</span></button><button class="t" id="penUndo" title="Trở lại (Ctrl+Z)">↶<span class="lb"> Trở lại</span></button><button class="t" id="penRedo" title="Làm lại">↷</button><button class="t" id="penClr" title="Xoá hết">🗑<span class="lb"> Xoá hết</span></button><span class="sep"></span><button id="penOff" style="background:var(--red);color:#fff" title="Tắt bút">✕<span class="lb"> Tắt bút</span></button></div>
 <div id="recbar"><span id="recMsg">Chế độ ghi âm: bấm vào chữ cần ghi âm</span><button id="recStop" style="display:none">⏹ Dừng và lưu</button><button id="recDel">🗑 Xoá bản ghi</button><button id="recOff">Thoát</button></div>
 
 <div class="modal" id="mWheel"><div class="mbox" style="text-align:center;width:1180px"><button class="x" data-close>✕</button><h3>Vòng quay gọi tên – lớp 1A4</h3>
@@ -798,13 +798,41 @@ $('#penNib').classList.toggle('on',nib);$('#penNib').onclick=()=>{nib=!nib;store
 function nibLen(dx,dy,pr){const mx=penW*2;const len=Math.hypot(dx,dy)||1,down=dy/len;let L=down>0?mx*(.55+.45*down):mx*.22;if(pr>0&&pr!==.5)L*=.4+pr*1.2;return L}
 function nibSeg(x0,y0,L0,x1,y1,L1){const a0=L0/2,a1=L1/2;pc.beginPath();pc.moveTo(x0-a0,y0);pc.lineTo(x0+a0,y0);pc.lineTo(x1+a1,y1);pc.lineTo(x1-a1,y1);pc.closePath();pc.fill();
  pc.lineWidth=1.8;pc.beginPath();pc.moveTo(x0,y0);pc.lineTo(x1,y1);pc.stroke()}
-[pen,$('#oliInk')].forEach(el=>{el.addEventListener('pointerdown',e=>{if(ink!==el){setInk(el);undoSt=[];redoSt=[]}drawing=true;snap();el.setPointerCapture(e.pointerId);const [x,y]=stagePt(e,el);pc.globalCompositeOperation=erasing?'destination-out':'source-over';pc.strokeStyle=penCol;pc.fillStyle=penCol;pc.lineCap='round';pc.lineJoin='round';
- lastP=[x,y];lastL=penW*.6;pc.beginPath();pc.arc(x,y,erasing?25:(nib?1.5:penW/2),0,7);pc.fill();penUI()});
-el.addEventListener('pointermove',e=>{if(!drawing)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of (evs.length?evs:[e])){const [x,y]=stagePt(ev,el),dx=x-lastP[0],dy=y-lastP[1];if(Math.hypot(dx,dy)<1.2)continue;
+/* ---- Làm gọn nét: chống run tay khi viết, nét gần thẳng tự kéo thẳng ---- */
+let neat=store.get('b76_neat',true),raw=[],sm=null,strokeBase=null;
+function drawPts(P){/* vẽ lại cả nét thành một khối liền cho mép mịn (ngòi bút máy nằm ngang) */
+ if(!P.length)return;
+ if(erasing||!nib){pc.lineWidth=erasing?50:penW;pc.beginPath();pc.moveTo(P[0][0],P[0][1]);for(const q of P)pc.lineTo(q[0],q[1]);pc.stroke();return}
+ const Ls=[penW*.6];for(let i=1;i<P.length;i++){const dx=P[i][0]-P[i-1][0],dy=P[i][1]-P[i-1][1];Ls.push(Ls[i-1]*.6+nibLen(dx,dy,P[i][2])*.4)}
+ for(let k=0;k<2;k++)for(let i=1;i<Ls.length-1;i++)Ls[i]=(Ls[i-1]+Ls[i]*2+Ls[i+1])/4;
+ pc.beginPath();pc.moveTo(P[0][0]-Ls[0]/2,P[0][1]);for(let i=1;i<P.length;i++)pc.lineTo(P[i][0]-Ls[i]/2,P[i][1]);
+ for(let i=P.length-1;i>=0;i--)pc.lineTo(P[i][0]+Ls[i]/2,P[i][1]);pc.closePath();pc.fill('nonzero');
+ /* các đoạn ngòi để lấp chỗ nét quay ngược */
+ for(let i=1;i<P.length;i++){const a0=Ls[i-1]/2,a1=Ls[i]/2,[x0,y0]=P[i-1],[x1,y1]=P[i];pc.beginPath();pc.moveTo(x0-a0,y0);pc.lineTo(x0+a0,y0);pc.lineTo(x1+a1,y1);pc.lineTo(x1-a1,y1);pc.closePath();pc.fill()}
+ pc.lineWidth=1.8;pc.beginPath();pc.moveTo(P[0][0],P[0][1]);for(const q of P)pc.lineTo(q[0],q[1]);pc.stroke()}
+function smoothPts(P,win){/* trung bình trượt giữ nguyên điểm đầu, điểm cuối */
+ if(P.length<5)return P;const out=[P[0]];for(let i=1;i<P.length-1;i++){let sx=0,sy=0,n=0;for(let j=Math.max(0,i-win);j<=Math.min(P.length-1,i+win);j++){sx+=P[j][0];sy+=P[j][1];n++}out.push([sx/n,sy/n,P[i][2]])}out.push(P[P.length-1]);return out}
+function resample(P,step){const out=[P[0]];let acc=0;for(let i=1;i<P.length;i++){let [x0,y0]=out[out.length-1],[x1,y1,pr]=P[i];let d=Math.hypot(x1-x0,y1-y0);while(d>=step){const t=step/d;x0+=t*(x1-x0);y0+=t*(y1-y0);out.push([x0,y0,pr]);d=Math.hypot(x1-x0,y1-y0)}}if(out.length<2||Math.hypot(out[out.length-1][0]-P[P.length-1][0],out[out.length-1][1]-P[P.length-1][1])>.5)out.push(P[P.length-1]);return out}
+function straighten(P){/* nét gần thẳng → thẳng hẳn; gần đứng → đứng hẳn, gần ngang → ngang hẳn */
+ const a=P[0],b=P[P.length-1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<25)return null;
+ let mx=0;for(const p of P){const d=Math.abs((b[0]-a[0])*(a[1]-p[1])-(a[0]-p[0])*(b[1]-a[1]))/L;if(d>mx)mx=d}
+ if(mx>Math.max(4,L*.06))return null;
+ let ex=b[0],ey=b[1];const ang=Math.atan2(ey-a[1],ex-a[0])*180/Math.PI,aa=Math.abs(ang);
+ if(Math.abs(aa-90)<8)ex=a[0];else if(aa<8||aa>172)ey=a[1];
+ const n=Math.max(2,Math.round(L/3)),out=[];for(let i=0;i<=n;i++){const t=i/n;out.push([a[0]+(ex-a[0])*t,a[1]+(ey-a[1])*t,P[Math.min(P.length-1,Math.round(t*(P.length-1)))][2]])}return out}
+[pen,$('#oliInk')].forEach(el=>{el.addEventListener('pointerdown',e=>{if(ink!==el){setInk(el);undoSt=[];redoSt=[]}drawing=true;snap();strokeBase=undoSt[undoSt.length-1];el.setPointerCapture(e.pointerId);const [x,y]=stagePt(e,el);pc.globalCompositeOperation=erasing?'destination-out':'source-over';pc.strokeStyle=penCol;pc.fillStyle=penCol;pc.lineCap='round';pc.lineJoin='round';
+ raw=[[x,y,e.pressure]];sm=[x,y];lastP=[x,y];lastL=penW*.6;pc.beginPath();pc.arc(x,y,erasing?25:(nib?1.5:penW/2),0,7);pc.fill();penUI()});
+el.addEventListener('pointermove',e=>{if(!drawing)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of (evs.length?evs:[e])){let [x,y]=stagePt(ev,el);raw.push([x,y,ev.pressure]);
+ if(neat&&!erasing){sm[0]+=(x-sm[0])*.45;sm[1]+=(y-sm[1])*.45;x=sm[0];y=sm[1]}
+ const dx=x-lastP[0],dy=y-lastP[1];if(Math.hypot(dx,dy)<1.2)continue;
  if(erasing||!nib){pc.lineWidth=erasing?50:penW;pc.beginPath();pc.moveTo(lastP[0],lastP[1]);pc.lineTo(x,y);pc.stroke()}
  else{const L=lastL*.6+nibLen(dx,dy,ev.pressure)*.4;nibSeg(lastP[0],lastP[1],lastL,x,y,L);lastL=L}
  lastP=[x,y]}});
-el.addEventListener('pointerup',()=>{drawing=false;pc.globalCompositeOperation='source-over'});});
+el.addEventListener('pointerup',()=>{if(!drawing)return;drawing=false;
+ if(neat&&!erasing&&raw.length>3&&strokeBase){/* vẽ lại nét cho gọn: kéo thẳng nếu gần thẳng, không thì làm mượt */
+  const st=straighten(raw);const P=st||resample(smoothPts(smoothPts(raw,3),2),2.5);pc.putImageData(strokeBase,0,0);drawPts(P)}
+ pc.globalCompositeOperation='source-over';raw=[]});});
+$('#penNeat').classList.toggle('on',neat);$('#penNeat').onclick=()=>{neat=!neat;store.set('b76_neat',neat);$('#penNeat').classList.toggle('on',neat);toast(neat?'Làm gọn nét: bật':'Làm gọn nét: tắt')};
 
 /* ---- phần riêng từng trang ---- */
 function afterRender(name){
