@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bài giảng lớp 1 – Bài 76: oan oăn oat oăt</title>
 <meta name="claude:search" content="Ứng dụng bài giảng tương tác lớp 1 để trình chiếu trên tivi, mở đầu với Tiếng Việt Bài 76: oan, oăn, oat, oăt. Có trò chơi khởi động Khám phá vũ trụ, tranh và đoạn đọc SGK, âm thanh đọc mẫu, video viết mẫu từng vần, ghép tiếng, xếp tiếng vào giỏ và điền vần. Có vòng quay gọi tên, đồng hồ, bảng điểm tổ, bút vẽ và ghi âm giọng cô. Chữ lớn, tranh to, nền xanh nhạt sọc như bài giảng PowerPoint.">
@@ -122,8 +123,8 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.05}
 <ol style="font-size:22px;margin:0 0 12px;padding-left:28px;line-height:1.5">
 <li><b>Giọng cô ghi âm</b> (nút 🎙 Ghi âm) – được phát trước tiên.</li>
 <li><b>File âm thanh chuẩn</b>: câu Nhận biết dùng âm thanh của Hành trang số – NXBGD; cô có thể chép thêm file MP3 vào thư mục <code>audio/</code>.</li>
-<li><b>Giọng đọc của máy</b> khi chưa có hai loại trên. Nên dùng Microsoft Edge (giọng HoaiMy) hoặc Chrome (Google Tiếng Việt).</li></ol>
-<div class="row"><span>Giọng máy:</span><select id="vSel" style="font:700 22px Nunito;padding:8px;border-radius:12px;border:3px solid var(--line);max-width:560px"></select></div>
+<li><b>Giọng đọc tiếng Việt</b> khi chưa có hai loại trên: tự chọn giọng Việt chuẩn nhất trên máy (Edge: HoaiMy/NamMinh), nếu không có thì dùng giọng Google Tiếng Việt qua mạng. Không bao giờ đọc bằng giọng nước ngoài.</li></ol>
+<div class="row"><span>Giọng đọc:</span><select id="vSel" style="font:700 22px Nunito;padding:8px;border-radius:12px;border:3px solid var(--line);max-width:560px"></select></div>
 <div class="row" style="margin-top:12px"><span>Tốc độ:</span><input id="vRate" type="range" min="0.5" max="1.1" step="0.05" style="width:300px"><b id="vRateV"></b><button class="btn" id="vTest">Nghe thử</button></div>
 <p id="vInfo" style="font-size:19px;color:#5b6b80;margin:10px 0 0"></p></div></div>
 
@@ -171,9 +172,19 @@ let recKeys=new Set();
 function markRec(){$$('[data-say]').forEach(e=>e.classList.toggle('has-rec',recKeys.has(e.dataset.say)))}
 function fileCode(t){return t.toLowerCase().normalize('NFD').replace(/\u0301/g,'1').replace(/\u0300/g,'2').replace(/\u0309/g,'3').replace(/\u0303/g,'4').replace(/\u0323/g,'5').replace(/\u0302/g,'6').replace(/\u031b/g,'7').replace(/\u0306/g,'8').replace(/đ/g,'d9').replace(/[^a-z0-9 ]/g,'').trim().replace(/\s+/g,'-')}
 let player=new Audio(),voices=[],vName=store.get('b76_voice',''),vRate=store.get('b76_rate',.8);
-function loadVoices(){try{voices=speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang))}catch(e){voices=[]}}
+function loadVoices(){try{voices=speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang)||/Vietnam|Tiếng Việt|HoaiMy|NamMinh/i.test(v.name))}catch(e){voices=[]}}
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
-function tts(t,rate){return new Promise(done=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';const v=voices.find(x=>x.name===vName)||voices.find(x=>/HoaiMy|Natural/i.test(x.name))||voices[0];if(v)u.voice=v;u.rate=rate||vRate;u.onend=done;u.onerror=done;speechSynthesis.speak(u)}catch(e){done()}})}
+const GG='__google__',AUTO='';
+const natural=()=>voices.find(x=>/Natural|Online|HoaiMy|NamMinh/i.test(x.name));
+// Giọng đọc máy CHỈ dùng giọng tiếng Việt; không bao giờ để máy đọc bằng giọng tiếng Anh
+function pickEngine(){if(vName===GG)return GG;const v=voices.find(x=>x.name===vName);if(v)return v;return natural()||(navigator.onLine!==false?GG:null)||voices[0]||null}
+function speakLocal(t,v,rate){return new Promise(done=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=v.lang||'vi-VN';u.voice=v;u.rate=rate;u.onend=done;u.onerror=done;speechSynthesis.speak(u)}catch(e){done()}})}
+function splitText(t){const out=[];let cur='';for(const part of t.split(/(?<=[,.;:!?])\s+/)){if((cur+' '+part).trim().length>180&&cur){out.push(cur);cur=part}else cur=(cur+' '+part).trim()}if(cur)out.push(cur);return out}
+async function speakGoogle(t,rate,id){for(const c of splitText(t)){if(id!==sayId)return;const u='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&q='+encodeURIComponent(c);
+ await new Promise((ok,no)=>{player.pause();player=new Audio(u);player.preservesPitch=true;player.playbackRate=Math.max(.5,Math.min(1.2,rate+.1));player.onended=ok;player.onerror=no;player.play().catch(no)})}}
+async function tts(t,rate,id=sayId){rate=rate||vRate;const e=pickEngine();
+ if(e===GG){try{return await speakGoogle(t,rate,id)}catch(err){const v=natural()||voices[0];if(v)return speakLocal(t,v,rate);toast('Cần mạng Internet để đọc');return}}
+ if(e)return speakLocal(t,e,rate);toast('Máy chưa có giọng tiếng Việt')}
 function playUrl(u){return new Promise((ok,no)=>{player.pause();player=new Audio(u);player.onended=()=>ok(true);player.onerror=()=>no();player.play().catch(no)})}
 let sayId=0;
 async function say(t,rate){const id=++sayId;try{speechSynthesis.cancel()}catch(e){}player.pause();
@@ -181,7 +192,7 @@ async function say(t,rate){const id=++sayId;try{speechSynthesis.cancel()}catch(e
  if(b){try{return await playUrl(URL.createObjectURL(b))}catch(e){}}
  if(FIXED_AUDIO[t]){try{return await playUrl(FIXED_AUDIO[t])}catch(e){}}
  try{return await playUrl('audio/'+fileCode(t)+'.mp3')}catch(e){}
- if(id!==sayId)return;return tts(t,rate)}
+ if(id!==sayId)return;return tts(t,rate,id)}
 function stopAll(){sayId++;try{speechSynthesis.cancel()}catch(e){}player.pause()}
 let ac=null;
 function tone(f,d,type='sine',when=0,vol=.16){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+when;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d)}catch(e){}}
@@ -384,10 +395,12 @@ $('#tGo').onclick=()=>{clearInterval(tInt);tInt=setInterval(()=>{tLeft--;showT()
 $('#tStop').onclick=()=>clearInterval(tInt);
 
 /* ---- giọng đọc ---- */
-$('#bVoice').onclick=()=>{loadVoices();$('#vSel').innerHTML=voices.length?voices.map(v=>`<option ${v.name===vName?'selected':''}>${esc(v.name)}</option>`).join(''):'<option>Máy chưa có giọng Tiếng Việt</option>';$('#vRate').value=vRate;$('#vRateV').textContent=vRate;$('#vInfo').textContent=`Đã ghi âm ${recKeys.size} chữ/câu trên máy này.`;openModal('mVoice')};
-$('#vSel').onchange=e=>{vName=e.target.value;store.set('b76_voice',vName)};
+$('#bVoice').onclick=()=>{loadVoices();const opts=[[AUTO,'Tự động – giọng Việt tốt nhất (khuyên dùng)'],[GG,'Google Tiếng Việt (cần mạng)'],...voices.map(v=>[v.name,v.name])];
+ $('#vSel').innerHTML=opts.map(([k,n])=>`<option value="${esc(k)}" ${k===vName?'selected':''}>${esc(n)}</option>`).join('');$('#vRate').value=vRate;$('#vRateV').textContent=vRate;
+ const e=pickEngine();$('#vInfo').textContent=`Đang dùng: ${e===GG?'Google Tiếng Việt (qua mạng)':e?e.name:'chưa có giọng Việt'} · Đã ghi âm ${recKeys.size} chữ/câu trên máy này.`;openModal('mVoice')};
+$('#vSel').onchange=e=>{vName=e.target.value;store.set('b76_voice',vName);$('#bVoice').click()};
 $('#vRate').oninput=e=>{vRate=+e.target.value;$('#vRateV').textContent=vRate;store.set('b76_rate',vRate)};
-$('#vTest').onclick=()=>tts('Hoa xoan, tóc xoăn, hoạt hình, nhọn hoắt');
+$('#vTest').onclick=()=>{stopAll();tts('Hoa xoan, tóc xoăn, hoạt hình, nhọn hoắt.',vRate,sayId)};
 
 /* ---- ghi âm giọng cô ---- */
 let mr=null,chunks=[],recKey=null;
