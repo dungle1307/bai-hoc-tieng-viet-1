@@ -110,7 +110,8 @@ html,body{touch-action:manipulation}
 #penbar button{white-space:nowrap;min-width:50px;height:50px;border-radius:12px;font-size:20px;padding:0 10px;display:flex;align-items:center;gap:6px;justify-content:center}
 #pbDrag{cursor:grab;touch-action:none;background:#e8eefc!important;font-size:24px}#pbDrag:active{cursor:grabbing}#pbRot{background:#e8eefc!important}
 #penbar.dragging{opacity:.85;box-shadow:0 10px 30px #0006}
-#penbar.side{left:6px;top:112px;transform:none;flex-direction:column;padding:6px;gap:6px}#penbar.side .lb{display:none}#penbar.side .sep{width:auto;height:2px;margin:2px 0}#penbar.side button{min-width:54px;height:46px;padding:0}#penbar i{font-style:normal}
+#penbar.side{left:0;top:104px;transform:none;flex-direction:column;padding:5px;gap:4px}
+#penbar.dockL{border-radius:0 14px 14px 0}#penbar.dockR{border-radius:14px 0 0 14px}#penbar.side .lb{display:none}#penbar.side .sep{width:auto;height:2px;margin:2px 0}#penbar.side button{min-width:50px;width:50px;height:42px;padding:0}#penbar i{font-style:normal}
 #penbar [data-c].on{outline:4px solid var(--sun);outline-offset:2px}
 #penbar .t{background:var(--soft)}#penbar .t.on{background:var(--sun)}
 #penbar .sep{width:2px;background:var(--line);margin:0 4px}
@@ -677,7 +678,7 @@ const BOOKP={};Object.entries(BOOK).forEach(([k,m])=>{try{BOOKP[k]=new Path2D(m.
 
 function drawOli(keepInk){const sc=$('#oliScroll'),c=$('#oliC'),ink=$('#oliInk');const W=Math.max(800,sc.clientWidth),VH=Math.max(300,sc.clientHeight);
  /* cỡ ô li tính để nhìn thấy đúng số dòng (mặc định 3 dòng); kéo thanh trượt để xem các dòng dưới */
- const li=Math.floor((VH-24)/(oliRows*oliN)),sq=li*oliN,left=150,top=Math.round(li*.6),TOTAL=10,H=top+sq*TOTAL+li;
+ const li=Math.floor((VH-24)/(oliRows*oliN)),sq=li*oliN,left=140,top=Math.round(li*.6),TOTAL=10,H=top+sq*TOTAL+li;
  const old=keepInk&&ink.width===W&&ink.height===H?ink.getContext('2d').getImageData(0,0,W,H):null;
  c.width=ink.width=W;c.height=ink.height=H;if(old)ink.getContext('2d').putImageData(old,0,0);
  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);
@@ -773,11 +774,12 @@ function stagePt(e,el){const r=el.getBoundingClientRect();return [(e.clientX-r.l
 function snap(){undoSt.push(pc.getImageData(0,0,ink.width,ink.height));if(undoSt.length>40)undoSt.shift();redoSt=[]}
 function penUI(){$$('#penbar [data-c]').forEach(b=>b.classList.toggle('on',!erasing&&b.dataset.c===penCol));$('#penEr').classList.toggle('on',erasing);$('#penSzI').textContent=penW>7?'⬤':'●';$('#penUndo').style.opacity=undoSt.length?1:.4;$('#penRedo').style.opacity=redoSt.length?1:.4}
 /* thanh bút di chuyển được: kéo nút ✥ tới chỗ khác để không che chữ, hình */
-const pb=$('#penbar');function pbKey(){return $('#oli').classList.contains('on')?'b76_pb_oli':'b76_pb_main'}
-function applyPB(){const p=store.get(pbKey(),null),v=store.get(pbKey()+'_v',null);
- if(v!=null)pb.classList.toggle('side',v);
+const pb=$('#penbar');function pbKey(){return $('#oli').classList.contains('on')?'b76_pb2_oli':'b76_pb2_main'}
+function applyPB(){const o=$('#oli').classList.contains('on'),v=store.get(pbKey()+'_v',null);pb.classList.toggle('side',v!=null?v:true);
+ let p=store.get(pbKey(),null);if(!p&&pb.classList.contains('side')){p=[o?0:1600-pb.offsetWidth,o?104:100];pb.classList.toggle('dockR',!o);pb.classList.toggle('dockL',o)}else{pb.classList.remove('dockR','dockL')}
  if(p){pb.style.left=p[0]+'px';pb.style.top=p[1]+'px';pb.style.bottom='auto';pb.style.transform='none'}else{pb.style.left='';pb.style.top='';pb.style.bottom='';pb.style.transform=''}}
-function clampPB(){const W=1600,H=900,w=pb.offsetWidth,h=pb.offsetHeight;let x=pb.offsetLeft,y=pb.offsetTop;x=Math.max(0,Math.min(W-w,x));y=Math.max(0,Math.min(H-h,y));pb.style.left=x+'px';pb.style.top=y+'px';return [x,y]}
+function clampPB(){const W=1600,H=900,w=pb.offsetWidth,h=pb.offsetHeight;let x=pb.offsetLeft,y=pb.offsetTop;x=Math.max(0,Math.min(W-w,x));y=Math.max(0,Math.min(H-h,y));
+ if(x<70)x=0;if(x>W-w-70)x=W-w;if(y<70)y=0;if(y>H-h-70)y=H-h;pb.classList.toggle('dockL',x===0);pb.classList.toggle('dockR',x===W-w);pb.style.left=x+'px';pb.style.top=y+'px';return [x,y]}
 (()=>{let d=null;const h=$('#pbDrag');
  h.addEventListener('pointerdown',e=>{e.preventDefault();h.setPointerCapture(e.pointerId);const sr=$('#stage').getBoundingClientRect(),r=pb.getBoundingClientRect(),k=sr.width/1600;d={x:e.clientX,y:e.clientY,l:(r.left-sr.left)/k,t:(r.top-sr.top)/k,k};pb.style.transform='none';pb.style.bottom='auto';pb.style.left=d.l+'px';pb.style.top=d.t+'px';pb.classList.add('dragging')});
  h.addEventListener('pointermove',e=>{if(!d)return;pb.style.left=(d.l+(e.clientX-d.x)/d.k)+'px';pb.style.top=(d.t+(e.clientY-d.y)/d.k)+'px'});
