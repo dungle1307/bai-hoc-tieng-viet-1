@@ -7,6 +7,9 @@
 <title>Bài giảng lớp 1 – Bài 76: oan oăn oat oăt</title>
 <meta name="claude:search" content="Ứng dụng bài giảng tương tác lớp 1 để trình chiếu trên tivi, mở đầu với Tiếng Việt Bài 76: oan, oăn, oat, oăt. Có trò chơi khởi động Khám phá vũ trụ, tranh và đoạn đọc SGK, âm thanh đọc mẫu, video viết mẫu từng vần, ghép tiếng, xếp tiếng vào giỏ và điền vần. Có vòng quay gọi tên, đồng hồ, bảng điểm tổ, bút vẽ và ghi âm giọng cô. Chữ lớn, tranh to, nền xanh nhạt sọc như bài giảng PowerPoint.">
 <style>
+@font-face{font-family:TapViet;font-display:block;src:url(assets/fonts/tapviet.woff2) format('woff2')}
+@font-face{font-family:TapVietDut;font-display:block;src:url(assets/fonts/tapviet-netdut.woff2) format('woff2')}
+@font-face{font-family:AvoIn;font-display:block;src:url(assets/fonts/avo-in.woff2) format('woff2')}
 @font-face{font-family:Andika;font-weight:400;font-display:block;src:url(assets/fonts/andika-vietnamese-400-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0306,U+0308-0309,U+031B,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
 @font-face{font-family:Andika;font-weight:400;font-display:block;src:url(assets/fonts/andika-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0304,U+0308-030A,U+0323,U+0327,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+FEFF,U+FFFD}
 @font-face{font-family:Andika;font-weight:700;font-display:block;src:url(assets/fonts/andika-vietnamese-700-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0306,U+0308-0309,U+031B,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
@@ -240,8 +243,8 @@ html,body{touch-action:manipulation}
 <label style="font-size:22px;display:flex;gap:10px;align-items:center;margin-top:12px"><input type="checkbox" id="vPraise" style="width:28px;height:28px"> Đọc lời khen khi HS làm đúng (luôn có tiếng vỗ tay)</label>
 <p id="vInfo" style="font-size:19px;color:#5b6b80;margin:10px 0 0"></p></div></div>
 
-<div id="oliTop"><div class="r1"><span>Chữ mẫu:</span><input id="oliTxt" placeholder="gõ chữ hoặc chọn mẫu bên dưới" maxlength="24"><button id="oliShow" class="pri">👁 Hiện mẫu</button><button id="oliHide">Ẩn mẫu</button><button id="oliMo">Chữ mờ: bật</button><button id="oliMode">Vở 5 ô li</button><button id="oliVb">Kẻ dọc: ô vuông</button><button id="oliClr">🗑 Xoá</button><button id="oliX">✕ Đóng</button></div>
-<div class="r2"><span>Mẫu trong sách:</span><span id="oliChips"></span><small id="oliNote" style="color:#a3201d;font-size:16px"></small><span class="seg2"><span>Cỡ chữ:</span><button id="oliCoV">Vừa – 2 ô li</button><button id="oliCoN">Nhỏ – 1 ô li</button></span><span class="sp"></span><span class="zm"><button id="oliZo" title="Thu nhỏ ô li">🔍−</button><input id="oliZ" type="range" min="0.5" max="3" step="0.05" title="Kéo để phóng to, thu nhỏ ô li"><button id="oliZi" title="Phóng to ô li">🔍+</button><b id="oliZv"></b></span></div></div>
+<div id="oliTop"><div class="r1"><span>Chữ mẫu:</span><input id="oliTxt" placeholder="gõ chữ hoặc chọn mẫu bên dưới" maxlength="120"><button id="oliShow" class="pri">👁 Hiện mẫu</button><button id="oliHide">Ẩn mẫu</button><button id="oliFont">Kiểu chữ: Viết</button><button id="oliMo">Chữ mờ: bật</button><button id="oliMode">Vở 5 ô li</button><button id="oliVb">Kẻ dọc: ô vuông</button><button id="oliClr">🗑 Xoá</button><button id="oliX">✕ Đóng</button></div>
+<div class="r2"><span>Mẫu trong sách:</span><span id="oliChips"></span><small id="oliNote" style="display:none"></small><span class="seg2"><span>Cỡ chữ:</span><button id="oliCoV">Vừa – 2 ô li</button><button id="oliCoN">Nhỏ – 1 ô li</button></span><span class="sp"></span><span class="zm"><button id="oliZo" title="Thu nhỏ ô li">🔍−</button><input id="oliZ" type="range" min="0.5" max="3" step="0.05" title="Kéo để phóng to, thu nhỏ ô li"><button id="oliZi" title="Phóng to ô li">🔍+</button><b id="oliZv"></b></span></div></div>
 <div id="oli"><div id="oliScroll"><div id="oliWrap"><canvas id="oliC" width="1560" height="900"></canvas><canvas id="oliInk" width="1560" height="900"></canvas></div></div></div>
 <div id="snd"><div class="sh"><b>🎵 Âm thanh</b><button id="sndX">✕</button></div>
 <div class="sg">Lời nhận xét <small>(có thể ghi âm giọng cô bằng 🎙)</small></div>
@@ -1266,7 +1269,7 @@ const P1={title:'Tôi là học sinh lớp 1',author:'(Trung Sơn)',doan:[[0],[1
  ['Hồi đầu năm học, tôi mới học chữ cái.','Thế mà bây giờ, tôi đã đọc được truyện tranh.','Tôi còn biết làm toán nữa.','Tôi có thêm nhiều bạn mới.'],
  ['Ai cũng bảo từ khi đi học, tôi chững chạc hẳn lên.']]};
 const LT1=mkT2('tv2-b1','Tiếng Việt · Bài 1: Tôi là học sinh lớp 1','Theo SGK Tiếng Việt 1 tập hai – Bài 1 (Chủ đề: Tôi và các bạn), KHBD tuần 19 (CV 2345) và PowerPoint bài 1 của GV.',
- DT2({NUM:'1',HSKT:'*HSKT: Đọc theo GV 2–3 câu đầu của bài; nói được 1 điều em thích khi đi học; tô chữ hoa N, viết từ “lớp 1” với sự hỗ trợ của GV.',DAN:'Đọc lại bài “Tôi là học sinh lớp 1”. Chuẩn bị bài 2: Đôi tai xấu xí.',OLI_CHIPS:['N','Nam học lớp 1.'],BOOK:{N:BOOKT2.N}}),[
+ DT2({NUM:'1',HSKT:'*HSKT: Đọc theo GV 2–3 câu đầu của bài; nói được 1 điều em thích khi đi học; tô chữ hoa N, viết từ “lớp 1” với sự hỗ trợ của GV.',DAN:'Đọc lại bài “Tôi là học sinh lớp 1”. Chuẩn bị bài 2: Đôi tai xấu xí.',VO1:['Nam học lớp 1.','Nam đã đọc được truyện tranh. Nam còn biết làm toán nữa.'],VO2:['N','Nam','học sinh','lớp 1'],OLI_CHIPS:['N','Nam học lớp 1.'],BOOK:{N:BOOKT2.N}}),[
  ['Tiết 1','Khởi động',['Cả lớp hát và vận động theo video để tạo không khí vui tươi.',...N1[1]],ST.vid('Khởi động','Hát và vận động','t2b1/khoi-dong.mp4','t2b1/khoi-dong.jpg')],
  ['Tiết 1','Bìa',['Giới thiệu chủ đề “Tôi và các bạn” và bài 1: Tôi là học sinh lớp 1.','Hỏi: Các em đã là học sinh lớp 1 được bao lâu rồi? Em cảm thấy thế nào?'],ST.bia({title:'Tôi là học sinh lớp 1',sub:'Bài 1 · Chủ đề: Tôi và các bạn',bg:'t2b1/bia.jpg',img:'t2b1/nam.png'})],
  ['Tiết 1','Chia sẻ',['① Khởi động (SGK): HS thảo luận nhóm đôi: Từ khi đi học, em thích và không thích những gì?','Mời 3–4 HS chia sẻ; GV bấm câu hỏi để gợi ý câu trả lời mẫu.','GV dẫn vào bài: Bạn Nam cũng là học sinh lớp 1. Cùng đọc xem bạn Nam đã thay đổi thế nào nhé!'],
@@ -1295,7 +1298,7 @@ const P2={title:'Đôi tai xấu xí',author:'(Theo Kể chuyện cho bé mầm 
  ['Một lần, thỏ và các bạn đi chơi xa, quên khuấy đường về.','Ai cũng hoảng sợ.','Thỏ chợt dỏng tai: “Suỵt! Có tiếng bố tớ gọi.”','Cả nhóm đi theo hướng có tiếng gọi.','Tất cả về được nhà.','Các bạn tấm tắc khen tai thỏ thật tuyệt.'],
  ['Từ đó thỏ không còn buồn vì đôi tai nữa.']]};
 const LT2=mkT2('tv2-b2','Tiếng Việt · Bài 2: Đôi tai xấu xí','Theo SGK Tiếng Việt 1 tập hai – Bài 2, KHBD tuần 19 (CV 2345) và PowerPoint bài 2 của GV.',
- DT2({NUM:'2',HSKT:'*HSKT: Đọc theo GV 2–3 câu trong bài; trả lời câu hỏi a bằng lời của em; tô chữ hoa C với sự hỗ trợ của GV.',DAN:'Kể lại câu chuyện “Đôi tai xấu xí” cho người thân nghe. Chuẩn bị bài 3: Bạn của gió.',OLI_CHIPS:['C','Cả nhóm'],BOOK:{C:BOOKT2.C}}),[
+ DT2({NUM:'2',HSKT:'*HSKT: Đọc theo GV 2–3 câu trong bài; trả lời câu hỏi a bằng lời của em; tô chữ hoa C với sự hỗ trợ của GV.',DAN:'Kể lại câu chuyện “Đôi tai xấu xí” cho người thân nghe. Chuẩn bị bài 3: Bạn của gió.',VO1:['Cả nhóm tìm được đường về nhà nhờ đôi tai thính của thỏ.','Các bạn cùng thỏ đi theo hướng có tiếng gọi. Cả nhóm về được nhà.'],VO2:['C','Cả nhóm','đôi tai','dỏng tai'],OLI_CHIPS:['C','Cả nhóm'],BOOK:{C:BOOKT2.C}}),[
  ['Tiết 1','Khởi động',['① Quan sát tranh và nói về điểm đặc biệt của mỗi con vật trong tranh.','Hỏi thêm: Các em có nghĩ là đôi tai của thỏ con thực sự xấu không? → dẫn vào bài.'],ST.ask({tag:'① Khởi động',title:'Quan sát tranh và nói về điểm đặc biệt của mỗi con vật',imgs:['t2b2/khoi-dong-tranh.jpg','t2b2/tho.jpg'],qs:[['Mỗi con vật trong tranh có điểm gì đặc biệt?','Lạc đà có bướu. Tê giác có sừng. Chuột túi có túi.'],['Em có nghĩ là đôi tai của thỏ con thực sự xấu không?','HS nêu ý kiến. Đọc bài để biết đôi tai của thỏ có ích thế nào nhé!']]})],
  ['Tiết 1','Bìa',['Giới thiệu bài 2: Đôi tai xấu xí.'],ST.bia({title:'Đôi tai xấu xí',sub:'Bài 2 · Chủ đề: Tôi và các bạn',bg:'t2b2/bia.jpg',img:'t2b2/doc-tranh.jpg'})],
  ['Tiết 1','Nghe đọc',['Cho HS xem video đọc mẫu. Nhắc HS chú ý giọng thỏ bố (động viên) và giọng thỏ (“Suỵt!” – nhỏ, khẽ).'],ST.vid('② Đọc','Nghe đọc mẫu – Đôi tai xấu xí','t2b2/nghe-doc.mp4','t2b2/nghe-doc.jpg')],
@@ -1321,7 +1324,7 @@ const P3={title:'Bạn của gió',author:'(Ngân Hà)',poem:1,paras:[
  ['Khi gió đi vắng','Lá buồn lặng im','Vắng cả cánh chim','Chẳng ai gõ cửa.'],
  ['Sóng ngủ trong nước','Buồm chẳng ra khơi','Ai gọi: Gió ơi','Trong vòm lá biếc.']]};
 const LT3=mkT2('tv2-b3','Tiếng Việt · Bài 3: Bạn của gió','Theo SGK Tiếng Việt 1 tập hai – Bài 3 (thơ), KHBD tuần 19 (CV 2345) và PowerPoint bài 3 của GV.',
- DT2({NUM:'3',HSKT:'*HSKT: Đọc theo GV khổ thơ 1; tìm 1 cặp tiếng cùng vần với sự gợi ý của GV.',DAN:'Học thuộc khổ thơ em thích trong bài “Bạn của gió”. Chuẩn bị bài 4: Giải thưởng tình bạn.',OLI_CHIPS:['Ai là bạn gió?'],BOOK:{}}),[
+ DT2({NUM:'3',HSKT:'*HSKT: Đọc theo GV khổ thơ 1; tìm 1 cặp tiếng cùng vần với sự gợi ý của GV.',DAN:'Học thuộc khổ thơ em thích trong bài “Bạn của gió”. Chuẩn bị bài 4: Giải thưởng tình bạn.',VO1:{poem:['Ai là bạn gió?','Mà gió đi tìm','Bay theo cánh chim','Lùa trong tán lá…']},VO2:['gió','cánh chim','tán lá','căng buồm'],OLI_CHIPS:['Ai là bạn gió?'],BOOK:{}}),[
  ['Tiết 1','Khởi động',['Trò chơi “Giúp ong về tổ” ôn bài Đôi tai xấu xí: bấm từng chú ong, HS chọn đáp án đúng.'],ST.quiz({title:'🐝 Giúp ong về tổ',icon:'🐝',bg:"url('"+A+"t2b3/rung.jpg') center/cover",c:'#e65100',items:[{q:'Bài trước chúng ta học bài gì?',o:['Đôi chân xấu xí','Đôi tai xấu xí','Đôi tai xinh xắn'],a:1},{q:'Vì sao thỏ buồn?',o:['Vì thỏ không có râu','Vì tai thỏ nhỏ','Vì bạn bè chê đôi tai thỏ to và dài'],a:2},{q:'Thỏ cùng các bạn đi chơi xa, chuyện gì đã xảy ra?',o:['Các bạn bị lạc đường','Các bạn bị ngã','Các bạn bị mưa'],a:0},{q:'Đôi tai thỏ có điểm gì tốt?',o:['Rất đẹp','Rất thính','Có thể múa'],a:1},{q:'Về đến nhà, các bạn khen thỏ thế nào?',o:['Thỏ rất xinh','Thỏ thông minh','Tai thỏ thật tuyệt'],a:2}]})],
  ['Tiết 1','Quan sát tranh',['① Quan sát tranh: Tranh vẽ những vật gì? Nhờ đâu mà những vật đó chuyển động?','Dẫn vào bài: Gió có rất nhiều bạn. Bạn của gió là những ai? Cùng đọc bài thơ nhé!'],ST.ask({tag:'① Khởi động',title:'Quan sát tranh',imgs:['t2b3/chong-chong.jpg','t2b3/dieu.jpg','t2b3/thuyen-buom.jpg'],qs:[['a. Tranh vẽ những vật gì?','Chong chóng, chiếc diều, thuyền buồm.'],['b. Nhờ đâu mà những vật đó chuyển động được?','Nhờ có gió.']]})],
  ['Tiết 1','Bìa',['Giới thiệu bài 3: Bạn của gió (thơ – Ngân Hà).'],ST.bia({title:'Bạn của gió',sub:'Bài 3 · Thơ – Ngân Hà',bg:'t2b3/bia.jpg'})],
@@ -1343,7 +1346,7 @@ const P4={title:'Giải thưởng tình bạn',author:'(Lâm Anh)',paras:[
  ['Nai và hoẵng tham dự một cuộc chạy đua.','Trước vạch xuất phát, nai và hoẵng xoạc chân lấy đà.','Sau khi trọng tài ra hiệu, hai bạn lao như tên bắn.','Cả hai luôn ở vị trí dẫn đầu.','Bỗng nhiên, hoẵng vấp phải một hòn đá rồi ngã oạch.','Nai vội dừng lại, đỡ hoẵng đứng dậy.'],
  ['Nai và hoẵng về đích cuối cùng.','Nhưng cả hai đều được tặng giải thưởng tình bạn.']]};
 const LT4=mkT2('tv2-b4','Tiếng Việt · Bài 4: Giải thưởng tình bạn','Theo SGK Tiếng Việt 1 tập hai – Bài 4, KHBD tuần 20 (CV 2345) và PowerPoint bài 4 của GV.',
- DT2({NUM:'4',HSKT:'*HSKT: Đọc theo GV các tiếng có vần mới (hoẵng, xoạc, oạch) và 2 câu đầu; tô chữ hoa K với sự hỗ trợ của GV.',DAN:'Kể lại câu chuyện “Giải thưởng tình bạn” cho người thân nghe. Chuẩn bị bài 5: Sinh nhật của voi con.',OLI_CHIPS:['K','Khi hoẵng ngã'],BOOK:{K:BOOKT2.K}}),[
+ DT2({NUM:'4',HSKT:'*HSKT: Đọc theo GV các tiếng có vần mới (hoẵng, xoạc, oạch) và 2 câu đầu; tô chữ hoa K với sự hỗ trợ của GV.',DAN:'Kể lại câu chuyện “Giải thưởng tình bạn” cho người thân nghe. Chuẩn bị bài 5: Sinh nhật của voi con.',VO1:['Khi hoẵng ngã, nai vội dừng lại, đỡ hoẵng đứng dậy.','Nai và hoẵng về đích cuối cùng. Nhưng cả hai đều được tặng giải thưởng.'],VO2:['K','hoẵng','xoạc chân','ngã oạch'],OLI_CHIPS:['K','Khi hoẵng ngã'],BOOK:{K:BOOKT2.K}}),[
  ['Tiết 1','Khởi động',['① Quan sát tranh: Tranh vẽ gì? Các bạn đã làm gì để giúp đỡ nhau?','Mời HS kể về một lần em giúp đỡ bạn hoặc được bạn giúp đỡ.'],ST.ask({tag:'① Khởi động',title:'Quan sát tranh và chia sẻ',imgs:['t2b4/khoi-dong-tranh.jpg'],qs:[['Tranh vẽ những con vật nào? Chuyện gì đang xảy ra?','Gà trống bị rơi xuống nước; hai bạn vịt đang bơi đến giúp gà.'],['Em đã bao giờ giúp đỡ bạn hoặc được bạn giúp đỡ chưa? Kể cho các bạn nghe.','HS tự kể. Ví dụ: Em cho bạn mượn bút, giúp bạn nhặt sách khi bạn làm rơi…']]})],
  ['Tiết 1','Bìa',['Giới thiệu bài 4: Giải thưởng tình bạn.'],ST.bia({title:'Giải thưởng tình bạn',sub:'Bài 4 · Chủ đề: Tôi và các bạn',bg:'t2b4/bia.jpg',img:'t2b4/nai-hoang.jpg'})],
  ['Tiết 1','Nghe đọc',['Cho HS xem video đọc mẫu.'],ST.vid('② Đọc','Nghe đọc mẫu – Giải thưởng tình bạn','t2b4/nghe-doc.mp4','t2b4/nghe-doc.jpg')],
@@ -1367,7 +1370,7 @@ const P5={title:'Sinh nhật của voi con',author:'(Lâm Anh)',paras:[
  ['Hôm nay là sinh nhật của voi con, nhưng nó bị ốm.','Đang buồn bã, bỗng voi con nghe tiếng gọi.','Thì ra các bạn đến chúc mừng sinh nhật voi.','Thỏ trắng mang cà rốt.','Gấu đen ngoạm nguyên một nải chuối.','Khỉ vàng và sóc nâu tặng voi tiết mục “ngúc ngoắc đuôi”.','Vẹt mỏ khoằm thay mặt các bạn nói những lời chúc tốt đẹp.'],
  ['Voi con vui ơi là vui.','Nó huơ vòi mấy vòng để cảm ơn các bạn.']]};
 const LT5=mkT2('tv2-b5','Tiếng Việt · Bài 5: Sinh nhật của voi con','Theo SGK Tiếng Việt 1 tập hai – Bài 5, KHBD tuần 20 (CV 2345) và PowerPoint bài 5 của GV.',
- DT2({NUM:'5',HSKT:'*HSKT: Đọc theo GV các từ có vần mới (ngoạm, ngoắc, khoằm, huơ) và 2–3 câu; tô chữ hoa V với sự hỗ trợ của GV.',DAN:'Đọc lại bài “Sinh nhật của voi con”. Tập nói lời chúc mừng sinh nhật người thân. Chuẩn bị bài Ôn tập.',OLI_CHIPS:['V','Voi con'],BOOK:{V:BOOKT2.V}}),[
+ DT2({NUM:'5',HSKT:'*HSKT: Đọc theo GV các từ có vần mới (ngoạm, ngoắc, khoằm, huơ) và 2–3 câu; tô chữ hoa V với sự hỗ trợ của GV.',DAN:'Đọc lại bài “Sinh nhật của voi con”. Tập nói lời chúc mừng sinh nhật người thân. Chuẩn bị bài Ôn tập.',VO1:['Voi con huơ vòi để cảm ơn các bạn.','Các bạn chúc mừng sinh nhật voi con. Nó huơ vòi cảm ơn các bạn.'],VO2:['V','Voi con','ngoạm','mỏ khoằm','huơ vòi'],OLI_CHIPS:['V','Voi con'],BOOK:{V:BOOKT2.V}}),[
  ['Tiết 1','Khởi động',['Trò chơi “Nhổ cỏ vườn rau” ôn bài Giải thưởng tình bạn: bấm từng khóm cỏ, HS chọn đáp án đúng.'],ST.quiz({title:'🌱 Nhổ cỏ vườn rau',icon:'🌿',bg:"url('"+A+"t2b5/vuon-rau.jpg') center/cover",c:'#2e7d32',items:[{q:'Buổi trước các em học bài gì?',o:['Đôi tai xấu xí','Giải thưởng tình bạn','Bạn của gió'],a:1},{q:'Nai và hoẵng tham gia cuộc thi gì?',o:['Cuộc thi nấu ăn','Cuộc thi chạy','Cuộc thi hát'],a:1},{q:'Trong cuộc thi, hoẵng bị làm sao?',o:['Hoẵng bị vấp ngã','Hoẵng bị ngủ quên','Hoẵng bị lạc đường'],a:0},{q:'Khi hoẵng bị ngã, nai đã làm gì?',o:['Cười nhạo hoẵng','Chạy vụt đi','Dừng lại, đỡ bạn đứng dậy'],a:2},{q:'Nai và hoẵng nhận được gì sau cuộc thi?',o:['Giải chạy nhanh nhất','Không được gì','Giải thưởng tình bạn'],a:2}]})],
  ['Tiết 1','Quan sát tranh',['① Quan sát tranh và nói về từng con vật trong tranh.','Dẫn vào bài: Các con vật này đến dự sinh nhật bạn nào nhỉ?'],ST.ask({tag:'① Khởi động',title:'Quan sát tranh và nói về từng con vật trong tranh',imgs:['t2b5/khoi-dong-tranh.jpg'],qs:[['Tranh vẽ những con vật nào?','Thỏ, sóc, vẹt, voi, gấu, khỉ.'],['Mỗi con vật có đặc điểm gì?','Ví dụ: Thỏ có đôi tai dài; voi có cái vòi dài; vẹt có mỏ khoằm; sóc có cái đuôi to xù.']]})],
  ['Tiết 1','Bìa',['Giới thiệu bài 5: Sinh nhật của voi con.'],ST.bia({title:'Sinh nhật của voi con',sub:'Bài 5 · Chủ đề: Tôi và các bạn',img:'t2b5/voi.png',bg:'t2b5/doc-tranh.jpg'})],
@@ -1388,7 +1391,7 @@ const LT5=mkT2('tv2-b5','Tiếng Việt · Bài 5: Sinh nhật của voi con','T
 
 /* ---------- ÔN TẬP (Chủ đề Tôi và các bạn) ---------- */
 const LT6=mkT2('tv2-on-tap-cd1','Tiếng Việt · Ôn tập (Chủ đề: Tôi và các bạn)','Theo SGK Tiếng Việt 1 tập hai – Ôn tập chủ đề Tôi và các bạn, KHBD tuần 20 (CV 2345) và PowerPoint Ôn tập của GV.',
- DT2({NUM:'Ôn tập',HSKT:'*HSKT: Đọc theo GV 3–4 từ có vần đã học; nói 1–2 câu về bạn của em với sự gợi ý của GV.',DAN:'Nói với người thân về một người bạn của em. Chuẩn bị chủ đề 2: Mái ấm gia đình.',OLI_CHIPS:['Tớ tên là Nam.'],BOOK:{}}),[
+ DT2({NUM:'Ôn tập',HSKT:'*HSKT: Đọc theo GV 3–4 từ có vần đã học; nói 1–2 câu về bạn của em với sự gợi ý của GV.',DAN:'Nói với người thân về một người bạn của em. Chuẩn bị chủ đề 2: Mái ấm gia đình.',VO1:['Tớ là học sinh lớp 1A, Trường Tiểu học Lê Quý Đôn. Tớ rất vui khi được làm quen với bạn mới.'],VO2:['xoạc chân','ngúc ngoắc','mỏ khoằm','huơ vòi','kế hoạch'],OLI_CHIPS:['Tớ tên là Nam.'],BOOK:{}}),[
  ['Tiết 1','Khởi động',['Trò chơi “Chú ong chăm chỉ”: ôn bài Sinh nhật của voi con.'],ST.quiz({title:'🐝 Chú ong chăm chỉ',icon:'🍯',bg:'linear-gradient(#bfe6ff,#fff3c4 70%,#aed581)',c:'#f9a825',pos:[[18,40],[44,58],[70,40]],items:[{q:'Bài “Sinh nhật của voi con” nói về sinh nhật của con vật nào?',o:['voi con','thỏ trắng','gấu đen'],a:0},{q:'Voi con làm gì để cảm ơn các bạn?',o:['lắc đầu','huơ vòi','vẫy đuôi'],a:1},{q:'Tiếng nào chứa vần oăm?',o:['ngoạm','xoăn','khoằm'],a:2}]})],
  ['Tiết 1','Tìm từ vần',['① Tìm từ ngữ có tiếng chứa vần oac, oăc, oam, oăm, uơ, oach, oăng.','HS thi tìm theo tổ; GV gõ từ HS nêu, bấm “Thêm” – app tự xếp vào đúng cột; bấm “Ngoài bài” để xem gợi ý.'],ST.find({tag:'①',title:'Tìm từ ngữ có tiếng chứa vần oac, oăc, oam, oăm, uơ, oach, oăng',cols:[{v:'oac',re:/o[aàáảãạ]c(?!h)/,inn:[],out:['xoạc chân','áo khoác']},{v:'oăc',re:/o[ăằắẳẵặ]c/,inn:[],out:['dấu ngoặc','hoặc']},{v:'oam',re:/o[aàáảãạ]m/,inn:[],out:['ngoạm']},{v:'oăm',re:/o[ăằắẳẵặ]m/,inn:[],out:['mỏ khoằm']},{v:'uơ',re:/u[ơờớởỡợ](?![a-zà-ỹ])/,inn:[],out:['huơ vòi','thuở xưa']},{v:'oach',re:/o[aàáảãạ]ch/,inn:[],out:['kế hoạch','ngã oạch']},{v:'oăng',re:/o[ăằắẳẵặ]ng/,inn:[],out:['hoẵng','loằng ngoằng']}]})],
  ['Tiết 1','Viết thư',['② Nam nhờ chim bồ câu gửi thư làm quen với một người bạn. Giúp Nam chọn từ ngữ phù hợp để giới thiệu về mình.','HS chọn từ cho từng câu; đọc lại cả bức thư.','Liên hệ: Nếu viết thư cho bạn, em sẽ giới thiệu những gì về mình?'],ST.choose({tag:'②',title:'Giúp Nam chọn từ ngữ phù hợp để viết thư làm quen',items:[{s:'Tớ là (…) lớp 1A, Trường Tiểu học Lê Quý Đôn.',o:['học sinh','bạn mới','truyện tranh'],a:0},{s:'Tớ rất vui khi được làm quen với (…).',o:['dậy sớm','bạn mới','tập thể dục'],a:1},{s:'Tớ thích đọc (…) và xem phim.',o:['truyện tranh','học sinh','lớp 1A'],a:0},{s:'Mỗi ngày, tớ đều (…) để tập thể dục.',o:['xem phim','dậy sớm','bạn mới'],a:1}]})],
@@ -1642,12 +1645,14 @@ addEventListener('pointerup',()=>pan=null);
 let oliCo=store.get('b76_oli_co','vua'),oliMo=store.get('b76_oli_mo',true),oliV=store.get('b76_oli_v','vuong'),oliN=store.get('b76_oli_n',5),oliRows=3,oliZ=store.get('b76_oli_z',1),oliWord=store.get('b76_oli_word','oan');if(!['oan','oăn','oat','oăt','tóc xoăn','nhọn hoắt'].includes(oliWord)&&!store.get('b76_oli_custom',false))oliWord='oan';
 const OLI_ROWS=[3,4,2];let BOOKP={};function buildBookP(){BOOKP={};Object.entries(BOOK).forEach(([k,m])=>{try{BOOKP[k]=new Path2D(m.d)}catch(e){}})}buildBookP();
 function oliChipsUI(){$('#oliChips').innerHTML=OLI_CHIPS.map(w=>`<button data-w="${w}">${w}</button>`).join('');
- $$('#oliChips button').forEach(b=>b.onclick=()=>{oliWord=b.dataset.w;store.set('b76_oli_word',oliWord);drawOli(true);$('#oliScroll').scrollTop=0;say(oliWord)})}
-function oliOpenWord(w){oliWord=w;store.set('b76_oli_word',w);if(!$('#oli').classList.contains('on'))openOli(true);else drawOli(true)}
+ $$('#oliChips button').forEach(b=>b.onclick=()=>{oliWord=b.dataset.w;oliVis=true;store.set('b76_oli_word',oliWord);drawOli(true);$('#oliScroll').scrollTop=0;say(oliWord)})}
+function oliOpenWord(w){oliWord=w;oliVis=true;store.set('b76_oli_word',w);if(!$('#oli').classList.contains('on')){openOli.keep=true;openOli(true)}else drawOli(true)}
 
-function drawOli(keepInk){const sc=$('#oliScroll'),c=$('#oliC'),ink=$('#oliInk');const W=Math.max(800,sc.clientWidth),VH=Math.max(300,sc.clientHeight);
+let OLI_WR=1,oliVis=false,oliFont=store.get('b76_oli_font','viet');const OLI_COLS=12;
+function drawOli(keepInk){const sc=$('#oliScroll'),c=$('#oliC'),ink=$('#oliInk');const Wv=Math.max(800,sc.clientWidth),VH=Math.max(300,sc.clientHeight);
  /* cỡ ô li tính để nhìn thấy đúng số dòng (mặc định 3 dòng); kéo thanh trượt để xem các dòng dưới */
- const li=Math.floor((VH-24)/(oliRows*oliN)),sq=li*oliN,left=140,top=Math.round(li*.6),TOTAL=10,H=top+sq*TOTAL+li;
+ /* bảng rộng 12 ô vuông như vở thật, vừa khít bề ngang màn hình; phóng to bằng thanh 🔍 */
+ const left=140,li=Math.max(8,Math.floor((Wv-left-30)/(OLI_COLS*oliN))),sq=li*oliN,top=Math.round(li*.6),TOTAL=12,H=top+sq*TOTAL+li;const W=Wv;OLI_WR=1;
  const old=keepInk&&ink.width===W&&ink.height===H?ink.getContext('2d').getImageData(0,0,W,H):null;
  c.width=ink.width=W;c.height=ink.height=H;if(old)ink.getContext('2d').putImageData(old,0,0);
  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);
@@ -1661,29 +1666,32 @@ function drawOli(keepInk){const sc=$('#oliScroll'),c=$('#oliC'),ink=$('#oliInk')
  for(let r=0;r<=TOTAL;r++){const y=top+sq*r;g.strokeStyle='#6f5bc4';g.lineWidth=3;g.beginPath();g.moveTo(left,y);g.lineTo(right,y);g.stroke()}
  g.fillStyle='#9c8ad8';g.font=`700 ${Math.round(li*.7)}px Andika, sans-serif`;g.textAlign='right';for(let r=1;r<=TOTAL;r++)g.fillText(r,left-30,top+sq*r-4);g.textAlign='left';
  const bk=BOOK[oliWord],bp=BOOKP[oliWord];
- if(bk&&bp){/* chữ viết mẫu trong sách, vẽ bằng nét véc-tơ cho mượt; cỡ vừa: thân chữ 2 ô li, cỡ nhỏ: 1 ô li */
+ if(!oliVis){} else if(oliFont!=='in'&&bk&&bp){/* chữ viết mẫu trong sách, vẽ bằng nét véc-tơ cho mượt; cỡ vừa: thân chữ 2 ô li, cỡ nhỏ: 1 ô li */
   const k=li/bk.li*(oliCo==='nho'?.5:1),ks=k/bk.sc,x0=left+li;
   const put=(x,y,alpha)=>{g.save();g.globalAlpha=alpha;g.translate(x,y-bk.base*k);g.scale(ks,ks);g.fillStyle='#111';g.fill(bp,'evenodd');g.restore()};
-  put(x0,top+sq,1);if(oliMo)put(x0,top+sq*2,.2)} else if(oliWord){/* chữ cỡ vừa: thân chữ cao 2 ô li, chân chữ đặt trên dòng kẻ đậm */
-  g.font='400 100px Andika, sans-serif';const xh=g.measureText('x').actualBoundingBoxAscent||50,fs=100*(oliCo==='nho'?1:2)*li/xh;g.font=`400 ${fs}px Andika, sans-serif`;g.textBaseline='alphabetic';
-  const x0=left+li,wv=g.measureText(oliWord).width;g.fillStyle='#1565c0';g.fillText(oliWord,x0,top+sq);
-  if(oliMo){g.setLineDash([3,7]);g.lineWidth=2.4;g.strokeStyle='#8f8f8f';g.strokeText(oliWord,x0,top+sq*2);g.setLineDash([])}}
- $('#oliZ').value=oliZ;$('#oliZv').textContent=Math.round(oliZ*100)+'%';$('#oliWrap').style.width=(oliZ*100)+'%';$('#oliMode').textContent=`Vở ${oliN} ô li`;$('#oliCoV').classList.toggle('on',oliCo!=='nho');$('#oliCoN').classList.toggle('on',oliCo==='nho');$('#oliMo').textContent='Chữ mờ: '+(oliMo?'bật':'tắt');$('#oliVb').textContent=oliV==='li'?'Kẻ dọc: từng ô li':'Kẻ dọc: ô vuông';$('#oliTxt').value=oliWord;
- $$('#oliChips button').forEach(b=>b.classList.toggle('on',b.dataset.w===oliWord));$('#oliNote').textContent=oliWord&&!BOOK[oliWord]?'(chữ in – sách chưa có mẫu chữ viết này)':'';oliStep=sq}
+  put(x0,top+sq,1);if(oliMo)put(x0,top+sq*2,.2)} else if(oliWord){/* chữ tiểu học (hoặc chữ in Avo): cỡ vừa thân chữ 2 ô li, cỡ nhỏ 1 ô li; chân chữ trên dòng kẻ đậm; câu dài tự xuống dòng */
+  const fam=oliFont==='in'?'AvoIn':'TapViet';g.font=`400 100px ${fam}`;const xh=g.measureText('x').actualBoundingBoxAscent||50,fs=100*(oliCo==='nho'?1:2)*li/xh;g.font=`400 ${fs}px ${fam}`;g.textBaseline='alphabetic';
+  const x0=left+li,maxW=right-x0-li,lines=voWrap(g,oliWord,maxW);
+  g.fillStyle=oliFont==='in'?'#1565c0':'#111';lines.forEach((t,r)=>g.fillText(t,x0,top+sq*(r+1)));
+  if(oliMo){if(oliFont==='in'){g.setLineDash([3,7]);g.lineWidth=2.4;g.strokeStyle='#8f8f8f';lines.forEach((t,r)=>g.strokeText(t,x0,top+sq*(lines.length+r+1)));g.setLineDash([])}
+   else{g.font=`400 ${fs}px TapVietDut`;g.fillStyle='#9e9e9e';lines.forEach((t,r)=>g.fillText(t,x0,top+sq*(lines.length+r+1)))}}}
+ $('#oliZ').value=oliZ;$('#oliZv').textContent=Math.round(oliZ*100)+'%';$('#oliWrap').style.width=(oliZ*OLI_WR*100)+'%';$('#oliMode').textContent=`Vở ${oliN} ô li`;$('#oliCoV').classList.toggle('on',oliCo!=='nho');$('#oliCoN').classList.toggle('on',oliCo==='nho');$('#oliMo').textContent='Chữ mờ: '+(oliMo?'bật':'tắt');$('#oliVb').textContent=oliV==='li'?'Kẻ dọc: từng ô li':'Kẻ dọc: ô vuông';$('#oliTxt').value=oliWord;
+ $$('#oliChips button').forEach(b=>b.classList.toggle('on',b.dataset.w===oliWord));$('#oliFont').textContent=oliFont==='in'?'Kiểu chữ: In (Avo)':'Kiểu chữ: Viết';oliStep=sq}
 let oliStep=200;
 function oliInkOn(){const o=$('#oli').classList.contains('on');$('#oliInk').classList.toggle('on',o&&pen.classList.contains('on'));pen.classList.toggle('oli',o)}
 function openOli(on=!$('#oli').classList.contains('on')){$('#oli').classList.toggle('on',on);$('#oliTop').classList.toggle('on',on);$('#penbar').classList.toggle('side',on);applyPB();$('#bOli').classList.toggle('on',on);
- if(on){requestAnimationFrame(()=>{drawOli();$('#oliScroll').scrollTop=0});setInk($('#oliInk'));if(!pen.classList.contains('on'))togglePen();undoSt=[];redoSt=[];penUI()}
+ if(on){if(!openOli.keep)oliVis=false;openOli.keep=false;requestAnimationFrame(()=>{drawOli();$('#oliScroll').scrollTop=0});setInk($('#oliInk'));if(!pen.classList.contains('on'))togglePen();undoSt=[];redoSt=[];penUI()}
  else{setInk(pen);undoSt=[];redoSt=[];if(pen.classList.contains('on'))togglePen()}oliInkOn()}
 oliChipsUI();
 $('#bOli').onclick=()=>openOli();$('#oliX').onclick=()=>openOli(false);
-$('#oliShow').onclick=()=>{const v=$('#oliTxt').value.trim();oliWord=v||oliWord||'oan';store.set('b76_oli_word',oliWord);drawOli(true);$('#oliScroll').scrollTop=0;toast('Mẫu: '+oliWord)};
-$('#oliHide').onclick=()=>{oliWord='';store.set('b76_oli_word','');drawOli(true)};
+$('#oliShow').onclick=()=>{const v=$('#oliTxt').value.trim();oliWord=v||oliWord||'oan';oliVis=true;store.set('b76_oli_word',oliWord);drawOli(true);$('#oliScroll').scrollTop=0;toast('Mẫu: '+oliWord)};
+$('#oliHide').onclick=()=>{oliVis=false;drawOli(true)};
+$('#oliFont').onclick=()=>{oliFont=oliFont==='in'?'viet':'in';store.set('b76_oli_font',oliFont);drawOli(true)};
 
 $('#oliTxt').addEventListener('keydown',e=>{if(e.key==='Enter')$('#oliShow').click()});
 /* phóng to tuỳ ý: kéo thanh hoặc bấm 🔍+ 🔍− (50% – 300%); chữ đã viết vẫn giữ nguyên, phóng theo */
 function oliZoom(z){const sc=$('#oliScroll'),cx=(sc.scrollLeft+sc.clientWidth/2)/sc.scrollWidth,cy=(sc.scrollTop+sc.clientHeight/2)/sc.scrollHeight;
- oliZ=Math.max(.5,Math.min(3,Math.round(z*20)/20));store.set('b76_oli_z',oliZ);$('#oliWrap').style.width=(oliZ*100)+'%';$('#oliZ').value=oliZ;$('#oliZv').textContent=Math.round(oliZ*100)+'%';
+ oliZ=Math.max(.5,Math.min(3,Math.round(z*20)/20));store.set('b76_oli_z',oliZ);$('#oliWrap').style.width=(oliZ*OLI_WR*100)+'%';$('#oliZ').value=oliZ;$('#oliZv').textContent=Math.round(oliZ*100)+'%';
  sc.style.scrollBehavior='auto';sc.scrollLeft=cx*sc.scrollWidth-sc.clientWidth/2;sc.scrollTop=cy*sc.scrollHeight-sc.clientHeight/2;sc.style.scrollBehavior=''}
 $('#oliZ').oninput=e=>oliZoom(+e.target.value);$('#oliZi').onclick=()=>oliZoom(oliZ+.25);$('#oliZo').onclick=()=>oliZoom(oliZ-.25);$('#oliZv').onclick=()=>oliZoom(1);
 $('#oliCoV').onclick=()=>{oliCo='vua';store.set('b76_oli_co',oliCo);drawOli(true)};$('#oliCoN').onclick=()=>{oliCo='nho';store.set('b76_oli_co',oliCo);drawOli(true)};$('#oliMo').onclick=()=>{oliMo=!oliMo;store.set('b76_oli_mo',oliMo);drawOli(true)};
@@ -1971,6 +1979,57 @@ function afterRender(name){
   $$('[data-face]').forEach(b=>b.onclick=()=>{$$('[data-face]').forEach(x=>x.classList.toggle('on',x===b));b.animate([{transform:'scale(1)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:400});clap(1.2);stopAll();tts(b.dataset.face==='Em cần cố gắng'?'Không sao, ngày mai con sẽ làm tốt hơn!':'Cô khen con!',.9,sayId)});
   $('#celebrate').onclick=()=>{sfx.win();confetti(220);clap(2.5);toast('Cả lớp giỏi lắm!')};$('#resetSc').onclick=()=>{store.set('b76_score',[0,0,0]);renderScore();go(APP.i)}}
 }
+
+/* ===== VỞ MẪU: quyển 1 (viết câu, chữ cỡ nhỏ) và quyển 2 (tập viết âm, vần, từ: mỗi thứ 2 dòng, chữ cỡ vừa) – chữ viết tiểu học ===== */
+function voWrap(g,text,maxW){const out=[];String(text).split('\n').forEach(par=>{let cur='';par.split(/\s+/).filter(Boolean).forEach(w=>{const t=cur?cur+' '+w:w;if(cur&&g.measureText(t).width>maxW){out.push(cur);cur=w}else cur=t});out.push(cur)});return out}
+const voFontsReady=()=>Promise.all(['100px TapViet','100px TapVietDut','100px AvoIn'].map(f=>document.fonts.load(f).catch(()=>{}))).then(()=>document.fonts.ready);
+voFontsReady();
+function voHeading(L){return L.title.replace(/^Tiếng Việt · /,'').replace(/\s*\(.*\)\s*$/,'').replace(/,\s*/g,' ').replace(/:\s+/,': ')}
+function voData1(L){const d=L.data||{};if(d.VO1)return d.VO1;
+ if(POEM&&PASSAGE&&PASSAGE.length)return {poem:PASSAGE.slice()};
+ if(PASSAGE&&PASSAGE.length){const paras=[];PASSAGE.forEach((x,i)=>{if(!i||PASS_BR.includes(i))paras.push([]);paras[paras.length-1].push(x)});return paras.map(p=>p.join(' '))}
+ return OLI_CHIPS.filter(x=>x.split(' ').length>2)}
+function voData2(L){const d=L.data||{};if(d.VO2)return d.VO2;const v=(VAN||[]).slice();
+ if(v.length){const extra=(OLI_CHIPS||[]).filter(x=>!v.includes(x));return extra.length?OLI_CHIPS.slice():[...v,...(TUNGU||[]).slice(0,3).map(t=>t.w)]}
+ return (OLI_CHIPS||[]).slice()}
+let VOZ=store.get('b76_vo_z',1),VODUT=false;
+function drawVo(kind){const box=$('#voBox'),c=$('#voC');if(!box||!c)return;const L=APP.lesson;
+ const N=oliN,COLS=13,left=90,Wv=box.clientWidth-24,W=Math.round(Wv*VOZ),sq=Math.floor((W-left-20)/COLS),li=sq/N,right=left+COLS*sq;
+ const g0=c.getContext('2d');const fsFor=(fam,xli)=>{g0.font=`400 100px ${fam}`;const xh=g0.measureText('x').actualBoundingBoxAscent||34;return 100*xli*li/xh};
+ /* dựng các dòng chữ: mỗi dòng = 1 hàng ô vuông, chân chữ trên dòng kẻ đậm */
+ const rows=[];const fsN=fsFor('TapViet',1),fsV=fsFor('TapViet',2);
+ g0.font=`400 ${fsN}px TapViet`;rows.push({items:[{t:voHeading(L),x:left+sq*1.5,fs:fsN,model:true}]});
+ if(kind===1){const d=voData1(L);
+  if(d.poem){d.poem.forEach(l=>rows.push({items:[{t:l,x:left+sq*2,fs:fsN}]}))}
+  else d.forEach(par=>{g0.font=`400 ${fsN}px TapViet`;const first=voWrap(g0,par,right-(left+sq)-li*2);let rest=null;
+   const ls=[];let txt=par;/* dòng đầu lùi vào 1 ô, các dòng sau viết sát lề */
+   const w1=voWrap(g0,txt,right-(left+sq*1.2)-li)[0];ls.push({t:w1,x:left+sq*1.2});txt=txt.slice(w1.length).trim();
+   if(txt)voWrap(g0,txt,right-left-li*1.5).forEach(t=>ls.push({t,x:left+li*.6}));
+   ls.forEach(o=>rows.push({items:[{t:o.t,x:o.x,fs:fsN}]}))})}
+ else{voData2(L).forEach(it=>{const big=it.length<=12,fs=big?fsV:fsN;g0.font=`400 ${fs}px TapViet`;const wd=g0.measureText(it).width;
+  for(let r=0;r<2;r++){const items=[];let x=left+li;let k=0;while(x+wd<=right-li*.5){items.push({t:it,x,fs,model:k===0});k++;const nx=x+wd+sq*(big?.7:.5);x=left+Math.ceil((nx-left)/(sq/2))*(sq/2);if(!big)break}
+   rows.push({items})}})}
+ const top=Math.round(sq*.35),H=top+sq*(rows.length+1)+Math.round(sq*.4);
+ c.width=W;c.height=H;c.style.width=W+'px';c.style.height=H+'px';const g=c.getContext('2d');
+ g.fillStyle='#fff';g.fillRect(0,0,W,H);
+ for(let i=0,y=top;y<=top+sq*(rows.length+1)+.5;y+=li,i++){const bold=i%N===0;g.strokeStyle=bold?'#5c6bc0':'#c5cae9';g.lineWidth=bold?2:1;g.beginPath();g.moveTo(left,y);g.lineTo(right,y);g.stroke()}
+ g.strokeStyle='#5c6bc0';g.lineWidth=1.6;for(let x=left;x<=right+1;x+=sq){g.beginPath();g.moveTo(x,top);g.lineTo(x,top+sq*(rows.length+1));g.stroke()}
+ g.strokeStyle='#ef5350';g.lineWidth=2.5;g.beginPath();g.moveTo(left-14,0);g.lineTo(left-14,H);g.stroke();
+ g.textBaseline='alphabetic';
+ rows.forEach((r,ri)=>{const base=top+sq*(ri+1);r.items.forEach(o=>{const dut=VODUT&&kind===2&&!o.model;g.font=`400 ${o.fs}px ${dut?'TapVietDut':'TapViet'}`;g.fillStyle=dut?'#8d8d8d':(ri===0?'#c62828':'#111');g.fillText(o.t,o.x,base)})});
+ $('#voN')&&($('#voN').textContent=`Vở ${N} ô li`);$('#voDut')&&$('#voDut').classList.toggle('on',VODUT)}
+function voStep(kind){const T=kind===1?'Vở mẫu quyển 1 – Viết câu (chữ cỡ nhỏ)':'Vở mẫu quyển 2 – Tập viết (mỗi chữ 2 dòng)';
+ return {group:'Vở mẫu',name:kind===1?'Vở 1 – Viết câu':'Vở 2 – Tập viết',
+  note:kind===1?['Cho HS quan sát trang viết mẫu trong vở quyển 1: viết tên bài, viết câu/đoạn bằng chữ viết thường cỡ nhỏ (thân chữ cao 1 ô li).','Nhắc: đầu đoạn lùi vào 1 ô, viết hoa chữ đầu câu và tên riêng, cuối câu có dấu chấm, chữ cách chữ một khoảng bằng con chữ o.','Bấm “Viết thử trên ô li” để GV viết mẫu từng câu trên bảng ô li.','*HSKT: Viết 1 câu ngắn hoặc nhìn – chép tên bài.']
+   :['Trang tập viết mẫu vở quyển 2: mỗi âm, vần, từ viết 2 dòng; chữ cỡ vừa (thân chữ cao 2 ô li, các con chữ b, h, k, l, g, y cao 5 ô li).','Bấm “Nét đứt để tô” để đổi các chữ sau chữ mẫu thành nét đứt cho HS tô.','Nhắc tư thế ngồi viết, cách cầm bút; viết đúng độ cao, khoảng cách giữa các chữ.','*HSKT: Tô theo nét đứt 1 dòng mỗi chữ.'],
+  render:()=>`<div class="slide" style="gap:8px"><div class="h"><span class="tag" style="white-space:nowrap">✍️ ${kind===1?'Vở 1':'Vở 2'}</span><h2 style="font-size:28px;margin:0;white-space:nowrap">${T}</h2><style>#voHd .btn{font-size:21px;padding:6px 13px}</style><div class="row" id="voHd" style="margin-left:auto;gap:8px;flex-wrap:nowrap">${kind===2?'<button class="btn w" id="voDut">✏️ Nét đứt để tô</button>':''}<button class="btn w" id="voN">Vở 5 ô li</button><button class="btn w" id="voZo" title="Thu nhỏ">🔍−</button><button class="btn w" id="voZi" title="Phóng to">🔍+</button><button class="btn g" id="voOli">📝 Viết trên ô li</button></div></div>
+<div id="voBox" style="flex:1;min-height:0;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 6px 0 #0b3d7a1a;padding:12px"><canvas id="voC" style="display:block"></canvas></div></div>`,
+  after(){const draw=()=>drawVo(kind);voFontsReady().then(()=>requestAnimationFrame(draw));
+   $('#voZi').onclick=()=>{VOZ=Math.min(2.5,VOZ+.25);store.set('b76_vo_z',VOZ);draw()};$('#voZo').onclick=()=>{VOZ=Math.max(.75,VOZ-.25);store.set('b76_vo_z',VOZ);draw()};
+   $('#voN').onclick=()=>{oliN=oliN===5?4:5;store.set('b76_oli_n',oliN);draw()};if($('#voDut'))$('#voDut').onclick=()=>{VODUT=!VODUT;draw()};
+   $('#voOli').onclick=()=>{const L=APP.lesson;const items=kind===1?(()=>{const d=voData1(L);return d.poem?d.poem:d})():voData2(L);oliCo=kind===1?'nho':'vua';oliFont='viet';oliOpenWord(items[0]||'')}}}}
+Object.values(LESSONS).forEach(L=>{if(L.id==='tv-danh-gia-ck1'||L.steps.some(s=>s.group==='Vở mẫu'))return;
+ const end=L.steps.findIndex(s=>/Dặn dò|Tự đánh giá/.test(s.name));const add=[voStep(1),voStep(2)];if(end>=0)L.steps.splice(end,0,...add);else L.steps.push(...add)});
 
 /* ===== HS ĐỌC TRƯỚC: bấm lần 1 tô màu để HS đọc, bấm lần 2 nghe đọc mẫu ===== */
 let HSF=store.get('b76_hsf',true);
