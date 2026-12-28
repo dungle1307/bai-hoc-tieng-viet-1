@@ -125,6 +125,8 @@ html,body{touch-action:manipulation}
 #main .hs1{background:#ffeb3b!important;outline:5px solid #ff6f00;outline-offset:2px;border-radius:14px;animation:hsP 1s ease-in-out infinite}
 #main .hs1 *{color:#b71c1c!important}
 #main .hs2{background:#c8f7c5!important;border-radius:14px}
+#stage .gsel::after{content:'👀 HS đọc · bấm lần nữa để kiểm tra';display:block;font:700 20px/1.2 Andika;color:#6b3d00;margin-top:2px}
+#stage .gsel{background:#ffeb3b!important;outline:5px solid #ff6f00!important;outline-offset:2px;animation:hsP 1s ease-in-out infinite;color:#b71c1c!important}
 @keyframes hsP{50%{outline-color:#ffca28;transform:scale(1.04)}}
 .ps .n{display:none;font:800 .5em Andika;color:#fff;background:#e53935;border-radius:50%;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;vertical-align:super;margin-right:3px}
 .ps.nums .n{display:inline-block}
@@ -1136,7 +1138,7 @@ ${items.map((_,i)=>`<button class="t2tok" data-tk="${i}" style="left:${P[i][0]}%
 ${T2.modal(c)}</div></div>`,
  after(){let n=0,tm=null;const m=$('#t2m'),mb=$('#t2mb');const close=()=>{m.classList.remove('on');clearInterval(tm)};$('#t2mx').onclick=close;
   $$('[data-tk]').forEach(t=>t.onclick=()=>{const i=+t.dataset.tk,it=items[i];sfx.pop();let left=timer;
-   mb.innerHTML=`${timer?`<div class="tm" id="t2tm">${left}</div><div class="tb" id="t2tb" style="width:100%"></div>`:''}<div class="qq">${esc(it.q)}</div><div class="op">${it.o.map((o,k)=>`<button data-o="${k}">${'ABCD'[k]}. ${esc(o)}</button>`).join('')}</div>`;m.classList.add('on');say(it.q,.85);
+   mb.innerHTML=`${timer?`<div class="tm" id="t2tm">${left}</div><div class="tb" id="t2tb" style="width:100%"></div>`:''}<div class="qq" data-say="${esc(it.q)}" style="cursor:pointer">${esc(it.q)}</div><div class="op">${it.o.map((o,k)=>`<button data-o="${k}">${'ABCD'[k]}. ${esc(o)}</button>`).join('')}</div>`;m.classList.add('on');if(!HSF)say(it.q,.85);
    clearInterval(tm);if(timer)tm=setInterval(()=>{left--;const e=$('#t2tm');if(!e){clearInterval(tm);return}e.textContent=Math.max(0,left);$('#t2tb').style.width=Math.max(0,left/timer*100)+'%';if(left<=3&&left>0)sfx.tick();if(left<=0){clearInterval(tm);tone(300,.4,'square',0,.06)}},1000);
    $$('#t2mb [data-o]').forEach(o=>o.onclick=()=>{if(+o.dataset.o===it.a){clearInterval(tm);o.classList.add('ok');say(it.o[it.a],.85);if(!t.classList.contains('done')){t.classList.add('done');n++;$('#t2qn').textContent=n+'/'+items.length}good(n===items.length?'Hoàn thành trò chơi!':'Đúng rồi!');setTimeout(close,1600)}else{o.classList.remove('bad');void o.offsetWidth;o.classList.add('bad');sfx.no()}})})}}};
 ST.read=({tag='② Đọc',P,audio,times,span,video})=>{let T;return {render:()=>{T=T2.text(P);return `<div class="slide">${T2.hdr(tag,'',`<button class="btn w" id="t2num">🔢 ${P.poem?'Số dòng':'Đánh số câu'}</button><button class="btn w" id="t2doan">🧩 ${P.poem?'Chia khổ':'Chia đoạn'}</button><button class="btn g" id="t2big">🔍 Chữ to</button>${audio?'<button class="btn r" id="t2rd">🔊 Đọc mẫu</button>':'<button class="btn r" id="t2rd">🔊 Đọc mẫu</button>'}`)}
@@ -1849,7 +1851,7 @@ function afterRender(name){
   if(name==='Khởi động'){let got=0;const q=$('#hq'),mus=new Audio(A+B0+'nhac-xe-buyt.mp3');mus.loop=true;mus.volume=.35;HXMUS=mus;
    $('#xbMusic').onclick=()=>{if(mus.paused){mus.play().catch(()=>{});$('#xbMusic').textContent='🎵 Nhạc: bật'}else{mus.pause();$('#xbMusic').textContent='🎵 Nhạc: tắt'}};
    $$('[data-xb]').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;const i=+b.dataset.xb,x=XB[i];sfx.pop();
-    q.innerHTML=`<div class="tx" style="font-size:${x.t.length>20?64:110}px">${esc(x.t)}</div><div class="row"><button class="ok">✔ Đúng</button><button class="no">✘ Sai</button></div>`;q.classList.add('on');say(x.t,.85);
+    q.innerHTML=`<div class="tx" style="font-size:${x.t.length>20?64:110}px">${esc(x.t)}</div><div class="row"><button class="ok">✔ Đúng</button><button class="no">✘ Sai</button></div>`;q.classList.add('on');if(!HSF)say(x.t,.85);
     $('#hq .no').onclick=e=>{e.stopPropagation();sfx.no();b.querySelector('img').src=A+B0+`hs-${i+1}b.png`;q.classList.remove('on')};
     $('#hq .ok').onclick=e=>{e.stopPropagation();q.classList.remove('on');b.querySelector('img').src=A+B0+`hs-${i+1}a.png`;sfx.ok();
      const bus=$('#xbBus'),br=bus.getBoundingClientRect(),r=b.getBoundingClientRect(),k=$('#stage').getBoundingClientRect().width/1600,[wx,wy]=XBW[got];
@@ -1867,9 +1869,9 @@ function afterRender(name){
    const done=(b)=>{if(b.classList.contains('ok'))return;b.classList.add('ok');got++;$('#thN').textContent=got+'/3';if(got===3)setTimeout(()=>good('Hoa đã nở hết rồi!'),700)};
    $$('[data-th]').forEach(b=>b.onclick=()=>{const i=+b.dataset.th,t=TH[i];can.style.left=(parseFloat(b.style.left)+110)+'px';can.style.top='170px';can.classList.remove('on');void can.offsetWidth;can.classList.add('on');tone(660,.1,'sine');tone(880,.1,'sine',.15);
     setTimeout(()=>{can.classList.remove('on');
-     if(t.open){q.innerHTML=`<div class="qq">${esc(t.q)}</div><div class="row" style="gap:20px"><button class="btn g" data-timer="60">⏱ 1 phút</button><button class="btn r" id="tqOk">✔ Hoàn thành</button></div>`;q.classList.add('on');say(t.q,.85);
+     if(t.open){q.innerHTML=`<div class="qq">${esc(t.q)}</div><div class="row" style="gap:20px"><button class="btn g" data-timer="60">⏱ 1 phút</button><button class="btn r" id="tqOk">✔ Hoàn thành</button></div>`;q.classList.add('on');if(!HSF)say(t.q,.85);
       $('#tqOk').onclick=e=>{e.stopPropagation();q.classList.remove('on');good('Em thật tự tin!');done(b)};}
-     else{q.innerHTML=`<div class="qq">${esc(t.q)}</div><div class="op">${t.o.map((o,k)=>`<button data-op="${k}">${String.fromCharCode(65+k)}. ${esc(o)}</button>`).join('')}</div>`;q.classList.add('on');say(t.q,.85);
+     else{q.innerHTML=`<div class="qq">${esc(t.q)}</div><div class="op">${t.o.map((o,k)=>`<button data-op="${k}">${String.fromCharCode(65+k)}. ${esc(o)}</button>`).join('')}</div>`;q.classList.add('on');if(!HSF)say(t.q,.85);
       $$('#tq [data-op]').forEach(o=>o.onclick=e=>{e.stopPropagation();if(+o.dataset.op===t.a){o.classList.add('ok');sfx.ok();setTimeout(()=>{q.classList.remove('on');done(b)},1100)}else{o.classList.remove('bad');void o.offsetWidth;o.classList.add('bad');sfx.no()}})}},1200)});
    q.onclick=e=>{if(e.target===q)q.classList.remove('on')}}
  }
@@ -1953,7 +1955,7 @@ function afterRender(name){
  if(name==='Nói'&&NOI.vid){$('#noiVid').onclick=()=>{$('#noiBox').innerHTML=`<video src="${A}${NOI.vid}" autoplay loop muted playsinline></video>`};$('#noiPic').onclick=()=>{$('#noiBox').innerHTML=img(NOI.img,NOI.t)}}
  if(name==='Viết vở')$$('[data-oliw]').forEach(b=>b.onclick=()=>oliOpenWord(b.dataset.oliw));
  if(name==='Xếp vào giỏ'){let sel=null;const left=()=>{const n=$$('#chips button').length;$('#sortLeft').textContent=n?`Còn ${n} tiếng`:'Hoàn thành!';if(!n)good('Tuyệt vời!')};left();
-  $$('#chips button').forEach(b=>b.onclick=()=>{$$('#chips button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;say(b.dataset.w)});
+  $$('#chips button').forEach(b=>b.onclick=()=>{$$('#chips button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;if(!HSF)say(b.dataset.w)});
   $$('[data-bk]').forEach(k=>k.onclick=()=>{if(!sel)return toast('Chọn một tiếng trước');if(sel.dataset.v===k.dataset.bk){k.querySelector('.got').insertAdjacentHTML('beforeend',`<span>${esc(sel.dataset.w)}</span>`);sel.remove();sel=null;sfx.ok();clap(1.2);left()}else{tryAgain();sel.animate([{transform:'translateX(-10px)'},{transform:'translateX(10px)'},{transform:'none'}],{duration:300})}})}
  if(name==='Điền vần'){let done=0;
   $$('[data-fq]').forEach(b=>b.onclick=()=>{const f=FILL[b.dataset.fq],box=$('#fq'+b.dataset.fq);if(box.classList.contains('done'))return;
@@ -1977,7 +1979,13 @@ function hsFirst(el){if(!HSF||!el||!el.closest||!el.closest('#main')||el.classLi
  if(el.classList.contains('hs1')){el.classList.remove('hs1');el.classList.add('hs2');return false}
  if(el.classList.contains('hs2'))return false;
  $$('#main .hs1').forEach(x=>x.classList.remove('hs1'));el.classList.add('hs1');sfx.pop();return true}
-$('#bHsf').onclick=()=>{HSF=!HSF;store.set('b76_hsf',HSF);hsfBtn();$$('#main .hs1,#main .hs2').forEach(x=>x.classList.remove('hs1','hs2'));toast(HSF?'Bấm lần 1: tô màu để HS đọc trước · bấm lần 2: nghe đọc mẫu':'Bấm là nghe đọc mẫu ngay')};hsfBtn();
+const GAME_OPT='#t2mb [data-o],[data-c] [data-o],[data-f] [data-o],[data-p],[data-b],#tq [data-op],#aq [data-op],#hq [data-op],[data-fq],[data-ck] [data-o]';let gHint=0;
+document.addEventListener('click',e=>{if(!HSF)return;const o=e.target.closest(GAME_OPT);if(!o||!o.closest('#main'))return;
+ if(o.classList.contains('ok')||o.classList.contains('on')||o.classList.contains('in')||o.dataset.done)return;
+ if(o.classList.contains('gsel')){o.classList.remove('gsel');return}
+ $$('#stage .gsel').forEach(x=>x.classList.remove('gsel'));o.classList.add('gsel');sfx.pop();
+ e.stopPropagation();e.preventDefault()},true);
+$('#bHsf').onclick=()=>{$$('#stage .gsel').forEach(x=>x.classList.remove('gsel'));HSF=!HSF;store.set('b76_hsf',HSF);hsfBtn();$$('#main .hs1,#main .hs2').forEach(x=>x.classList.remove('hs1','hs2'));toast(HSF?'Bấm lần 1: tô màu để HS đọc trước · bấm lần 2: nghe đọc mẫu':'Bấm là nghe đọc mẫu ngay')};hsfBtn();
 
 /* ===== CHIA NHÓM: nhóm bất kì (ngẫu nhiên) và nhóm chỉ định (cô tự xếp) ===== */
 const GCOL=[['#e3f2fd','#1565c0'],['#fce4ec','#c2185b'],['#e8f5e9','#2e7d32'],['#fff3e0','#e65100'],['#f3e5f5','#7b1fa2'],['#e0f7fa','#00838f'],['#fffde7','#f57f17'],['#efebe9','#5d4037']];
