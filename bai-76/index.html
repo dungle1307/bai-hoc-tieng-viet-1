@@ -228,7 +228,7 @@ let NUM='76',PAGE='164–165',MODEL={c:'kh',v:'oan',w:'khoan',spell:'khờ, oan,
  VIDS=[['oan','oan'],['oan2','oăn'],['oat','oat'],['oat2','oăt']],VO=[['vo-toc-xoan.jpg','tóc xoăn'],['vo-nhon-hoat.jpg','nhọn hoắt']],VOPAGE='48',
  KHO=['xoan','loạt','thoăn','thoắt'],DOC_IMG='doc-tranh.jpg',PHOTOS=[['cay-xoan.jpg','cây xoan'],['hoa-khe.jpg','hoa khế']],PHOTO_BTN='🌸 Xem cây xoan, hoa khế',
  NOI={t:'Trồng cây',img:'noi-tranh.jpg',vid:'trongcay.mp4',qs:['Em thấy gì trong tranh?','Các bạn học sinh đang làm gì?','Em đã bao giờ trồng cây chưa?','Em có thích trồng cây không? Vì sao?']},
- NB={img:'nhanbiet.jpg',vid:'nhanbiet.mp4'},DAN='Chuẩn bị bài 77.',VPRE='',VOW=[],TONE_AT=2,POEM=null,PASS_AUDIO='',GHEP_DEF={c:'kh',v:'oan'},
+ NB={img:'nhanbiet.jpg',vid:'nhanbiet.mp4'},DAN='Chuẩn bị bài 77.',VPRE='',VOW=[],TONE_AT=2,POEM=null,PASS_AUDIO='',PASS_TIMES=null,GHEP_DEF={c:'kh',v:'oan'},
  VRX=/^(.*?)(o[aăạáàảãắằẳẵặ][nt])(.*)$/i;
 let HSKT='*HSKT: Đọc theo GV vần oan, oăn, oat, oăt (đọc chậm, chỉ tay theo chữ); đọc được 1–2 tiếng/từ có vần vừa học; tô/viết vần oan và 1 tiếng ứng dụng theo mẫu với sự hỗ trợ của GV.';
 let OLI_CHIPS=['oan','oăn','oat','oăt','tóc xoăn','nhọn hoắt'];
@@ -451,7 +451,7 @@ const APP={lesson:null,i:0};
 const LKEYS=['VAN','VCOL','SPELL','PARTS','TIENG','TUNGU','SENT','PASSAGE','QA','SORT','FILL','SPACE','FIXED_AUDIO','HSKT','NUM','PAGE','MODEL','CMP','GHEP_C','VIDS','VO','VOPAGE','KHO','DOC_IMG','PHOTOS','PHOTO_BTN','NOI','NB','DAN','VRX','VRE','VPRE','VOW','GHEP_DEF','VD_TU','VD_CAU','OLI_CHIPS','BOOK'];
 function snapLesson(){return {VAN,VCOL,SPELL,PARTS,TIENG,TUNGU,SENT,PASSAGE,QA,SORT,FILL,SPACE,FIXED_AUDIO,HSKT,NUM,PAGE,MODEL,CMP,GHEP_C,VIDS,VO,VOPAGE,KHO,DOC_IMG,PHOTOS,PHOTO_BTN,NOI,NB,DAN,VRX,VRE,VPRE,VOW,GHEP_DEF,VD_TU,VD_CAU,OLI_CHIPS,BOOK}}
 function useLesson(D){({VAN,VCOL,SPELL,PARTS,TIENG,TUNGU,SENT,PASSAGE,QA,SORT,FILL,SPACE,FIXED_AUDIO,HSKT,NUM,PAGE,MODEL,CMP,GHEP_C,VIDS,VO,VOPAGE,KHO,DOC_IMG,PHOTOS,PHOTO_BTN,NOI,NB,DAN,VRX,VRE,VPRE,VOW,GHEP_DEF,VD_TU,VD_CAU,OLI_CHIPS,BOOK}=D);
- TONE_AT=D.TONE_AT||2;POEM=D.POEM||null;PASS_AUDIO=D.PASS_AUDIO||'';buildBookP();oliChipsUI();if(!BOOK[oliWord]&&!OLI_CHIPS.includes(oliWord))oliWord=OLI_CHIPS[0];if($('#oli').classList.contains('on'))drawOli(true)}
+ TONE_AT=D.TONE_AT||2;POEM=D.POEM||null;PASS_AUDIO=D.PASS_AUDIO||'';PASS_TIMES=D.PASS_TIMES||null;buildBookP();oliChipsUI();if(!BOOK[oliWord]&&!OLI_CHIPS.includes(oliWord))oliWord=OLI_CHIPS[0];if($('#oli').classList.contains('on'))drawOli(true)}
 const B7='b77/';
 const D77={...snapLesson(),NUM:'77',PAGE:'166–167',
  VAN:['oai','uê','uy'],VCOL:{oai:'#e53935','uê':'#1565c0',uy:'#2e9d4f'},
@@ -786,7 +786,7 @@ const D81={...D80,NUM:'81',PAGE:'174–175',TONE_AT:2,
  VAN:['ơi','ao','ăng'],
  VRX:/^(.*?)([ơờớởỡợ]i|[aàáảãạ]o|[ăằắẳẵặ]ng)(.*)$/i,VRE:/[ơờớởỡợ]i|[aàáảãạ]o|[ăằắẳẵặ]ng/i,
  PASSAGE:['Hoa đào trước ngõ','Cười tươi sáng hồng','Hoa mai trong vườn','Lung linh cánh trắng','Sân nhà đầy nắng','Mẹ phơi áo hoa','Em dán tranh gà','Ông treo câu đối','Tết đang vào nhà','Sắp thêm một tuổi','Đất trời nở hoa.'],
- POEM:{title:'Tết đang vào nhà',author:'Nguyễn Hồng Kiên',gap:[4,8]},PASS_AUDIO:B1+'doc-mau-tet.mp3',
+ POEM:{title:'Tết đang vào nhà',author:'Nguyễn Hồng Kiên',gap:[4,8]},PASS_AUDIO:B1+'doc-mau-tet.mp3',PASS_TIMES:[3.2,5.2,7.5,9.6,12.1,14.2,16.5,18.8,21.5,23.5,25.8],
  QA:[['Bài thơ nói về không khí gì?','Không khí đón Tết vui tươi trong gia đình.'],['Hoa đào, hoa mai được tả thế nào?','Hoa đào cười tươi sáng hồng; hoa mai lung linh cánh trắng.'],['Mọi người trong nhà làm gì để đón Tết?','Mẹ phơi áo hoa, em dán tranh gà, ông treo câu đối.']],
  KHO:['trước ngõ','lung linh','câu đối','đất trời'],DOC_IMG:B1+'doc-tranh.jpg',
  PHOTOS:[[B1+'tet-nha.jpg','Cả nhà đón Tết'],[B1+'tet-dang-vao-nha.jpg','Tết đang vào nhà']],PHOTO_BTN:'🧧 Xem tranh ngày Tết',
@@ -815,10 +815,10 @@ S1('Tiết 1','Ô chữ con vật',['Ghép các chữ đứng liền nhau (thêm
 S1('Tiết 1','Nghe thơ',['Cho HS xem video bài thơ “Tết đang vào nhà”.','Hỏi: Tranh vẽ cảnh gì? Gia đình bạn nhỏ đang làm gì?'],()=>`
 <div class="slide"><div class="h"><span class="tag">② Đọc</span><h2 style="margin:0">Tết đang vào nhà</h2></div>
 <div class="frame" style="flex:1;position:relative"><video src="${A}${B1}tet-dang-vao-nha.mp4" poster="${A}${B1}tet-dang-vao-nha.jpg" controls playsinline style="position:absolute;left:10px;top:10px;width:calc(100% - 20px);height:calc(100% - 20px)"></video></div></div>`);
-S1('Tiết 1','Đọc đoạn',['Bấm “Đọc mẫu cả đoạn” để nghe đọc mẫu (âm thanh lấy từ video bài thơ), các dòng thơ sáng dần theo giọng đọc. Bấm lần nữa để dừng.','Luyện đọc từ khó: trước ngõ, lung linh, câu đối, đất trời; đọc nối tiếp từng dòng, từng khổ, cả bài.','Trả lời câu hỏi: bấm vào câu hỏi để hiện đáp án.']);
+S1('Tiết 1','Đọc đoạn',['Bấm “Đọc mẫu cả đoạn” để nghe đọc mẫu (giọng đọc lấy từ video bài thơ), dòng thơ đang đọc sáng lên đúng theo giọng đọc. Bấm lần nữa để dừng.','Luyện đọc từ khó: trước ngõ, lung linh, câu đối, đất trời; đọc nối tiếp từng dòng, từng khổ, cả bài.','Trả lời câu hỏi: bấm vào câu hỏi để hiện đáp án.']);
 S1('Tiết 1','Tìm tiếng',['Tìm trong bài đọc những tiếng có vần ơi, ao, ăng: HS bấm vào tiếng trong bài thơ.','Bấm đúng: tiếng bay vào cột vần của nó. Bấm sai: tiếng rung, mời bạn khác.','Kết quả: ơi – phơi, trời; ao – vào, đào, áo; ăng – trắng, nắng.'],()=>`
 <div class="slide"><style>.tt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;flex:1;min-height:0}.tt .pm{font:700 34px/1.45 Andika,sans-serif;text-align:center;overflow:auto}.tt .pm b{cursor:pointer;font-weight:700;border-radius:8px;padding:0 3px}.tt .pm b.ok{background:#c8f7c5}.tt .pm b.bad{background:#ffd3d3;animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.tt .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tt .col{background:#fff;border-radius:22px;box-shadow:0 6px 0 #0b3d7a1a;display:flex;flex-direction:column;align-items:center;padding:10px;gap:8px}.tt .col h3{margin:0;font:800 64px Andika;color:var(--red)}.tt .col span{font:700 54px Andika;color:#0b3d7a;animation:in .4s}</style>
+.tt .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tt .col{background:#fff;border-radius:22px;box-shadow:0 6px 0 #0b3d7a1a;display:flex;flex-direction:column;align-items:center;padding:10px;gap:8px}.tt .col h3{margin:0;font:800 64px Andika;color:var(--red)}.tt .col>span{font:700 54px Andika;color:#0b3d7a;animation:in .4s}</style>
 <div class="h"><span class="tag">③ Tìm tiếng</span><span style="font-size:26px;color:#33506f">Tìm trong bài đọc những tiếng có vần ơi, ao, ăng</span><button class="btn y" id="ttAll" style="margin-left:auto">💡 Xem đáp án</button></div>
 <div class="tt"><div class="card pm" id="ttPm"><div style="color:var(--red)">Tết đang vào nhà</div>${PASSAGE.map((l,i)=>`<div style="${[4,8].includes(i)?'margin-top:10px':''}">${l.split(' ').map(w=>`<b data-tw="${esc(w.replace(/[.,]/g,''))}">${esc(w)}</b>`).join(' ')}</div>`).join('')}</div>
 <div class="cols">${Object.keys(TTV).map(v=>`<div class="col" data-col="${v}"><h3>${v}</h3></div>`).join('')}</div></div></div>`);
@@ -831,7 +831,65 @@ S1('Vận dụng','Liên hệ',['Mời HS đọc lại khổ thơ em thích ho�
 <p style="font:700 46px/1.35 Andika;color:#0b3d7a;margin:0 0 18px">🧧 Em và gia đình làm gì để đón Tết?</p>
 <p style="font:600 30px/1.4 Andika;color:#33506f;margin:0">Gợi ý: dọn dẹp nhà cửa, cắm hoa đào, gói bánh chưng, chúc Tết ông bà…</p></div></div>
 <div class="card" style="font:700 30px Andika;color:#6b3d00;background:#fff3b0">📌 Dặn dò: ${esc(DAN)}</div></div>`);
-const LESSONS={[L76.id]:L76,[L77.id]:L77,[L78.id]:L78,[L79.id]:L79,[L80.id]:L80,[L81.id]:L81};
+
+/* ============ BÀI 82: Ôn tập – SGK Tiếng Việt 1 tập một trang 176–177, PowerPoint Bài 82, KHBD tuần 18 ============ */
+const B2='b82/';
+const SO=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín','mười'];
+const SOXY=[[30,25],[51,25],[70,25],[18,53],[41,60],[62,60],[83,52],[27,85],[51,88],[76,87]];
+const CV=[['hai',['tai','bài','lái']],['ba',['cá','má','cà']],['bốn',['môn','hôn','cồn']],['năm',['tắm','cằm','tăm']],['sáu',['cau','mau','đau']],['bảy',['nảy','tay','máy']],['tám',['xám','làm','cam']],['chín',['tin','xin','kín']],['mười',['lưỡi','cười','lười']]];
+const CT=[['c','k','Viết k khi đứng trước i, e, ê.',['cá','cô','cửa'],['kẻ','kiến','kê']],['g','gh','Viết gh khi đứng trước i, e, ê.',['gà','gỗ','gấu'],['ghế','ghi','ghẹ']],['ng','ngh','Viết ngh khi đứng trước i, e, ê.',['ngủ','ngô','ngựa'],['nghe','nghỉ','nghé']]];
+const CVD=[['âm',['đâm','trầm','ngâm']],['anh',['xanh','anh','nhanh']],['ay',['ngày','nảy','gáy']],['ang',['vàng','càng']],['ôi',['chồi','rồi']],['ơi',['trời']]];
+const D82={...D81,NUM:'82',PAGE:'176–177',POEM:null,PASS_TIMES:[0,2.8,5.3,8.1,10.5,12.4,13.9,16,19.1,21.4,23.8],
+ VAN:['anh','ang'],
+ VRX:/^(.*?)([aàáảãạ]nh|[aàáảãạ]ng)(.*)$/i,VRE:/[aàáảãạ]nh|[aàáảãạ]ng/i,
+ PASSAGE:['Bầu trời ngày một xanh thêm.','Nắng vàng ngày càng rực rỡ.','Vườn cây lại đâm chồi nảy lộc.','Rồi vườn cây ra hoa.','Hoa bưởi nồng nàn.','Hoa nhãn ngọt.','Hoa cau thơm dịu.','Vườn cây lại rộn rã tiếng chim.','Những anh chích choè nhanh nhảu.','Những chú khướu lắm điều.','Những bác cu gáy trầm ngâm.'],
+ PASS_AUDIO:B2+'doc-mau.mp3',
+ QA:[['Mùa xuân đến, bầu trời và nắng thế nào?','Bầu trời ngày một xanh thêm, nắng vàng ngày càng rực rỡ.'],['Vườn cây có những loài hoa nào?','Hoa bưởi nồng nàn, hoa nhãn ngọt, hoa cau thơm dịu.'],['Những loài chim nào được nói tới?','Chích choè nhanh nhảu, khướu lắm điều, cu gáy trầm ngâm.']],
+ KHO:['rực rỡ','nồng nàn','chích choè','trầm ngâm'],DOC_IMG:B2+'doc-tranh.jpg',
+ PHOTOS:[[B2+'mua-xuan-den.jpg','Mùa xuân đến'],[B2+'doc-tranh.jpg','Tranh SGK']],PHOTO_BTN:'🌸 Xem tranh mùa xuân',
+ VPRE:B2,VIDS:[],VOW:[],
+ DAN:'Đọc lại đoạn văn “Mùa xuân đến”; tìm thêm tiếng có vần anh, ang. Chuẩn bị bài 83: Ôn tập.',
+ HSKT:'*HSKT: Đọc và viết theo GV các số 1–5 và từ chỉ số; đọc theo GV 2–3 câu trong đoạn “Mùa xuân đến”.',
+ OLI_CHIPS:['1 – một','2 – hai','3 – ba','4 – bốn','5 – năm'],BOOK:{}};
+const L82={id:'tv-bai-82',title:'Tiếng Việt · Bài 82: Ôn tập',steps:[],data:D82};
+function S2(group,name,note,render){L82.steps.push({group,name,note,render:render||R[name]})}
+const vidStep=(src,poster,title)=>()=>`<div class="slide"><div class="h"><span class="tag">${title}</span></div><div class="frame" style="flex:1;position:relative"><video src="${A}${src}" poster="${A}${poster}" controls playsinline style="position:absolute;left:10px;top:10px;width:calc(100% - 20px);height:calc(100% - 20px)"></video></div></div>`;
+S2('Tiết 1','Khởi động',['Cả lớp đứng dậy vận động theo video bài hát (trong PowerPoint).'],vidStep(B2+'khoi-dong.mp4',B2+'khoi-dong.jpg','Khởi động'));
+S2('Tiết 1','Bìa',['Giới thiệu bài 82: Ôn tập – chữ số và từ chỉ số, từ cùng vần, luyện chính tả c/k, g/gh, ng/ngh, đọc đoạn “Mùa xuân đến”.'],()=>`
+<div class="slide" style="align-items:center;justify-content:center;text-align:center;gap:20px">
+<div style="background:#fff;border-radius:40px;padding:30px 90px;box-shadow:0 12px 0 #0b3d7a22"><h1 style="font-size:96px;color:var(--red);margin:0">Bài 82</h1><h2 style="font-size:120px;color:var(--blue);margin:0">Ôn tập</h2></div>
+<div style="display:flex;gap:40px">${[1,2,3,4].map(i=>img(`be-${i}.png`)).join('').replace(/<img /g,'<img style="height:220px" ')}</div></div>`);
+S2('Tiết 1','Chữ số',['Bấm vào từng bông hoa: hiện chữ số và từ chỉ số (Mẫu: 1 – một), nghe đọc. HS đọc to rồi viết vào vở.','Bấm “Số 10” để hiện 10 – mười. Bấm nút ô li để viết mẫu.','*HSKT: Em đọc và viết theo GV các số 1–5.'],()=>`
+<div class="slide"><style>.hs2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;flex:1;min-height:0}.hf{position:relative;align-self:center}.hf img{width:100%;border-radius:20px;display:block}.hf button{position:absolute;width:11%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}.hf button.on{box-shadow:0 0 0 8px #2e7d32aa}
+.sl{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}.sl div{background:#fff;border-radius:16px;font:700 44px/1.3 Andika;color:#0b3d7a;padding:4px 14px;box-shadow:0 4px 0 #0b3d7a1a;visibility:hidden}.sl div.on{visibility:visible;animation:in .4s}.sl b{color:var(--red)}</style>
+<div class="h"><span class="tag">① Viết</span><span style="font-size:26px;color:#33506f">Viết vào vở các chữ số và từ chỉ số (theo mẫu) – Mẫu: 1 – một</span><div class="row" style="margin-left:auto"><button class="btn y" id="so10">🔟 Số 10</button><button class="btn r" id="soAll">Hiện tất cả</button><button class="btn w" data-oliw="1 – một">✏️ Ô li</button></div></div>
+<div class="hs2"><div class="hf"><img src="${A}${B2}hoa-so.jpg" alt="Hoa số">${SOXY.map(([x,y],i)=>`<button data-so="${i}" style="left:${x}%;top:${y}%" aria-label="Số ${i}"></button>`).join('')}</div>
+<div class="sl">${SO.map((w,i)=>`<div id="so${i}" data-say="${i} – ${w}"><b>${i}</b> – ${cv(w)}</div>`).join('')}</div></div></div>`);
+S2('Tiết 1','Từ cùng vần',['Tìm từ cùng vần với mỗi từ chỉ số (Mẫu: một – bột – hột – sốt – tốt).','Trò chơi: bấm một thẻ từ ở trên, rồi bấm vào ô từ chỉ số cùng vần với nó. Đúng thì thẻ bay vào ô.','HS đọc lại từng nhóm từ cùng vần.'],()=>`
+<div class="slide"><style>.cvp{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:70px}.cvp button{background:#fff3b0;border-radius:16px;padding:2px 18px;font:700 42px Andika;color:#0b3d7a;box-shadow:0 4px 0 #b3590044}.cvp button.sel{outline:5px solid var(--red)}.cvp button.bad{animation:shake .4s;background:#ffd3d3}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.cvg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1}.cvg>button{background:#fff;border-radius:20px;box-shadow:0 5px 0 #0b3d7a1a;display:flex;align-items:center;gap:14px;padding:6px 16px;text-align:left}.cvg h3{margin:0;font:800 52px Andika;color:var(--red);min-width:120px}.cvg span{font:700 40px Andika;color:#2e7d32;animation:in .4s}</style>
+<div class="h"><span class="tag">② Từ cùng vần</span><span style="font-size:24px;color:#33506f">Mẫu: một – bột – hột – sốt – tốt</span><span id="cvN" style="margin-left:auto;font:800 34px Andika;color:var(--leaf)">0/27</span><button class="btn y" id="cvAll">💡 Đáp án</button></div>
+<div class="cvp" id="cvp">${CV.flatMap(([n,ws])=>ws.map(w=>[w,n])).sort(()=>Math.random()-.5).map(([w,n])=>`<button data-cw="${w}" data-cn="${n}">${w}</button>`).join('')}</div>
+<div class="cvg">${CV.map(([n])=>`<button data-cvn="${n}"><h3>${n}</h3></button>`).join('')}</div></div>`);
+S2('Tiết 1','Luyện chính tả',['a) Viết 2 tiếng bắt đầu bằng c, k. b) … g, gh. c) … ng, ngh.','Nhắc quy tắc: k, gh, ngh đứng trước i, e, ê; c, g, ng đứng trước các chữ còn lại.','HS nêu tiếng, GV bấm để hiện ví dụ; HS viết bảng con / vở. Bấm “✏️” để viết mẫu trên ô li.'],()=>`
+<div class="slide"><style>.ct{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}.ct>div{background:#fff;border-radius:24px;box-shadow:0 6px 0 #0b3d7a1a;display:grid;grid-template-columns:140px 1fr 1fr 380px;align-items:center;gap:14px;padding:12px 20px}
+.ct .lb{font:800 34px Andika;color:#6b3d00}.ct .col{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ct .col b{font:800 56px Andika;color:var(--red);min-width:70px}.ct .col button{font:700 40px Andika;color:#0b3d7a;background:#e3f2fd;border-radius:14px;padding:0 14px;visibility:hidden}.ct .col button.on{visibility:visible;animation:in .4s}.ct .rule{font:600 26px/1.3 Andika;color:#33506f}</style>
+<div class="h"><span class="tag">③ Luyện chính tả</span><button class="btn y" id="ctAll" style="margin-left:auto">💡 Hiện tất cả</button></div>
+<div class="ct">${CT.map(([a,b,r,wa,wb],i)=>`<div><span class="lb">${'abc'[i]})</span><div class="col"><b>${a}</b>${wa.map(w=>`<button data-say="${w}">${w}</button>`).join('')}</div><div class="col"><b>${b}</b>${wb.map(w=>`<button data-say="${w}">${w}</button>`).join('')}</div><div class="rule">${r}<br><button class="btn y" data-ct="${i}" style="font-size:22px;margin-top:6px">👀 Ví dụ</button> <button class="btn w" data-oliw="${wa[0]}, ${wb[0]}" style="font-size:22px">✏️</button></div></div>`).join('')}</div></div>`);
+S2('Tiết 2','Nghe đọc',['Cho HS xem video đoạn văn “Mùa xuân đến”, vừa nghe vừa nhìn chữ.'],vidStep(B2+'mua-xuan-den.mp4',B2+'mua-xuan-den.jpg','④ Đọc – Mùa xuân đến'));
+S2('Tiết 2','Đọc đoạn',['Bấm “Đọc mẫu cả đoạn” để nghe giọng đọc (lấy từ video), câu đang đọc sáng lên đúng theo giọng đọc. Bấm lần nữa để dừng.','Luyện đọc từ khó: rực rỡ, nồng nàn, chích choè, trầm ngâm; đọc nối tiếp câu, đọc cả đoạn.','Trả lời câu hỏi: bấm vào câu hỏi để hiện đáp án.']);
+S2('Tiết 2','Tiếng cùng vần',['Tìm trong đoạn văn những tiếng cùng vần với nhau (Mẫu: ngày – nảy).','HS nêu, GV bấm từng vần để hiện kết quả; các tiếng tương ứng sáng lên trong đoạn văn.','Kết quả: âm: đâm – trầm – ngâm; anh: xanh – anh – nhanh; ay: ngày – nảy – gáy; ang: vàng – càng; ôi: chồi – rồi.'],()=>`
+<div class="slide"><style>.cd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;flex:1;min-height:0}.cd .ps{font:700 36px/1.6 Andika,sans-serif}.cd .ps b{font-weight:700;border-radius:8px;padding:0 3px;transition:background .3s}
+.cd .rs{display:flex;flex-direction:column;gap:10px;justify-content:center}.cd .rs button{display:flex;align-items:center;gap:16px;background:#fff;border-radius:18px;box-shadow:0 5px 0 #0b3d7a1a;padding:6px 16px;text-align:left}.cd .rs h3{margin:0;font:800 46px Andika;min-width:110px;border-radius:12px;text-align:center;color:#fff}.cd .rs span{font:700 40px Andika;color:#0b3d7a;visibility:hidden}.cd .rs button.on span{visibility:visible;animation:in .4s}</style>
+<div class="h"><span class="tag">⑤ Tiếng cùng vần</span><span style="font-size:24px;color:#33506f">Mẫu: ngày – nảy</span></div>
+<div class="cd"><div class="card ps"><div style="text-align:center;color:var(--red)">Mùa xuân đến</div>&emsp;${PASSAGE.map(l=>l.split(' ').map(w=>`<b data-cw="${esc(w.replace(/[.,]/g,'').toLowerCase())}">${esc(w)}</b>`).join(' ')).join(' ')}</div>
+<div class="rs">${CVD.slice(0,5).map(([v,ws],i)=>`<button data-cvd="${i}"><h3 style="background:${['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa'][i]}">${v}</h3><span>${ws.join(' – ')}</span></button>`).join('')}</div></div></div>`);
+S2('Vận dụng','Vần anh, ang',['Tìm trong và ngoài đoạn văn những tiếng có vần anh, ang. Bấm “Gợi ý” để hiện ví dụ.','HS nêu thêm tiếng: GV gõ vào ô rồi bấm “Thêm” để ghi tiếng lên bảng (tự xếp vào cột anh hoặc ang).','Dặn dò cuối tiết.'],()=>`
+<div class="slide"><style>.aa{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1}.aa>div{background:#fff;border-radius:24px;box-shadow:0 6px 0 #0b3d7a1a;padding:14px 20px;display:flex;flex-direction:column;gap:10px}.aa h3{margin:0;font:800 64px Andika;text-align:center}.aa .ws{display:flex;flex-wrap:wrap;gap:10px}.aa .ws>span{font:700 44px Andika;background:#f1f8e9;border-radius:14px;padding:0 14px;animation:in .4s}</style>
+<div class="h"><span class="tag">⑥ Vận dụng</span><span style="font-size:24px;color:#33506f">Tìm trong và ngoài đoạn văn những tiếng có vần anh, ang</span><div class="row" style="margin-left:auto"><input id="aaIn" placeholder="Gõ tiếng HS nêu…" style="font:700 30px Andika;padding:4px 12px;border-radius:12px;border:3px solid #90caf9;width:300px"><button class="btn g" id="aaAdd">➕ Thêm</button><button class="btn y" id="aaHint">💡 Gợi ý</button></div></div>
+<div class="aa"><div><h3 style="color:#1e88e5">anh</h3><div class="ws" id="aa-anh"></div></div><div><h3 style="color:#fb8c00">ang</h3><div class="ws" id="aa-ang"></div></div></div>
+<div class="card" style="font:700 28px Andika;color:#6b3d00;background:#fff3b0">📌 Dặn dò: ${esc(DAN)}</div></div>`);
+const LESSONS={[L76.id]:L76,[L77.id]:L77,[L78.id]:L78,[L79.id]:L79,[L80.id]:L80,[L81.id]:L81,[L82.id]:L82};
 
 /* ============ DANH MỤC BÀI HỌC – theo Kế hoạch dạy học khối 1 năm học 2026–2027 (Tổ 1) ============ */
 const HV={2:['A a','B b, dấu huyền','C c, dấu sắc','E e Ê ê'],3:['O o, dấu hỏi','Ô ô, dấu nặng','D d Đ đ','Ơ ơ, dấu ngã'],4:['I i K k','H h L l','U u Ư ư','Ch ch Kh kh'],5:['M m N n','G g Gi gi','Gh gh Nh nh','Ng ng Ngh ngh'],6:['R r S s','T t Tr tr','Th th ia','ua ưa'],7:['Ph ph Qu qu','V v X x','Y y','Luyện tập chính tả'],8:['an ăn ân','on ôn ơn','en ên in un','am ăm âm'],9:['om ôm ơm','em êm im um','ai ay ây','oi ôi ơi'],10:['ui ưi','ao eo','au âu êu','iu ưu'],11:['ac ăc âc','oc ôc uc ưc','at ăt ât','ot ôt ơt'],12:['et êt it','ut ưt','ap ăp âp','op ôp ơp'],13:['ep êp ip up','anh ênh inh','ach êch ich','ang ăng âng'],14:['ong ông ung ưng','iêc iên iêp','iêng iêm yên','iêt iêu yêu'],15:['uôi uôm','uôc uôt','uôn uông','ươi ươu'],16:['ươc ươt','ươm ươp','ươn ương','oa oe'],17:['oan oăn oat oăt','oai uê uy','uân uât','uyên uyêt']};
@@ -936,7 +994,7 @@ const HDTN=`1|Chào năm học mới|Bài 1: Làm quen với bạn mới
 31|Quê hương tươi đẹp|Bài 20: Em bảo vệ cảnh quan thiên nhiên
 33|Em bảo vệ môi trường|Bài 21: Giữ gìn môi trường sạch, đẹp`;
 // Bài đã có bài giảng tương tác
-const READY={'tv|Bài 76: oan oăn oat oăt':{id:'tv-bai-76'},'tv|Bài 77: oai uê uy':{id:'tv-bai-77'},'tv|Bài 78: uân uât':{id:'tv-bai-78'},'tv|Bài 79: uyên uyêt':{id:'tv-bai-79'},'tv|Bài 80: Ôn tập và kể chuyện':{id:'tv-bai-80'},'tv|Bài 81: Ôn tập':{id:'tv-bai-81'},'tv|Bài 61: ong ông ung ưng':{href:'https://dungle1307.github.io/bai-hoc-tieng-viet-1/bai-61/'}};
+const READY={'tv|Bài 76: oan oăn oat oăt':{id:'tv-bai-76'},'tv|Bài 77: oai uê uy':{id:'tv-bai-77'},'tv|Bài 78: uân uât':{id:'tv-bai-78'},'tv|Bài 79: uyên uyêt':{id:'tv-bai-79'},'tv|Bài 80: Ôn tập và kể chuyện':{id:'tv-bai-80'},'tv|Bài 81: Ôn tập':{id:'tv-bai-81'},'tv|Bài 82: Ôn tập':{id:'tv-bai-82'},'tv|Bài 61: ong ông ung ưng':{href:'https://dungle1307.github.io/bai-hoc-tieng-viet-1/bai-61/'}};
 function parseCat(txt){const out=[];txt.trim().split('\n').forEach(l=>{const [w,cd,ls]=l.split('|');ls.split(';').forEach(t=>out.push({w:+w,cd,t}))});return out}
 const CAT={tv:[],toan:parseCat(TOAN),dd:DD.map((t,i)=>({w:i+1,cd:i<17?'Học kì I':'Học kì II',t})),tnxh:parseCat(TNXH),hdtn:parseCat(HDTN)};
 (()=>{const T=CAT.tv,hv='Học vần';
@@ -1235,6 +1293,19 @@ neatUI();$('#penNeat').onclick=()=>{neatLv=(neatLv+1)%3;store.set('b76_neatlv',n
 
 /* ---- phần riêng từng trang ---- */
 function afterRender(name){
+ if(APP.lesson.id==='tv-bai-82'){
+  if(name==='Chữ số'){const sh=i=>{const d=$('#so'+i);if(!d.classList.contains('on')){d.classList.add('on');sfx.pop()}say(i+' – '+SO[i],.8)};
+   $$('[data-so]').forEach(b=>b.onclick=()=>{b.classList.add('on');sh(+b.dataset.so)});$('#so10').onclick=()=>sh(10);$('#soAll').onclick=()=>{SO.forEach((w,i)=>$('#so'+i).classList.add('on'));$$('[data-so]').forEach(b=>b.classList.add('on'))}}
+  if(name==='Từ cùng vần'){let sel=null,n=0;const put=b=>{const t=$(`[data-cvn="${b.dataset.cn}"]`);t.insertAdjacentHTML('beforeend',`<span>${b.dataset.cw}</span>`);b.remove();n++;$('#cvN').textContent=n+'/27'};
+   $$('[data-cw]').forEach(b=>b.onclick=()=>{$$('[data-cw]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;say(b.dataset.cw,.8)});
+   $$('[data-cvn]').forEach(t=>t.onclick=()=>{if(!sel){say(t.dataset.cvn,.8);return}if(sel.dataset.cn===t.dataset.cvn){say(t.dataset.cvn+', '+sel.dataset.cw,.8);put(sel);sel=null;sfx.ok();if(n===27)good('Tìm đủ từ cùng vần rồi!')}else{const s=sel;s.classList.remove('bad');void s.offsetWidth;s.classList.add('bad');sfx.no()}});
+   $('#cvAll').onclick=()=>$$('#cvp [data-cw]').forEach(put)}
+  if(name==='Luyện chính tả'){$$('[data-ct]').forEach(b=>b.onclick=()=>{b.closest('.ct>div').querySelectorAll('.col button').forEach(x=>x.classList.add('on'));sfx.pop()});$('#ctAll').onclick=()=>$$('.ct .col button').forEach(x=>x.classList.add('on'))}
+  if(name==='Tiếng cùng vần'){const C=['#ffcdd2','#bbdefb','#c8e6c9','#ffe0b2','#e1bee7'];$$('[data-cvd]').forEach(b=>b.onclick=()=>{const i=+b.dataset.cvd;b.classList.add('on');sfx.pop();CVD[i][1].forEach(w=>$$(`.cd .ps [data-cw="${w}"]`).forEach(e=>e.style.background=C[i]));say(CVD[i][1].join(', '),.8)})}
+  if(name==='Vần anh, ang'){const add=w=>{w=w.trim().toLowerCase();if(!w)return;const v=/[aàáảãạ]nh/.test(w)?'anh':/[aàáảãạ]ng/.test(w)?'ang':null;if(!v){sfx.no();toast('Tiếng này không có vần anh, ang');return}const box=$('#aa-'+v);if([...box.children].some(x=>x.dataset.w===w))return;box.insertAdjacentHTML('beforeend',`<span data-w="${esc(w)}">${cv(w)}</span>`);sfx.ok();say(w,.8)};
+   $('#aaAdd').onclick=()=>{add($('#aaIn').value);$('#aaIn').value='';$('#aaIn').focus()};$('#aaIn').onkeydown=e=>{if(e.key==='Enter')$('#aaAdd').click()};
+   $('#aaHint').onclick=()=>['xanh','anh','nhanh','cánh','cành','mạnh','vàng','càng','thang','sáng','bàng','hàng'].forEach(add)}
+ }
  if(APP.lesson.id==='tv-bai-81'){
   if(name==='Ô chữ con vật'){const C=['#ffab91','#a5d6a7','#90caf9','#ce93d8','#ffe082','#80deea','#f48fb1','#bcaaa4','#c5e1a5','#b39ddb','#ffcc80'];const seen=new Set();
    $$('[data-oc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.oc,[w,,cells]=OCW[i],L=[...w.replace(/ /g,'')];cells.forEach(([r,c],k)=>{const e=$(`#oc${r}_${c}`);e.textContent=L[k];e.style.background=C[i];e.animate([{transform:'scale(1.3)'},{transform:'none'}],{duration:400,delay:k*120,fill:'backwards'})});
@@ -1337,7 +1408,7 @@ function afterRender(name){
   $$('[data-vid]').forEach(b=>b.onclick=()=>{$$('[data-vid]').forEach(x=>x.classList.remove('on'));b.classList.add('on');v.src=A+VPRE+'viet-'+b.dataset.vid+'.mp4';v.poster=A+VPRE+'viet-'+b.dataset.vid+'.jpg';v.playbackRate=1;v.play().catch(()=>{})});
   $('#vPlay').onclick=()=>{v.currentTime=0;v.play().catch(()=>{})};v.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();$('#vSlow').onclick=()=>{v.playbackRate=v.playbackRate<1?1:.6;toast(v.playbackRate<1?'Chậm':'Bình thường')}}
  if(name==='Đọc đoạn'){
-  $('#psRead').onclick=async()=>{const ls=$$('#psBox .s');if(PASS_AUDIO){if(HXMUS){HXMUS.pause();HXMUS=null;ls.forEach(x=>x.classList.remove('cur'));return}const au=new Audio(A+PASS_AUDIO);HXMUS=au;const T=POEM&&POEM.times;au.ontimeupdate=()=>{let k=0;if(T){T.forEach((t,j)=>{if(au.currentTime>=t)k=j})}else{const L=ls.map(x=>x.dataset.line.length),S=L.reduce((a,b)=>a+b,0);let c=0;const f=au.currentTime/(au.duration||1)*S;L.forEach((l,j)=>{if(f>=c)k=j;c+=l})}ls.forEach((x,j)=>x.classList.toggle('cur',j===k))};au.onended=()=>{ls.forEach(x=>x.classList.remove('cur'));HXMUS=null};au.play().catch(()=>{});return}for(const p of ls){ls.forEach(x=>x.classList.remove('cur'));p.classList.add('cur');await say(p.dataset.line,.75);if(!document.body.contains(p)||!p.classList.contains('cur'))break}ls.forEach(x=>x.classList.remove('cur'))};
+  $('#psRead').onclick=async()=>{const ls=$$('#psBox .s');if(PASS_AUDIO){if(HXMUS){HXMUS.pause();HXMUS=null;ls.forEach(x=>x.classList.remove('cur'));return}const au=new Audio(A+PASS_AUDIO);HXMUS=au;const T=PASS_TIMES||(POEM&&POEM.times);au.ontimeupdate=()=>{let k=0;if(T){T.forEach((t,j)=>{if(au.currentTime>=t)k=j})}else{const L=ls.map(x=>x.dataset.line.length),S=L.reduce((a,b)=>a+b,0);let c=0;const f=au.currentTime/(au.duration||1)*S;L.forEach((l,j)=>{if(f>=c)k=j;c+=l})}ls.forEach((x,j)=>x.classList.toggle('cur',j===k))};au.onended=()=>{ls.forEach(x=>x.classList.remove('cur'));HXMUS=null};au.play().catch(()=>{});return}for(const p of ls){ls.forEach(x=>x.classList.remove('cur'));p.classList.add('cur');await say(p.dataset.line,.75);if(!document.body.contains(p)||!p.classList.contains('cur'))break}ls.forEach(x=>x.classList.remove('cur'))};
   $('#psFind').onclick=()=>{$$('#psBox .v').forEach(s=>{if(s.textContent)s.classList.add('hl')});good('Đúng rồi!')};
   $('#psKhe').onclick=()=>{const m=document.createElement('div');m.className='modal on';m.dataset.temp='1';const n=PHOTOS.length;m.innerHTML=`<div class="mbox" style="width:1400px"><button class="x" data-close>✕</button><h3>${esc(PHOTO_BTN.replace(/^\S+\s/,''))}</h3><div style="display:grid;grid-template-columns:repeat(${n},minmax(0,1fr));gap:14px;height:${n>2?460:540}px">${PHOTOS.map(([f,l])=>`<div class="frame">${img(f,l)}</div>`).join('')}</div><div style="display:grid;grid-template-columns:repeat(${n},minmax(0,1fr));font-size:${n>2?38:48}px;margin-top:8px;text-align:center" class="rd">${PHOTOS.map(([f,l])=>`<span class="say" data-say="${l}">${cv(l)}</span>`).join('')}</div></div>`;$('#stage').appendChild(m)}}
  if(name==='Nói'&&NOI.vid){$('#noiVid').onclick=()=>{$('#noiBox').innerHTML=`<video src="${A}${NOI.vid}" autoplay loop muted playsinline></video>`};$('#noiPic').onclick=()=>{$('#noiBox').innerHTML=img(NOI.img,NOI.t)}}
