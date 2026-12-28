@@ -9,7 +9,8 @@
 <style>
 @font-face{font-family:TapViet;font-display:block;src:url(assets/fonts/tapviet.woff2) format('woff2')}
 @font-face{font-family:TapVietDut;font-display:block;src:url(assets/fonts/tapviet-netdut.woff2) format('woff2')}
-@font-face{font-family:AvoIn;font-display:block;src:url(assets/fonts/utm-avo.woff2) format('woff2'),url(assets/fonts/avo-in.woff2) format('woff2')}
+@font-face{font-family:AvoIn;font-weight:100 500;font-display:block;src:url(assets/fonts/utm-avo.woff2) format('woff2'),url(assets/fonts/avo-in.woff2) format('woff2')}
+@font-face{font-family:AvoIn;font-weight:600 900;font-display:block;src:url(assets/fonts/utm-avo-bold.woff2) format('woff2')}
 @font-face{font-family:HPViet;font-display:block;src:url(assets/fonts/hp001.woff2) format('woff2')}
 @font-face{font-family:Andika;font-weight:400;font-display:block;src:url(assets/fonts/andika-vietnamese-400-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0306,U+0308-0309,U+031B,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
 @font-face{font-family:Andika;font-weight:400;font-display:block;src:url(assets/fonts/andika-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0304,U+0308-030A,U+0323,U+0327,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+FEFF,U+FFFD}
@@ -123,6 +124,9 @@ html,body{touch-action:manipulation}
 #penbar .sep{width:2px;background:var(--line);margin:0 4px}
 .modal{position:absolute;inset:0;z-index:40;background:#082a52cc;display:none;place-items:center}
 .modal.on{display:grid}
+/* nội dung bài học: chữ in UTM Avo; chữ viết mẫu: HP001 */
+#main,#main *{font-family:AvoIn,Andika,sans-serif!important}
+#main .vf,#main .vf *{font-family:HPViet,TapViet,cursive!important;font-weight:400!important}
 #bar #bHsf.hsOn{background:#ffeb3b;color:#3a2a00;box-shadow:0 0 0 3px #ff9800 inset}
 #bar button{padding:7px 8px;font-size:19px;flex-shrink:0}#bar #bFull{font-size:24px;padding:5px 12px}
 #psBig{} #main .row:has(#psBig)>.btn{font-size:22px;padding:8px 16px}
@@ -571,7 +575,7 @@ S7('Củng cố','Điền vần',['Chọn vần đúng điền vào chỗ trốn
 function nhRender(list){return ()=>`
 <div class="slide"><style>.nh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;flex:1;min-height:0}.nh>div{background:#fff;border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;box-shadow:0 6px 0 #0b3d7a1a;min-height:0}.nh .p{flex:1;min-height:0;width:100%}.nh .p img{width:100%;height:100%;object-fit:contain}.nh .wd{font:700 70px/1.15 Andika,sans-serif;visibility:hidden}.nh .wd.on{visibility:visible;animation:in .4s}</style>
 <div class="h"><span class="tag">Nhìn hình viết từ</span><button class="btn g" data-timer="180" style="margin-left:auto">⏱ 3 phút</button></div>
-<div class="nh">${list.map(([w,f],i)=>`<div><button class="p" data-nh="${i}">${img(f,w)}</button><span class="wd say" id="nh${i}" data-say="${w}">${cv(w)}</span><button class="btn w" data-oliw="${w}">✏️ Viết trên ô li</button></div>`).join('')}</div></div>`}
+<div class="nh">${list.map(([w,f],i)=>`<div><button class="p" data-nh="${i}">${img(f,w)}</button><span class="wd say vf" id="nh${i}" data-say="${w}">${cv(w)}</span><button class="btn w" data-oliw="${w}">✏️ Viết trên ô li</button></div>`).join('')}</div></div>`}
 S7('Củng cố','Nhìn hình viết từ',['Bấm tranh để hiện từ và nghe đọc; HS viết từ vào bảng con.','Bấm “Viết trên ô li” để GV viết mẫu trên bảng ô li.'],nhRender([['tàu thuỷ',B7+'vd-tau-thuy.jpg'],['khoai sọ',B7+'vd-khoai-so.jpg'],['vạn tuế',B7+'vd-van-tue.png']]));
 S7('Vận dụng','Vận dụng',['Bước 1 – Tìm: HS chọn các thẻ từ có vần oai, uê, uy (thẻ đúng sáng xanh, có vỗ tay).','Bước 2 – Nói: nhìn tranh, nói trọn câu; bấm vào thẻ để kiểm tra.','Bước 3 – Đánh giá: HS tự đánh giá bằng mặt cười; GV nhận xét, tuyên dương tổ; dặn dò.','*HSKT: Em chọn 1–2 thẻ từ có vần mới với sự gợi ý của GV; nói theo câu mẫu.']);
 
@@ -1176,7 +1180,7 @@ ST.qa=({tag='③ Trả lời câu hỏi',P,qs})=>{let T;return {render:()=>{T=T2
   $$('[data-q]').forEach(b=>b.onclick=()=>{const q=qs[+b.dataset.q];$$('[data-q]').forEach(x=>x.classList.remove('cur'));b.classList.add('cur','on');ls.forEach((x,j)=>x.classList.toggle('hl',(q.hl||[]).includes(j)));sfx.pop();say(q.a,.85)})}}};
 ST.write=({tag='④ Viết',title,q,ans,gap,vid,poster,ch})=>{if(typeof gap==='string'){const i=ans.indexOf(gap);gap=[i,i+gap.length]}return {render:()=>`<div class="slide">${T2.hdr(tag,esc(title),`<button class="btn y" id="t2ans">💡 Hiện câu trả lời</button><button class="btn w" data-oliw="${esc(ans)}">✏️ Ô li</button><button class="btn g" data-timer="300">⏱ 5 phút</button>`)}
 <div class="t2grid" style="grid-template-columns:${vid?'minmax(0,1fr) minmax(0,1.35fr)':'1fr'}">${vid?`<div class="t2card" style="display:flex;flex-direction:column;gap:8px"><div style="font:800 34px Andika;color:var(--red);text-align:center">Tô chữ hoa ${esc(ch)}</div><div class="frame" style="flex:1;position:relative"><video src="${A}${vid}" ${poster?`poster="${A}${poster}"`:''} controls playsinline style="position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)"></video></div><button class="btn w" data-oliw="${esc(ch)}">✏️ Viết chữ ${esc(ch)} trên ô li</button></div>`:''}
-<div class="t2card" style="display:flex;flex-direction:column;justify-content:center;gap:30px;padding:30px"><div class="t2q">❓ ${esc(q)}</div><div style="font:700 56px/1.5 Andika;color:#0b3d7a" id="t2w">${esc(ans.slice(0,gap[0]))}<span class="t2fill" id="t2g">( … )</span>${esc(ans.slice(gap[1]))}</div>
+<div class="t2card" style="display:flex;flex-direction:column;justify-content:center;gap:30px;padding:30px"><div class="t2q">❓ ${esc(q)}</div><div class="vf" style="font:400 76px/1.5 Andika;color:#0b3d7a" id="t2w">${esc(ans.slice(0,gap[0]))}<span class="t2fill" id="t2g">( … )</span>${esc(ans.slice(gap[1]))}</div>
 <div style="font:600 28px/1.4 Andika;color:#33506f">📝 Nhắc: viết hoa chữ đầu câu, cuối câu có dấu chấm, chữ cách chữ một khoảng bằng con chữ o.</div></div></div></div>`,
  after(){$('#t2ans').onclick=()=>{$('#t2g').textContent=ans.slice(gap[0],gap[1]);$('#t2g').style.borderBottomColor='transparent';sfx.ok();say(ans,.8)}}}};
 ST.choose=({tag='⑤',title='Chọn từ ngữ để hoàn thiện câu và viết câu vào vở',items})=>({render:()=>`<div class="slide">${T2.hdr(tag,esc(title),'')}
@@ -1193,7 +1197,7 @@ ST.story=({tag='⑥',title,items,moral})=>({render:()=>`<div class="slide">${T2.
   $$('[data-k]').forEach(b=>b.onclick=()=>show(+b.dataset.k));$('#t2ks').onclick=()=>$('#t2ka').classList.add('on');$('#t2kr').onclick=()=>{$('#t2ka').classList.add('on');say(items[cur].a,.8)};
   if(moral)$('#t2km').onclick=()=>{$('#t2kq').textContent='Ý nghĩa câu chuyện';$('#t2ka').textContent=moral;$('#t2ka').classList.add('on');good('Câu chuyện thật hay!');say(moral,.85)};show(0)}});
 ST.dict=({tag='⑦ Nghe – viết',phr,qs=[],img:im})=>({render:()=>`<div class="slide">${T2.hdr(tag,'',`<button class="btn w" id="t2hd">🙈 Ẩn đoạn</button><button class="btn r" id="t2dr">🔊 Đọc cho viết</button><button class="btn y" id="t2da">🔁 Đọc lại cả đoạn</button><button class="btn w" data-oliw="${esc(phr.join(' '))}">✏️ Ô li</button><button class="btn g" data-timer="600">⏱ 10 phút</button>`)}
-<div class="t2grid" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)"><div class="t2card" style="display:flex;flex-direction:column;justify-content:center;gap:20px"><div class="t2ps" id="t2dt" style="font-size:54px;overflow:visible"><p>${phr.map((p,i)=>`<span class="s" data-d="${i}">${esc(p)}</span>`).join(' ')}</p></div><div style="font:600 26px/1.4 Andika;color:#33506f">📝 Viết lùi vào đầu dòng, viết hoa chữ đầu câu, cuối câu có dấu chấm.</div></div>
+<div class="t2grid" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)"><div class="t2card" style="display:flex;flex-direction:column;justify-content:center;gap:20px"><div class="t2ps vf" id="t2dt" style="font-size:70px;line-height:1.6;overflow:visible"><p>${phr.map((p,i)=>`<span class="s" data-d="${i}">${esc(p)}</span>`).join(' ')}</p></div><div style="font:600 26px/1.4 Andika;color:#33506f">📝 Viết lùi vào đầu dòng, viết hoa chữ đầu câu, cuối câu có dấu chấm.</div></div>
 <div class="t2qs">${im?`<div class="frame" style="height:200px">${img(im)}</div>`:''}${qs.map(([q,a],i)=>`<button data-q="${i}"><div class="t2q" style="font-size:30px">❓ ${esc(q)}</div><div class="t2a" style="font-size:28px">✔ ${esc(a)}</div></button>`).join('')}</div></div></div>`,
  after(){const ls=$$('[data-d]');$('#t2hd').onclick=()=>{const t=$('#t2dt');t.classList.toggle('hide');ls.forEach(x=>x.style.color=t.classList.contains('hide')?'transparent':'');ls.forEach(x=>x.style.background=t.classList.contains('hide')?'#e3e8ee':'');$('#t2hd').textContent=t.classList.contains('hide')?'👀 Hiện đoạn':'🙈 Ẩn đoạn'};
   $('#t2dr').onclick=()=>T2.seq(ls,phr,.6,3,2500);$('#t2da').onclick=()=>{SEQ++;say(phr.join(' '),.7)};$$('[data-q]').forEach(b=>b.onclick=()=>{b.classList.add('on');sfx.pop();say(qs[+b.dataset.q][1],.85)})}});
