@@ -1674,12 +1674,12 @@ function drawOli(keepInk){const sc=$('#oliScroll'),c=$('#oliC'),ink=$('#oliInk')
  if(!oliVis){} else if(oliFont!=='in'&&bk&&bp){/* chữ viết mẫu trong sách, vẽ bằng nét véc-tơ cho mượt; cỡ vừa: thân chữ 2 ô li, cỡ nhỏ: 1 ô li */
   const k=li/bk.li*(oliCo==='nho'?.5:1),ks=k/bk.sc,x0=left+li;
   const put=(x,y,alpha)=>{g.save();g.globalAlpha=alpha;g.translate(x,y-bk.base*k);g.scale(ks,ks);g.fillStyle='#111';g.fill(bp,'evenodd');g.restore()};
-  put(x0,top+sq,1);if(oliMo)put(x0,top+sq*2,.2)} else if(oliWord){/* chữ tiểu học (hoặc chữ in Avo): cỡ vừa thân chữ 2 ô li, cỡ nhỏ 1 ô li; chân chữ trên dòng kẻ đậm; câu dài tự xuống dòng */
+  put(x0,top+sq,1);if(oliMo)put(x0,top+sq*(oliCo==='nho'?2:3),.2)} else if(oliWord){/* chữ tiểu học (hoặc chữ in Avo): cỡ vừa thân chữ 2 ô li, cỡ nhỏ 1 ô li; chân chữ trên dòng kẻ đậm; câu dài tự xuống dòng */
   const fam=oliFont==='in'?'AvoIn':VFAM;g.font=`400 100px ${fam}`;const xh=g.measureText('x').actualBoundingBoxAscent||50,fs=100*(oliCo==='nho'?1:2)*li/xh;g.font=`400 ${fs}px ${fam}`;g.textBaseline='alphabetic';
   const x0=left+li,maxW=right-x0-li,lines=voWrap(g,oliWord,maxW);
-  g.fillStyle=oliFont==='in'?'#1565c0':'#111';lines.forEach((t,r)=>g.fillText(t,x0,top+sq*(r+1)));
-  if(oliMo){if(oliFont==='in'){g.setLineDash([3,7]);g.lineWidth=2.4;g.strokeStyle='#8f8f8f';lines.forEach((t,r)=>g.strokeText(t,x0,top+sq*(lines.length+r+1)));g.setLineDash([])}
-   else{g.fillStyle='#c4c4c4';lines.forEach((t,r)=>g.fillText(t,x0,top+sq*(lines.length+r+1)))}}}
+  const gapR=oliCo==='nho'?1:2;g.fillStyle=oliFont==='in'?'#1565c0':'#111';lines.forEach((t,r)=>g.fillText(t,x0,top+sq*(r*gapR+1)));
+  if(oliMo){if(oliFont==='in'){g.setLineDash([3,7]);g.lineWidth=2.4;g.strokeStyle='#8f8f8f';lines.forEach((t,r)=>g.strokeText(t,x0,top+sq*((lines.length+r)*gapR+1)));g.setLineDash([])}
+   else{g.fillStyle='#c4c4c4';lines.forEach((t,r)=>g.fillText(t,x0,top+sq*((lines.length+r)*gapR+1)))}}}
  $('#oliZ').value=oliZ;$('#oliZv').textContent=Math.round(oliZ*100)+'%';$('#oliWrap').style.width=(oliZ*OLI_WR*100)+'%';$('#oliMode').textContent=`Vở ${oliN} ô li`;$('#oliCoV').classList.toggle('on',oliCo!=='nho');$('#oliCoN').classList.toggle('on',oliCo==='nho');$('#oliMo').textContent='Chữ mờ: '+(oliMo?'bật':'tắt');$('#oliVb').textContent=oliV==='li'?'Kẻ dọc: từng ô li':'Kẻ dọc: ô vuông';$('#oliTxt').value=oliWord;
  $$('#oliChips button').forEach(b=>b.classList.toggle('on',b.dataset.w===oliWord));$('#oliFont').textContent=oliFont==='in'?'Kiểu chữ: In (Avo)':'Kiểu chữ: Viết';oliStep=sq}
 let oliStep=200;
@@ -2014,7 +2014,7 @@ function drawVo(kind){const box=$('#voBox'),c=$('#voC');if(!box||!c)return;const
    ls.forEach(o=>rows.push({items:[{t:o.t,x:o.x,fs:fsN}]}))})}
  else{voData2(L).forEach(it=>{const big=it.length<=12,fs=big?fsV:fsN;g0.font=`400 ${fs}px ${VFAM}`;const wd=g0.measureText(it).width;
   for(let r=0;r<2;r++){const items=[];let x=left+li;let k=0;while(x+wd<=right-li*.5){items.push({t:it,x,fs,model:k===0});k++;const nx=x+wd+sq*(big?.7:.5);x=left+Math.ceil((nx-left)/(sq/2))*(sq/2);if(!big)break}
-   rows.push({items})}})}
+   rows.push({items});if(big)rows.push({items:[]})}})}
  const top=Math.round(sq*.35),H=top+sq*(rows.length+1)+Math.round(sq*.4);
  c.width=W;c.height=H;c.style.width=W+'px';c.style.height=H+'px';const g=c.getContext('2d');
  g.fillStyle='#fff';g.fillRect(0,0,W,H);
