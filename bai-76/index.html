@@ -930,7 +930,44 @@ S3('Vận dụng','Liên hệ',['Mời HS kể lại câu chuyện “Voi, hổ 
 <p style="font:700 46px/1.35 Andika;color:#0b3d7a;margin:0 0 18px">🐒 Kể lại câu chuyện “Voi, hổ và khỉ”.</p>
 <p style="font:700 46px/1.35 Andika;color:#0b3d7a;margin:0">💡 Em học được điều gì từ bạn khỉ?</p></div></div>
 <div class="card" style="font:700 30px Andika;color:#6b3d00;background:#fff3b0">📌 Dặn dò: ${esc(DAN)}</div></div>`);
-const LESSONS={[L76.id]:L76,[L77.id]:L77,[L78.id]:L78,[L79.id]:L79,[L80.id]:L80,[L81.id]:L81,[L82.id]:L82,[L83.id]:L83};
+
+/* ============ ĐÁNH GIÁ CUỐI HỌC KÌ I – Tiếng Việt 1 (theo PowerPoint của GV) ============ */
+const B4='b84/';
+const HGI=['Ai bảo là giấy','Nắng không bạc màu?','Ai bảo là giấy','Mưa không ướt nhoà?','Mỏng như là giấy','Mưa nắng nào phai,','Tên nghe rất mỏng','Nhưng mà dẻo dai.'];
+const DKI=['Một con kiến phát hiện mẩu bánh rơi.','Nó bò quanh mẩu bánh.','Kiến nhận ra một mình nó không thể mang nổi mẩu bánh.','Nó quay đầu, chạy nhanh về tổ.','Gặp những con kiến trong đàn, nó chạm râu để báo tin.','Lát sau, cả đàn kiến xúm xít, khiêng được mẩu bánh về tổ.'];
+const DKQ=[['a. Khi phát hiện mẩu bánh rơi, kiến (…)','bò quanh mẩu bánh, sau đó chạy nhanh về tổ.',[1,3]],['b. Kiến báo tin cho nhau bằng cách (…)','chạm râu vào những con kiến khác.',[4]]];
+const CK=[['a. c hay k?',['c','k'],[['con ','á','c'],['chữ ','í','k']]],['b. ng hay ngh?',['ng','ngh'],[['con ','é','ngh'],['','õ nhỏ','ng']]],['c. g hay gh?',['g','gh'],[['ghế ','ỗ','g'],['con ','ẹ','gh']]]];
+const VC=['Đào lốm đốm','những nụ phớt hồng.','Mùa xuân','đã đến.'];
+const D84={...D83,NUM:'CK1',PAGE:'',PASS_TITLE:'',PASS_BR:[],VAN:[],VIDS:[],VOW:[],DAN:'Ôn lại các bài đã học trong học kì I.',HSKT:'*HSKT: Đánh giá theo mức độ phù hợp: đọc 1 khổ thơ, đọc 2–3 câu trong đoạn, chép 1 câu với sự hỗ trợ của GV.',OLI_CHIPS:['Đào lốm đốm những nụ phớt hồng.','Mùa xuân đã đến.'],BOOK:{}};
+const L84={id:'tv-danh-gia-ck1',title:'Tiếng Việt · Đánh giá cuối học kì I',steps:[],data:D84};
+function S4(group,name,note,render){L84.steps.push({group,name,note,render})}
+S4('Mở đầu','Bìa',['Giới thiệu tiết Đánh giá cuối học kì I: A. Đọc (đọc thơ, đọc đoạn và hoàn thiện câu); B. Viết (nghe – viết, chọn chữ điền vào chỗ trống).','Nhắc HS ngồi ngay ngắn, đọc to rõ, viết cẩn thận.'],()=>`
+<div class="slide" style="padding:0"><div style="position:absolute;inset:0;background:url(${A}${B4}bia.jpg) center/cover;display:flex;align-items:center;justify-content:center"><div style="background:#ffffffe6;border-radius:40px;padding:30px 70px;text-align:center;box-shadow:0 12px 0 #0003">
+<div style="font:700 48px Andika;color:#e65100">Tiếng Việt 1</div><h1 style="font:800 96px/1.1 Andika;color:var(--red);margin:6px 0">Đánh giá cuối học kì I</h1><div style="font:700 40px Andika;color:#0b3d7a">A. Đọc · B. Viết</div></div></div></div>`);
+S4('A. Đọc','Đọc thơ',['1. Đọc bài thơ “Hoa giấy” (trích). Gọi từng HS đọc to, rõ; GV đánh giá: đọc đúng, đủ tiếng, ngắt nghỉ ở cuối dòng thơ.','Bấm “Đọc mẫu” nếu cần đọc mẫu; bấm từng dòng để nghe lại. Bấm “Ẩn bài” để kiểm tra đọc thuộc (nếu muốn).','Dùng vòng quay gọi tên để gọi HS lên đọc.'],()=>`
+<div class="slide"><style>.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;flex:1;min-height:0}.hg .pm{text-align:center;font:700 44px/1.45 Andika,sans-serif}.hg .pm span{cursor:pointer;border-radius:10px;padding:0 6px}.hg .pm span.cur{background:#fff3b0}.hg .pm.hide span{color:transparent;background:#eceff1}</style>
+<div class="h"><span class="tag">A. Đọc – 1</span><div class="row" style="margin-left:auto"><button class="btn w" id="hgHide">🙈 Ẩn bài</button><button class="btn r" id="hgRead">🔊 Đọc mẫu</button><button class="btn g" data-timer="60">⏱ 1 phút</button></div></div>
+<div class="hg"><div class="frame">${img(B4+'hoa-giay.jpg','Hoa giấy')}</div><div class="card pm" id="hgPm"><div style="color:var(--red);font-size:52px">Hoa giấy <span style="font-size:30px;color:#555;cursor:default">(Trích)</span></div>${HGI.map((l,i)=>`<div style="${i===4?'margin-top:16px':''}"><span data-hg="${i}">${esc(l)}</span></div>`).join('')}</div></div></div>`);
+S4('A. Đọc','Đọc hiểu',['2. Đọc đoạn “Đàn kiến”, dựa vào bài đọc hoàn thiện những câu ở dưới.','HS đọc thầm, đọc thành tiếng; trả lời miệng hoặc viết vào phiếu. GV bấm câu để hiện đáp án; câu văn liên quan trong bài sẽ sáng lên.','(Theo Ông ơi! Vì sao lại thế?, NXB Khoa học và Kĩ thuật, 1996)'],()=>`
+<div class="slide"><style>.dk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;flex:1;min-height:0}.dk .ps{font:700 36px/1.55 Andika,sans-serif}.dk .ps span{cursor:pointer;border-radius:8px;padding:0 3px;transition:background .3s}.dk .ps span.hl{background:#c8f7c5}.dk .ps span.cur{background:#fff3b0}
+.dk .qs{display:flex;flex-direction:column;gap:18px;justify-content:center}.dk .qs button{background:#fff;border-radius:22px;box-shadow:0 6px 0 #0b3d7a1a;padding:16px 22px;text-align:left}.dk .q{font:700 38px/1.3 Andika;color:#0b3d7a}.dk .a{font:700 36px/1.35 Andika;color:#c62828;display:none;margin-top:8px}.dk button.on .a{display:block;animation:in .4s}</style>
+<div class="h"><span class="tag">A. Đọc – 2</span><span style="font-size:26px;color:#33506f">Dựa vào bài đọc, hoàn thiện những câu ở dưới</span><button class="btn r" id="dkRead" style="margin-left:auto">🔊 Đọc mẫu</button></div>
+<div class="dk"><div class="card ps" id="dkPs"><div style="text-align:center;color:var(--red)">Đàn kiến</div>&emsp;${DKI.map((l,i)=>`<span data-dk="${i}">${esc(l)}</span>`).join(' ')}<div style="text-align:right;font-size:22px;font-style:italic;color:#555;margin-top:8px">(Theo <i>Ông ơi! Vì sao lại thế?</i>, NXB Khoa học và Kĩ thuật, 1996)</div></div>
+<div class="qs">${DKQ.map(([q,a],i)=>`<button data-dkq="${i}"><div class="q">${esc(q)}</div><div class="a">→ ${esc(a)}</div></button>`).join('')}</div></div></div>`);
+S4('B. Viết','Nghe – viết',['3. Viết (nghe – viết): “Đào lốm đốm những nụ phớt hồng. Mùa xuân đã đến.” (Theo Vũ Tú Nam)','Bấm “Ẩn câu” trước khi HS viết. Bấm “Đọc cho viết”: app đọc từng cụm 3 lần, chờ HS viết rồi đọc cụm tiếp. Cuối cùng đọc lại cả câu để HS soát lỗi.','Nhắc: viết hoa chữ đầu câu (Đ, M), cuối câu có dấu chấm. Bấm ✏️ Ô li để viết mẫu nếu cần.'],()=>`
+<div class="slide"><style>.vc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;flex:1;min-height:0;align-items:center}.vc .s{font:700 60px/1.5 Andika,sans-serif;color:#0b3d7a;text-align:center}.vc .s span{border-radius:10px;padding:0 6px}.vc .s span.cur{background:#fff3b0}.vc .s.hide span{color:transparent;background:#eceff1}</style>
+<div class="h"><span class="tag">B. Viết – 3</span><div class="row" style="margin-left:auto"><button class="btn w" id="vcHide">🙈 Ẩn câu</button><button class="btn r" id="vcRead">🔊 Đọc cho viết</button><button class="btn y" id="vcAll">🔁 Đọc lại cả câu</button><button class="btn w" data-oliw="Đào lốm đốm những nụ phớt hồng.">✏️ Ô li</button><button class="btn g" data-timer="600">⏱ 10 phút</button></div></div>
+<div class="vc"><div class="card s" id="vcS">${VC.map((c,i)=>`<span data-vc="${i}">${esc(c)}</span>`).join(' ')}<div style="text-align:right;font-size:28px;font-style:italic;color:#555">(Theo Vũ Tú Nam)</div></div><div class="frame">${img(B4+'dao.jpg','Hoa đào')}</div></div></div>`);
+S4('B. Viết','Chọn chữ',['4. Chọn chữ phù hợp điền vào chỗ trống: c hay k? ng hay ngh? g hay gh?','HS bấm chữ để điền; đúng thì hiện từ hoàn chỉnh và đọc to, sai thì rung.','Nhắc quy tắc: k, gh, ngh đứng trước i, e, ê.'],()=>`
+<div class="slide"><style>.ck2{display:flex;flex-direction:column;gap:16px;flex:1;justify-content:center}.ck2>div{background:#fff;border-radius:24px;box-shadow:0 6px 0 #0b3d7a1a;display:grid;grid-template-columns:300px 1fr 1fr;align-items:center;gap:20px;padding:14px 24px}.ck2 .lb{font:800 38px Andika;color:#6b3d00}
+.ck2 .it{display:flex;align-items:center;gap:12px;font:700 56px Andika;color:#0b3d7a}.ck2 .bl{display:inline-block;min-width:110px;border-bottom:5px dotted #90a4ae;text-align:center;color:var(--red)}.ck2 .op{display:flex;gap:8px}.ck2 .op button{font:700 34px Andika;background:#fff3b0;border-radius:14px;padding:0 14px;box-shadow:0 4px 0 #b3590044}.ck2 .op button.bad{background:#ffd3d3;animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}</style>
+<div class="h"><span class="tag">B. Viết – 4</span><span style="font-size:26px;color:#33506f">Chọn chữ phù hợp điền vào chỗ trống</span><button class="btn y" id="ckAll" style="margin-left:auto">💡 Đáp án</button></div>
+<div class="ck2">${CK.map(([lb,ops,its],i)=>`<div><span class="lb">${lb}</span>${its.map(([pre,post,ans],j)=>`<div class="it" data-ck="${i}_${j}" data-ans="${ans}" data-w="${esc(pre+ans+post)}"><span>${esc(pre)}<span class="bl">…</span>${esc(post)}</span><span class="op">${ops.map(o=>`<button data-o="${o}">${o}</button>`).join('')}</span></div>`).join('')}</div>`).join('')}</div></div>`);
+S4('Kết thúc','Tự đánh giá',['HS tự đánh giá bài làm của mình bằng mặt cười; GV nhận xét chung, tuyên dương HS tiến bộ.','Dặn dò: ôn lại các bài đã học trong học kì I.'],()=>`
+<div class="slide" style="align-items:center;justify-content:center;gap:30px;text-align:center"><h2 style="font:800 70px Andika;color:var(--blue);margin:0">Em tự đánh giá bài làm của mình</h2>
+<div style="display:flex;gap:50px">${[['😄','Em làm tốt'],['🙂','Em làm khá'],['🤔','Em cần cố gắng']].map(([e,t])=>`<button class="card say" data-say="${t}" style="padding:20px 40px;font:700 40px Andika;color:#0b3d7a"><div style="font-size:120px">${e}</div>${t}</button>`).join('')}</div>
+<div class="card" style="font:700 40px Andika;color:#e65100;background:#fff3b0">🌟 Chúc các em học tốt!</div></div>`);
+const LESSONS={[L76.id]:L76,[L77.id]:L77,[L78.id]:L78,[L79.id]:L79,[L80.id]:L80,[L81.id]:L81,[L82.id]:L82,[L83.id]:L83,[L84.id]:L84};
 
 /* ============ DANH MỤC BÀI HỌC – theo Kế hoạch dạy học khối 1 năm học 2026–2027 (Tổ 1) ============ */
 const HV={2:['A a','B b, dấu huyền','C c, dấu sắc','E e Ê ê'],3:['O o, dấu hỏi','Ô ô, dấu nặng','D d Đ đ','Ơ ơ, dấu ngã'],4:['I i K k','H h L l','U u Ư ư','Ch ch Kh kh'],5:['M m N n','G g Gi gi','Gh gh Nh nh','Ng ng Ngh ngh'],6:['R r S s','T t Tr tr','Th th ia','ua ưa'],7:['Ph ph Qu qu','V v X x','Y y','Luyện tập chính tả'],8:['an ăn ân','on ôn ơn','en ên in un','am ăm âm'],9:['om ôm ơm','em êm im um','ai ay ây','oi ôi ơi'],10:['ui ưi','ao eo','au âu êu','iu ưu'],11:['ac ăc âc','oc ôc uc ưc','at ăt ât','ot ôt ơt'],12:['et êt it','ut ưt','ap ăp âp','op ôp ơp'],13:['ep êp ip up','anh ênh inh','ach êch ich','ang ăng âng'],14:['ong ông ung ưng','iêc iên iêp','iêng iêm yên','iêt iêu yêu'],15:['uôi uôm','uôc uôt','uôn uông','ươi ươu'],16:['ươc ươt','ươm ươp','ươn ương','oa oe'],17:['oan oăn oat oăt','oai uê uy','uân uât','uyên uyêt']};
@@ -1035,7 +1072,7 @@ const HDTN=`1|Chào năm học mới|Bài 1: Làm quen với bạn mới
 31|Quê hương tươi đẹp|Bài 20: Em bảo vệ cảnh quan thiên nhiên
 33|Em bảo vệ môi trường|Bài 21: Giữ gìn môi trường sạch, đẹp`;
 // Bài đã có bài giảng tương tác
-const READY={'tv|Bài 76: oan oăn oat oăt':{id:'tv-bai-76'},'tv|Bài 77: oai uê uy':{id:'tv-bai-77'},'tv|Bài 78: uân uât':{id:'tv-bai-78'},'tv|Bài 79: uyên uyêt':{id:'tv-bai-79'},'tv|Bài 80: Ôn tập và kể chuyện':{id:'tv-bai-80'},'tv|Bài 81: Ôn tập':{id:'tv-bai-81'},'tv|Bài 82: Ôn tập':{id:'tv-bai-82'},'tv|Bài 83: Ôn tập':{id:'tv-bai-83'},'tv|Bài 61: ong ông ung ưng':{href:'https://dungle1307.github.io/bai-hoc-tieng-viet-1/bai-61/'}};
+const READY={'tv|Bài 76: oan oăn oat oăt':{id:'tv-bai-76'},'tv|Bài 77: oai uê uy':{id:'tv-bai-77'},'tv|Bài 78: uân uât':{id:'tv-bai-78'},'tv|Bài 79: uyên uyêt':{id:'tv-bai-79'},'tv|Bài 80: Ôn tập và kể chuyện':{id:'tv-bai-80'},'tv|Bài 81: Ôn tập':{id:'tv-bai-81'},'tv|Bài 82: Ôn tập':{id:'tv-bai-82'},'tv|Bài 83: Ôn tập':{id:'tv-bai-83'},'tv|Đánh giá cuối kì I':{id:'tv-danh-gia-ck1'},'tv|Bài 61: ong ông ung ưng':{href:'https://dungle1307.github.io/bai-hoc-tieng-viet-1/bai-61/'}};
 function parseCat(txt){const out=[];txt.trim().split('\n').forEach(l=>{const [w,cd,ls]=l.split('|');ls.split(';').forEach(t=>out.push({w:+w,cd,t}))});return out}
 const CAT={tv:[],toan:parseCat(TOAN),dd:DD.map((t,i)=>({w:i+1,cd:i<17?'Học kì I':'Học kì II',t})),tnxh:parseCat(TNXH),hdtn:parseCat(HDTN)};
 (()=>{const T=CAT.tv,hv='Học vần';
@@ -1114,7 +1151,7 @@ ${st!=null?`<div class="cont">▶ <span>Tiếp tục: <b>${esc(LL.title)}</b> �
 function openLesson(id,i=0){const L=LESSONS[id];if(!L)return renderHome();APP.lesson=L;useLesson(L.data);$('#ttl').textContent=L.title;$('#steps').style.display='flex';$('#bar').classList.remove('home');
 let g='';$('#steps').innerHTML=L.steps.map((s,k)=>{const h=s.group!==g?`<span class="grp">${s.group}</span>`:'';g=s.group;return h+`<button data-go="${k}">${s.name}</button>`}).join('');go(i);if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
 
-let HXMUS=null;function go(i){if(HXMUS){HXMUS.pause();HXMUS=null}const L=APP.lesson;if(!L)return;APP.i=Math.max(0,Math.min(L.steps.length-1,i));store.set('step_'+L.id,APP.i);store.set('last_lesson',L.id);stopAll();
+let HXMUS=null,SEQ=0;function go(i){SEQ++;if(HXMUS){HXMUS.pause();HXMUS=null}const L=APP.lesson;if(!L)return;APP.i=Math.max(0,Math.min(L.steps.length-1,i));store.set('step_'+L.id,APP.i);store.set('last_lesson',L.id);stopAll();
 const s=L.steps[APP.i];main.innerHTML=s.render();
 $$('#steps button').forEach(b=>b.classList.toggle('on',+b.dataset.go===APP.i));
 const on=$('#steps button.on'),sb=$('#steps');if(on)sb.scrollLeft=on.offsetLeft-sb.clientWidth/2+on.offsetWidth/2;
@@ -1334,6 +1371,18 @@ neatUI();$('#penNeat').onclick=()=>{neatLv=(neatLv+1)%3;store.set('b76_neatlv',n
 
 /* ---- phần riêng từng trang ---- */
 function afterRender(name){
+ if(APP.lesson.id==='tv-danh-gia-ck1'){
+  const seq=async(els,texts,rate,rep=1,pause=0)=>{const me=++SEQ;for(let i=0;i<els.length;i++){for(let r=0;r<rep;r++){if(me!==SEQ||!document.body.contains(els[i]))return;els.forEach(e=>e.classList.remove('cur'));els[i].classList.add('cur');await say(texts[i],rate);if(pause)await new Promise(z=>setTimeout(z,pause))}}els.forEach(e=>e.classList.remove('cur'))};
+  if(name==='Đọc thơ'){const ls=$$('[data-hg]');ls.forEach(x=>x.onclick=()=>{ls.forEach(y=>y.classList.remove('cur'));x.classList.add('cur');say(HGI[+x.dataset.hg],.75)});$('#hgRead').onclick=()=>seq(ls,HGI,.75);
+   $('#hgHide').onclick=()=>{const p=$('#hgPm');p.classList.toggle('hide');$('#hgHide').textContent=p.classList.contains('hide')?'👀 Hiện bài':'🙈 Ẩn bài'}}
+  if(name==='Đọc hiểu'){const ls=$$('[data-dk]');ls.forEach(x=>x.onclick=()=>{ls.forEach(y=>y.classList.remove('cur'));x.classList.add('cur');say(DKI[+x.dataset.dk],.8)});$('#dkRead').onclick=()=>seq(ls,DKI,.8);
+   $$('[data-dkq]').forEach(b=>b.onclick=()=>{const q=DKQ[+b.dataset.dkq];b.classList.add('on');sfx.pop();ls.forEach(x=>x.classList.remove('hl'));q[2].forEach(i=>ls[i].classList.add('hl'));say(q[1],.85)})}
+  if(name==='Nghe – viết'){const ls=$$('[data-vc]');$('#vcHide').onclick=()=>{const p=$('#vcS');p.classList.toggle('hide');$('#vcHide').textContent=p.classList.contains('hide')?'👀 Hiện câu':'🙈 Ẩn câu'};
+   $('#vcRead').onclick=()=>seq(ls,VC,.6,3,2500);$('#vcAll').onclick=()=>{SEQ++;say(VC.join(' '),.7)}}
+  if(name==='Chọn chữ'){let n=0;const fill=it=>{if(it.dataset.done)return;it.dataset.done=1;it.querySelector('.bl').textContent=it.dataset.ans;it.querySelector('.op').style.visibility='hidden';n++};
+   $$('[data-ck]').forEach(it=>it.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(b.dataset.o===it.dataset.ans){fill(it);sfx.ok();say(it.dataset.w,.8);if(n===6)good('Làm đúng hết rồi!')}else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');sfx.no()}}));
+   $('#ckAll').onclick=()=>$$('[data-ck]').forEach(fill)}
+ }
  if(APP.lesson.id==='tv-bai-83'){
   if(name==='Trả lời câu hỏi')$$('[data-tl]').forEach(b=>b.onclick=()=>{b.classList.add('on');sfx.pop();say(TLQ[+b.dataset.tl][1],.85)});
   if(name==='Đọc thơ'){const ls=$$('[data-nx]');let run=0;ls.forEach(x=>x.onclick=()=>{ls.forEach(y=>y.classList.remove('cur'));x.classList.add('cur');say(NXH[+x.dataset.nx],.75)});
